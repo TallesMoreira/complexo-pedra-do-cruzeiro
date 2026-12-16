@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!-- DEMONSTRAÇÃO DESCARTÁVEL: dados inventados, sem reservas nem PIX reais. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complexo Turístico Pico do Cruzeiro (demonstração)</title>
+<style>
+:root{
+  --bg:#eef2f0; --card:#fff; --ink:#14302d; --ink2:#48605c; --ink3:#5f7571;
+  --line:rgba(20,48,45,.12); --soft:#e1e8e5; --deep:#17403f; --ipe:#f4bd1f; --ipe-soft:#fdf0c4;
+  --site:#2f7565; --fone:#3d638c; --bloq:#8b9996; --erro:#a3341f;
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.15;text-wrap:balance}
+h2{font-size:28px} h3{font-size:20px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--fone);outline-offset:2px}
+.muted{color:var(--ink2)} .small{font-size:14px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.demo{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;font-size:14px}
+.demo div{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:4px}
+.demo button{padding:8px 12px;border-radius:6px;min-height:36px;white-space:nowrap}
+.demo button[aria-pressed=true]{background:#fff;color:var(--ink)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 104px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;background:var(--ipe);font-weight:600;transition:background-color .15s var(--ease)}
+.btn:hover{background:#e6ae0b}
+.btn.sec{background:var(--soft);font-weight:400}.btn.sec:hover{background:#d3ddd9}
+.btn.full{width:100%}
+.btn:disabled{background:var(--soft);color:var(--ink3);cursor:default}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink2);margin-bottom:8px}
+.zap{position:fixed;right:16px;bottom:16px;z-index:10;background:var(--deep);color:#fff;box-shadow:0 4px 16px rgba(20,48,45,.24)}
+.zap:hover{background:#0f302f}
+
+/* início */
+.hero{position:relative;height:min(640px,86svh);min-height:520px;overflow:hidden;background:#22302c;color:#fff;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,26,24,.92) 0,rgba(14,26,24,.78) 34%,rgba(14,26,24,0) 66%)}
+.hero .txt{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:24px 16px 32px}
+.logo{font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.hero h1{font-size:clamp(34px,5vw,60px);max-width:11em;margin-top:12px;letter-spacing:-.01em}
+.hero p{margin-top:12px;max-width:26em}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+figure{margin:0}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.fotos .g,.fotos .p{grid-column:1/-1}.fotos .g img{aspect-ratio:3/2}
+.fatos{display:grid;gap:16px;margin-top:32px}.fatos b{display:block;font-size:28px;font-weight:600;line-height:1.2}
+.capa{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.escolha{display:grid;gap:24px}
+.poste{position:relative;display:grid;gap:12px;padding:8px 0 24px}
+.poste::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:16px;background:#6d5844;border-radius:4px}
+.placa{position:relative;display:flex;align-items:center;gap:16px;text-align:left;min-height:76px;padding:12px 48px 12px 20px;background:var(--deep);color:#fff;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%);transition:background-color .15s var(--ease)}
+.placa:hover{background:#0f302f}
+.placa:focus-visible{outline:none;background:#0a2322;text-decoration:underline}
+.placa.p1{background:var(--ipe);color:var(--ink)}.placa.p1:hover{background:#e6ae0b}
+.placa .ico{width:28px;height:28px}
+.placa b{display:block;font-size:20px;font-weight:600;line-height:1.2}
+.placa span{font-size:14px}
+
+/* calendário */
+.painel{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calhead button,.step button{width:44px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
+.calhead button:disabled,.step button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}
+.cal i{font-style:normal;text-align:center;font-size:13px;color:var(--ink3);padding:4px 0}
+.dia{min-height:52px;padding:4px 0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-size:17px}
+.dia small{font-size:11px;color:var(--site)}
+.dia:hover:not(:disabled){background:var(--soft)}
+.dia:disabled{color:#a4b1ae;cursor:default}
+.dia.cheio:not(.sel):not(.meio){color:#84938f}.dia.cheio small{color:var(--ink3)}
+.dia.meio{background:var(--ipe-soft);border-radius:0}
+.dia.sel,.dia.sel:hover{background:var(--ipe);font-weight:600}.dia.sel small{color:var(--ink)}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step{display:flex;align-items:center;gap:12px}.step b{min-width:24px;text-align:center;font-size:20px}
+
+.duas{display:grid;gap:24px;margin-top:20px}
+.mapa{display:block;width:100%;height:auto;border-radius:16px}
+.mapa .ch{cursor:pointer}.mapa .ch:focus-visible{outline:none}
+.mapa .ch .halo{fill:transparent}.mapa .ch:hover .halo,.mapa .ch:focus-visible .halo{fill:rgba(255,255,255,.35)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg span{display:flex;align-items:center;gap:8px}.leg span::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.lista{display:grid;margin-top:16px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border-top:1px solid var(--line);min-height:68px}
+.item:hover:not(:disabled){background:var(--soft)}
+.item:disabled{color:var(--ink3);cursor:default}
+.num{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--ipe);font-weight:600;font-size:18px;flex:none}
+.item:disabled .num{background:var(--soft)}
+.item>span:nth-child(2){flex:1}.item small{display:block;font-size:14px;color:var(--ink2)}
+.item .r{text-align:right}
+
+/* janelas */
+dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:min(100%,480px);max-width:100%;max-height:92dvh;border-radius:16px 16px 0 0;margin:auto auto 0;overflow:auto}
+dialog::backdrop{background:rgba(12,34,32,.6)}
+dialog .corpo{padding:20px 16px 24px;display:grid;gap:16px}
+dialog .foto,.foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 60%}
+.fecha{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:10px;background:#fff;display:grid;place-items:center;z-index:1}
+.semfoto .fecha{background:var(--soft)}.semfoto h3{padding-right:52px}
+.conta{display:grid;gap:8px}.conta .tot{border-top:1px solid var(--line);padding-top:12px;font-size:20px;font-weight:600}
+label{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+input,select{min-height:48px;border:1px solid #889a96;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font-size:16px;width:100%}
+.erro{color:var(--erro);font-size:14px}
+.estreito{max-width:520px;margin:0 auto;display:grid;gap:20px}
+.qr{width:200px;height:200px;margin:0 auto;display:block}
+.tempo{font-size:44px;font-weight:600;line-height:1;text-align:center}
+.balao{background:#dcefe0;border-radius:12px 12px 4px 12px;padding:12px 16px}
+
+/* painel do dono */
+.resumo{display:grid;gap:16px;margin:20px 0}
+.resumo ul{list-style:none;margin:8px 0 0;padding:0}.resumo li{padding:8px 0;border-top:1px solid var(--line)}
+.rolar{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);overscroll-behavior-x:contain}
+.grade{display:grid;grid-template-columns:72px repeat(14,minmax(48px,1fr));grid-template-rows:56px repeat(7,52px);min-width:744px}
+.grade .q{position:sticky;left:0;z-index:3;background:var(--card);display:flex;align-items:center;padding-left:12px;border-right:1px solid var(--line);border-top:1px solid var(--line);font-size:14px}
+.grade .d{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1.2}
+.grade .d small{font-size:12px;color:var(--ink3)}.grade .d.fds{background:var(--bg)}.grade .d.hoje{background:var(--ipe);}.grade .d.hoje small{color:var(--ink)}
+.grade .v{border-top:1px solid var(--line);border-left:1px solid var(--line)}.grade .v.fds{background:var(--bg)}.grade .v:hover{background:var(--ipe-soft)}
+.grade .b{z-index:2;margin:8px 4px;border-radius:8px;color:#fff;font-size:14px;text-align:left;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.k-site{background:var(--site)}.k-fone{background:var(--fone)}.k-bloq{background:#66756f}.grade .k-pix{background:var(--ipe);color:var(--ink)}
+.abas{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:4px;max-width:360px;margin-top:16px}
+.abas button{flex:1;min-height:40px;border-radius:6px}.abas button[aria-pressed=true]{background:#fff}
+.preco{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.preco>span:nth-child(2){flex:1}.preco input{width:112px;text-align:right}
+
+@media(min-width:800px){
+  .wrap{padding-top:40px}
+  .hero{height:max(600px,42vw);align-items:center}.hero img{object-position:50% 45%}
+  .hero::after{background:linear-gradient(to right,rgba(14,26,24,.86) 0,rgba(14,26,24,.66) 36%,rgba(14,26,24,0) 68%)}
+  .fotos{grid-template-columns:repeat(3,1fr);gap:20px}.fotos .p{grid-column:auto}.fotos .g img{aspect-ratio:21/9;object-position:50% 70%}
+  .fatos{grid-template-columns:repeat(3,1fr)}
+  .escolha{grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
+  .duas{grid-template-columns:1fr 1.1fr;align-items:start;gap:32px}
+  .resumo{grid-template-columns:1fr 1fr}
+  dialog{margin:auto;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="demo">
+  <span>Demonstração</span>
+  <div><button id="modoC" aria-pressed="true">Site do cliente</button><button id="modoP" aria-pressed="false">Meu painel</button></div>
+</header>
+<main id="app"></main>
+<dialog id="dlg" aria-label="Detalhes"></dialog>
+
+<script>
+"use strict";
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dt=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const mais=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const noites=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const SEM=["dom","seg","ter","qua","qui","sex","sáb"];
+const curta=s=>{const d=dt(s);return `${SEM[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`};
+const rs=v=>"R$ "+v.toLocaleString("pt-BR");
+const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+const HOJE=iso(new Date());
+const I={
+ cama:'<path d="M3 19 12 4l9 15M3 19h18M9.500 19v-5h5v5"/>',
+ barraca:'<path d="M3 20 13 4M11 4l10 16M2 20h20M12 12l-4 8M12 12l4 8"/>',
+ bola:'<circle cx="12" cy="12" r="9"/><path d="m12 8 3.800 2.800-1.500 4.400H9.700l-1.500-4.400zM12 8V3M15.800 10.800l4.900-1.600M14.300 15.200l3 4.200M9.700 15.200l-3 4.200M8.200 10.800 3.300 9.200"/>',
+ sala:'<path d="M3 4h18v11H3zM12 15v5M8 20h8M7 11l3-3 3 2 4-3"/>',
+ grupo:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 14c3 0 5 2 5 5"/>',
+ zap:'<path d="M4 20l1.300-4A8 8 0 1 1 8.500 19zM9 9c0 3 3 6 6 6"/>',
+ volta:'<path d="M15 5l-7 7 7 7"/>', vai:'<path d="M9 5l7 7-7 7"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ pedra:'<path d="M2 20c3-7 5-12 9-14 0-3 5-3 5 0 3 3 4 8 6 14zM11 6c2 1 4 1 5 0"/>'
+};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- dados inventados ---------- */
+const chales=[
+ {n:1,cap:2,preco:280,x:36,y:206},{n:2,cap:2,preco:280,x:86,y:198},{n:3,cap:4,preco:390,x:136,y:194},
+ {n:4,cap:4,preco:390,x:186,y:192},{n:5,cap:5,preco:450,x:236,y:194},{n:6,cap:4,preco:390,x:286,y:198},{n:7,cap:6,preco:520,x:336,y:206}];
+let id=0; const R=[];
+const add=(ch,de,ate,nome,tipo,extra={})=>{const r={id:++id,ch,de,ate,nome,tipo,...extra};R.push(r);return r};
+[[1,0,3,"Marina Alves","site"],[2,2,5,"Família Rocha","fone"],[3,-1,2,"João Pedro","site"],[4,4,7,"Renata Dias","site"],[5,1,4,"Manutenção","bloq"],[6,-2,0,"Carlos Lima","fone"],[7,3,8,"Família Nunes","site"],[6,5,9,"Bianca Reis","site"],[3,6,8,"Tiago Melo","fone"],[1,8,11,"Lúcia Prado","site"]]
+ .forEach(([c,a,b,n,t])=>add(c,mais(HOJE,a),mais(HOJE,b),n,t));
+for(let c=1;c<=7;c++) add(c,mais(HOJE,16),mais(HOJE,18),"Grupo Horizonte","fone");
+const limpa=()=>{for(let i=R.length-1;i>=0;i--) if(R[i].tipo==="pix"&&R[i].fim<=Date.now()) R.splice(i,1)};
+const livre=(ch,a,b)=>{limpa();return !R.some(r=>r.ch===ch&&r.de<b&&a<r.ate)};
+
+/* ---------- estado ---------- */
+let tela="inicio", modo="C", aba="cal", pessoas=2, de=null, ate=null, atual=null, escolhido=null;
+let mes=dt(HOJE); mes.setDate(1);
+let ini=mais(HOJE,-1), relogio=null;
+function ir(t){tela=t;desenha();scrollTo(0,0)}
+
+/* ---------- desenhos ---------- */
+const F={entrada:"@@entrada@@",chales:"@@chales@@",chales_h:"@@chales_h@@",serra:"@@serra@@",campo:"@@campo@@",predio:"@@predio@@",noite:"@@noite@@",pedra:"@@pedra@@"};
+const pinho=(x,y,s,c="#14352f")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-40 10-22H5L14-8H3V0h-6v-8h-11L-5-22h-5z" fill="${c}"/>`;
+const foto=()=>`<img class="foto" src="${F.chales_h}" alt="Varanda dos chalés com a pedra ao fundo">`;
+const arvore=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-1.500 0h3v-14h-3z" fill="#5a4a38"/><ellipse cy="-24" rx="8" ry="16" fill="#2f5d45"/><ellipse cx="3" cy="-21" rx="5" ry="12" fill="#24503b"/></g>`;
+const flor=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#b565b0"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#d596cf"/>`;
+const mapa=()=>`<svg class="mapa" viewBox="0 0 370 390" role="group" aria-label="Mapa dos chalés">
+<rect width="370" height="390" fill="#dbe8ea"/>
+<path d="M0 112 60 96 130 108 250 100 320 84 370 98V180H0z" fill="#a8bfae"/>
+<path d="M84 150C104 104 130 62 172 38c8-5 14-6 18-6 1-16 28-18 34-1 34 22 62 66 84 119z" fill="#6d736b"/>
+<path d="M190 32c1-16 28-18 34-1 34 22 62 66 84 119h-74c-4-40-14-70-30-98-4-8-9-14-14-20z" fill="#565d57"/>
+<path d="M150 62c-8 24-14 50-16 84M176 46c0 30-4 60-4 100" fill="none" stroke="#5a615a" stroke-width="2"/>
+<path d="M0 142C90 120 280 120 370 142V390H0z" fill="#9dbd7c"/>
+<path d="M0 226C90 206 280 206 370 226V254C280 232 90 232 0 254z" fill="#c9875a"/>
+${[[20,158],[48,150],[78,146],[110,142],[142,140],[230,140],[262,142],[296,146],[326,150],[352,158]].map(([x,y],i)=>arvore(x,y,.85+(i%3)*.12)).join("")}
+<path d="M342 390C340 350 350 320 350 244" fill="none" stroke="#b9b4a6" stroke-width="12"/>
+<g stroke="#fff" stroke-width="2" fill="#6fa653"><rect x="24" y="272" width="140" height="66" rx="2"/><path d="M94 272v66"/><circle cx="94" cy="305" r="10" fill="none"/></g>
+<path d="M196 276h52c40 0 66 22 72 58H196z" fill="#b5473f"/><path d="M206 286h40c28 0 46 14 54 38h-94z" fill="#b9c0c0"/>
+${[[20,366],[44,370],[68,364],[92,370],[116,365],[140,370],[164,366],[322,374],[322,352]].map(([x,y])=>flor(x,y)).join("")}
+<g font-size="13" fill="#14302d" text-anchor="middle"><text x="94" y="354">Campo</text><text x="256" y="352">Prédio principal</text></g>
+${chales.map(c=>{const ok=serve(c);return `<g class="ch" tabindex="0" role="button" data-ch="${c.n}" aria-label="Chalé ${c.n}, ${ok?"livre":motivo(c)}" transform="translate(${c.x} ${c.y})"><rect class="halo" x="-24" y="-38" width="48" height="60" rx="8"/><path d="M-17-10h34v24h-34z" fill="${ok?"#fff":"#c3ccc8"}" stroke="${ok?"#14302d":"#75847f"}"/><path d="M-23-8 0-30 23-8z" fill="${ok?"#f4bd1f":"#7c8b86"}" stroke="${ok?"#14302d":"#75847f"}" stroke-linejoin="round"/><text y="9" text-anchor="middle" font-size="18" font-weight="600" fill="${ok?"#14302d":"#4f5f5a"}">${c.n}</text></g>`}).join("")}</svg>`;
+
+/* ---------- site do cliente ---------- */
+const serve=c=>c.cap>=pessoas&&livre(c.n,de,ate);
+const motivo=c=>!livre(c.n,de,ate)?"ocupado nessas datas":`só até ${c.cap} pessoas`;
+const botaoZap=`<button class="btn zap" data-a="zap">${ico("zap")}WhatsApp</button>`;
+const OPC={
+ chales:["cama","Dormir no chalé","Escolha a data e reserve na hora"],
+ camping:["barraca","Acampar","Traga a barraca e reserve a vaga"],
+ campo:["bola","Jogar bola","Marque seu horário no society"],
+ sala:["sala","Fazer um evento","Sala de conferências para alugar"],
+ grupo:["grupo","Trazer um grupo","Visitas de escolas e instituições"]};
+const FUT={
+ camping:["O cliente escolhe as noites e diz quantas pessoas e barracas vêm. O site mostra quantas vagas ainda restam em cada dia.","Reserva na hora, com sinal por PIX"],
+ campo:["O cliente escolhe o dia e vê os horários livres do campo. Toca no horário e reserva.","Reserva na hora, com PIX"],
+ sala:["O cliente escolhe manhã, tarde ou dia inteiro e conta como será o evento.","Você aprova antes de confirmar"],
+ grupo:["A escola ou instituição sugere uma data e diz o tamanho do grupo e a idade dos visitantes.","Você aprova antes de confirmar"]};
+
+function vInicio(){return `<section class="hero"><picture><source media="(min-width:800px)" srcset="${F.entrada}"><img src="${F.chales}" alt="A pedra do Pico do Cruzeiro vista do complexo"></picture><div class="txt"><div class="logo">${ico("pedra")}Complexo Turístico Pico do Cruzeiro</div><h1>Passe a noite aos pés da pedra</h1><p>Chalés, camping e campo de futebol em Dom Viçoso, Ervália, Minas Gerais</p></div></section>
+<div class="wrap escolha"><div><h2>O que você quer fazer?</h2><p class="muted" style="margin-top:8px">Escolha uma placa para ver as datas livres</p></div>
+<nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
+<section class="wrap" style="padding-top:0"><h2>Conheça o lugar</h2><div class="fotos">
+<figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
+<figure><img src="${F.campo}" alt="Campo gramado ao lado do prédio vermelho"><figcaption>Campo e prédio principal</figcaption></figure>
+<figure><img src="${F.noite}" alt="Complexo ao anoitecer"><figcaption>Anoitecer, com os chalés acesos na encosta</figcaption></figure>
+<figure class="p"><img src="${F.pedra}" alt="Pedra do Pico do Cruzeiro"><figcaption>A pedra vista do campo</figcaption></figure></div>
+<div class="fatos"><p><b>1.144 m</b>altitude do complexo</p><p><b>1.671 m</b>altitude do Pico do Cruzeiro</p><p><b>Serra do Brigadeiro</b>região do parque estadual</p></div></section>${botaoZap}`}
+
+function calendario(){
+ const a=mes.getFullYear(),m=mes.getMonth(),vazio=mes.getDay(),tot=new Date(a,m+1,0).getDate();let h="";
+ for(let i=0;i<vazio;i++)h+="<span></span>";
+ for(let d=1;d<=tot;d++){const s=iso(new Date(a,m,d)),pas=s<HOJE,n=chales.filter(c=>c.cap>=pessoas&&livre(c.n,s,mais(s,1))).length;
+  const saida=de&&!ate&&s>de, cl=[!n&&"cheio",(s===de||s===ate)&&"sel",de&&ate&&s>de&&s<ate&&"meio"].filter(Boolean).join(" ");
+  h+=`<button class="dia ${cl}" data-dia="${s}" ${pas||(!n&&!saida)?"disabled":""} aria-label="${curta(s)}, ${n?pl(n,"chalé livre","chalés livres"):"lotado"}">${d}${pas?"":`<small>${s===de?"entrada":s===ate?"saída":n?pl(n,"livre","livres"):"lotado"}</small>`}</button>`}
+ const atualMes=iso(mes).slice(0,7)<=HOJE.slice(0,7);
+ return `<div class="calhead"><button data-mes="-1" aria-label="Mês anterior" ${atualMes?"disabled":""}>${ico("volta")}</button><h3>${MES[m]} ${a}</h3><button data-mes="1" aria-label="Próximo mês">${ico("vai")}</button></div><div class="cal">${SEM.map(x=>`<i>${x}</i>`).join("")}${h}</div>`}
+
+function vChales(){
+ const pronto=de&&ate, n=pronto?noites(de,ate):0, liv=pronto?chales.filter(serve).length:0;
+ return `<div class="wrap"><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${pronto?(liv?pl(liv,"chalé livre","chalés livres")+" para você":"Nenhum chalé livre nessas datas"):de?"Agora toque no dia da saída":"Quando você quer vir?"}</h2>
+ <p class="muted" style="margin-top:8px">${pronto?`${curta(de)} até ${curta(ate)}, ${pl(n,"noite","noites")}`:de?`Entrada: ${curta(de)}`:"Toque no dia da entrada e depois no dia da saída"}</p>
+ <div class="duas"><section class="painel"><div class="linha" style="margin-bottom:16px"><span>Quantas pessoas</span><div class="step"><button data-p="-1" aria-label="Menos uma pessoa" ${pessoas<=1?"disabled":""}>−</button><b>${pessoas}</b><button data-p="1" aria-label="Mais uma pessoa" ${pessoas>=6?"disabled":""}>+</button></div></div>${calendario()}</section>
+ ${pronto?`<section id="mapa">${mapa()}<div class="leg"><span style="--c:#f4bd1f">Livre, toque para ver</span><span style="--c:#7c8b86">Não disponível</span></div><p class="small muted" style="margin-top:8px">Desenho feito a partir das fotos. A ordem dos chalés ainda precisa ser conferida.</p>
+ <div class="lista">${[...chales].sort((a,b)=>serve(b)-serve(a)).map(c=>{const ok=serve(c);return `<button class="item" data-ch="${c.n}" ${ok?"":"disabled"}><span class="num">${c.n}</span><span>Chalé ${c.n}<small>${ok?`até ${c.cap} pessoas`:motivo(c)}</small></span>${ok?`<span class="r"><b>${rs(c.preco*n)}</b><small>total</small></span>`:""}</button>`}).join("")}</div></section>`
+ :`<section class="muted">Depois de escolher as datas, o mapa do lugar aparece aqui com os chalés livres</section>`}</div></div>${botaoZap}`}
+
+function conta(c){const n=noites(de,ate),t=c.preco*n;return `<div class="conta"><div class="linha"><span class="muted">${curta(de)} até ${curta(ate)}</span><span>${pl(n,"noite","noites")}</span></div><div class="linha"><span class="muted">${rs(c.preco)} por noite</span><span>${pl(pessoas,"pessoa","pessoas")}</span></div><div class="linha tot"><span>Total</span><span>${rs(t)}</span></div><div class="linha"><span class="muted">Sinal agora, por PIX</span><span>${rs(t/2)}</span></div><div class="linha"><span class="muted">Na chegada</span><span>${rs(t/2)}</span></div></div>`}
+
+function vDados(){const c=escolhido;return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="chales">${ico("volta")}Trocar chalé ou data</button><h2>Reservar o Chalé ${c.n}</h2></div><div class="painel">${conta(c)}</div>
+<form id="fDados" style="display:grid;gap:16px"><label>Seu nome<input name="nome" autocomplete="off" required maxlength="60"></label><label>Seu WhatsApp<input name="fone" inputmode="tel" autocomplete="off" required maxlength="20" placeholder="(00) 00000-0000"></label><p class="small muted">Você não precisa criar conta. Nesta demonstração, pode inventar os dados.</p><button class="btn full">Ir para o PIX</button></form></div></div>`}
+
+function qrFalso(){let h="",s=7;for(let y=0;y<25;y++)for(let x=0;x<25;x++){s=(s*1103515245+12345)%2147483648;const canto=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!canto&&s%100<48)h+=`<path d="M${x} ${y}h1v1h-1z"/>`}
+ [[0,0],[18,0],[0,18]].forEach(([x,y])=>h+=`<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z"/>`);return `<svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="Código PIX de mentira" shape-rendering="crispEdges" fill="#14302d">${h}</svg>`}
+function vPix(){const c=escolhido;return `<div class="wrap"><div class="estreito"><div><h2>O Chalé ${c.n} está guardado para você</h2><p class="muted" style="margin-top:8px">Pague o sinal de ${rs(c.preco*noites(de,ate)/2)} antes do tempo acabar. Depois disso, a data é liberada.</p></div>
+<div class="painel" style="display:grid;gap:16px;padding:24px 16px"><div class="tempo" id="tempo">30:00</div>${qrFalso()}<p class="small muted" style="text-align:center">Código de mentira, não tente pagar</p></div>
+<button class="btn full" data-a="pagar">Simular pagamento</button><button class="btn sec full" data-a="desistir">Desistir e liberar a data</button></div></div>`}
+
+function vPronto(){const c=escolhido;return `<div class="wrap"><div class="estreito"><div><h2>Reserva confirmada, ${esc(atual.nome.split(" ")[0])}</h2><p class="muted" style="margin-top:8px">O Chalé ${c.n} é seu de ${curta(de)} até ${curta(ate)}</p></div><div class="painel" style="padding:0;overflow:hidden">${foto()}<div style="padding:16px">${conta(c)}</div></div>
+<div><p class="small muted" style="margin-bottom:8px">Aviso que você, dono, receberia</p><div class="balao">Nova reserva: ${esc(atual.nome)}, Chalé ${c.n}, ${curta(de)} até ${curta(ate)}, ${pl(pessoas,"pessoa","pessoas")}. Sinal pago.</div></div>
+<button class="btn full" data-a="verPainel">Ver a reserva no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
+
+function vFuturo(){const o=OPC[tela],f=FUT[tela];return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${o[1]}</h2></div><img class="capa" src="${F[{camping:"serra",campo:"campo",sala:"predio",grupo:"entrada"}[tela]]}" alt="Foto do complexo"><div class="painel" style="display:grid;gap:12px"><p>${f[0]}</p><p><b style="font-weight:600">${f[1]}</b></p></div><p class="muted">Esta parte ainda não funciona na demonstração. Por enquanto, só a reserva de chalé pode ser testada.</p><button class="btn full" data-ir="chales">Testar a reserva de chalé</button></div></div>${botaoZap}`}
+
+/* ---------- painel do dono ---------- */
+const TIPO={site:"Reserva pelo site",fone:"Reserva por telefone",pix:"Aguardando PIX",bloq:"Data bloqueada"};
+function vPainel(){limpa();
+ const reais=R.filter(r=>r.tipo!=="bloq"&&r.tipo!=="pix");
+ const li=(l,v)=>l.length?`<ul>${l.map(r=>`<li class="linha"><span>${esc(r.nome)}</span><span class="muted">Chalé ${r.ch}</span></li>`).join("")}</ul>`:`<p class="muted" style="margin-top:8px">${v}</p>`;
+ let corpo;
+ if(aba==="cal"){
+  const fim=mais(ini,14);let g=`<div class="q" style="grid-area:1/1;border-top:0"></div>`;
+  for(let i=0;i<14;i++){const s=mais(ini,i),w=dt(s).getDay(),f=w===0||w===6?"fds":"";g+=`<div class="d ${f} ${s===HOJE?"hoje":""}" style="grid-area:1/${i+2}"><small>${SEM[w]}</small>${dt(s).getDate()}</div>`;
+   chales.forEach(c=>g+=s<HOJE?`<span class="v ${f}" style="grid-area:${c.n+1}/${i+2}"></span>`:`<button class="v ${f}" data-vago="${c.n}|${s}" aria-label="Chalé ${c.n}, ${curta(s)}, livre" style="grid-area:${c.n+1}/${i+2}"></button>`)}
+  chales.forEach(c=>g+=`<div class="q" style="grid-area:${c.n+1}/1">Chalé ${c.n}</div>`);
+  R.filter(r=>r.de<fim&&r.ate>ini).forEach(r=>{const a=Math.max(0,noites(ini,r.de)),b=Math.min(14,noites(ini,r.ate));g+=`<button class="b k-${r.tipo}" data-res="${r.id}" style="grid-area:${r.ch+1}/${a+2}/${r.ch+2}/${b+2}">${esc(r.nome)}</button>`});
+  const x=dt(ini),y=dt(mais(ini,13));
+  corpo=`<div class="resumo"><section class="painel"><h3>Chegam hoje</h3>${li(reais.filter(r=>r.de===HOJE),"Ninguém chega hoje")}</section><section class="painel"><h3>Saem hoje</h3>${li(reais.filter(r=>r.ate===HOJE),"Ninguém sai hoje")}</section></div>
+  <div class="calhead"><button data-sem="-7" aria-label="Semana anterior">${ico("volta")}</button><h3>${x.getDate()} ${MES[x.getMonth()].slice(0,3)} a ${y.getDate()} ${MES[y.getMonth()].slice(0,3)}</h3><button data-sem="7" aria-label="Próxima semana">${ico("vai")}</button></div>
+  <div class="rolar"><div class="grade">${g}</div></div>
+  <div class="leg"><span style="--c:var(--site)">Pelo site</span><span style="--c:var(--fone)">Por telefone</span><span style="--c:var(--ipe)">Aguardando PIX</span><span style="--c:#66756f">Bloqueado</span></div>
+  <p class="muted small" style="margin-top:12px">Toque num dia vazio para bloquear ou lançar uma reserva por telefone. Toque numa reserva para ver os detalhes.</p>`;
+ }else corpo=`<section class="painel" style="margin-top:20px;max-width:560px"><h3>Preço por noite</h3><p class="muted small" style="margin:4px 0 12px">Mude aqui e o site do cliente muda na hora</p>${chales.map(c=>`<label class="preco"><span class="num">${c.n}</span><span>Chalé ${c.n}, até ${c.cap} pessoas</span><input type="number" min="1" max="9999" step="1" inputmode="numeric" value="${c.preco}" data-preco="${c.n}" aria-label="Preço do Chalé ${c.n} em reais"></label>`).join("")}</section>`;
+ return `<div class="wrap"><h2>Seus chalés</h2><div class="abas"><button data-aba="cal" aria-pressed="${aba==="cal"}">Calendário</button><button data-aba="preco" aria-pressed="${aba==="preco"}">Preços</button></div>${corpo}</div>`}
+
+/* ---------- janelas ---------- */
+const dlg=$("#dlg");
+function abre(h,comFoto){dlg.className=comFoto?"":"semfoto";dlg.innerHTML=`<button class="fecha" data-a="fecha" aria-label="Fechar">${ico("x")}</button>${h}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function jChale(n){const c=chales[n-1];if(!serve(c))return abre(`<div class="corpo"><h3>Chalé ${n}</h3><p>Não disponível: ${motivo(c)}.</p><button class="btn sec" data-a="fecha">Escolher outro</button></div>`);
+ abre(`${foto()}<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">Até ${c.cap} pessoas. Esta é a área externa. Falta a foto deste chalé.</p></div>${conta(c)}<button class="btn full" data-reservar="${n}">Reservar o Chalé ${n}</button></div>`,true)}
+function jZap(){const t=tela==="chales"?(de&&ate?`Oi, quero um chalé de ${curta(de)} até ${curta(ate)} para ${pl(pessoas,"pessoa","pessoas")}`:"Oi, tenho interesse nos chalés"):OPC[tela]?`Oi, quero saber mais sobre: ${OPC[tela][1].toLowerCase()}`:"Oi, vim pelo site do Pico do Cruzeiro";
+ abre(`<div class="corpo"><h3>Aqui abriria o seu WhatsApp</h3><p class="muted">O cliente já chega com a mensagem pronta:</p><div class="balao">${t}</div><button class="btn sec" data-a="fecha">Entendi</button></div>`)}
+function jVago(n,s){abre(`<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">A partir de ${curta(s)}</p></div><form id="fVago" data-n="${n}" data-s="${s}" style="display:grid;gap:16px"><label>O que você quer fazer<select name="tipo"><option value="fone">Lançar reserva por telefone</option><option value="bloq">Bloquear a data</option></select></label><label id="lNome">Nome do cliente<input name="nome" required maxlength="60" autocomplete="off"></label><label>Quantas noites<input name="n" type="number" min="1" max="30" value="1" required></label><p class="erro" role="alert" hidden></p><button class="btn">Salvar</button></form></div>`)}
+function jRes(i){const r=R.find(x=>x.id===i);if(!r)return desenha();abre(`<div class="corpo"><div><h3>${esc(r.nome)}</h3><p class="muted">${TIPO[r.tipo]}</p></div><div class="conta"><div class="linha"><span class="muted">Chalé</span><span>${r.ch}</span></div><div class="linha"><span class="muted">Entrada</span><span>${curta(r.de)}</span></div><div class="linha"><span class="muted">Saída</span><span>${curta(r.ate)}</span></div>${r.fone?`<div class="linha"><span class="muted">WhatsApp</span><span>${esc(r.fone)}</span></div>`:""}</div><button class="btn sec" data-tirar="${r.id}">${r.tipo==="bloq"?"Desbloquear a data":"Cancelar e liberar a data"}</button></div>`)}
+
+/* ---------- desenhar e responder aos toques ---------- */
+function desenha(){
+ clearInterval(relogio);
+ $("#modoC").setAttribute("aria-pressed",modo==="C");$("#modoP").setAttribute("aria-pressed",modo==="P");
+ const rol=$(".rolar")?.scrollLeft;
+ $("#app").innerHTML=modo==="P"?vPainel():({inicio:vInicio,chales:vChales,dados:vDados,pix:vPix,pronto:vPronto}[tela]||vFuturo)();
+ if(rol&&$(".rolar"))$(".rolar").scrollLeft=rol;
+ if(modo==="C"&&tela==="pix"){const t=()=>{const f=Math.max(0,Math.ceil((atual.fim-Date.now())/1000));if(!f||!R.includes(atual)){clearInterval(relogio);limpa();tela="chales";desenha();return abre(`<div class="corpo"><h3>A data foi liberada</h3><p>O PIX não foi pago a tempo ou a reserva foi cancelada. Você pode escolher de novo.</p><button class="btn" data-a="fecha">Escolher de novo</button></div>`)}
+  $("#tempo").textContent=`${String(Math.floor(f/60)).padStart(2,"0")}:${String(f%60).padStart(2,"0")}`};relogio=setInterval(t,1000);t()}
+}
+function tocaDia(s){if(!de||ate||s<=de){de=s;ate=null}else ate=s;desenha();if(ate&&innerWidth<800)$("#mapa").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}
+document.addEventListener("click",e=>{
+ if(e.target===dlg)return dlg.close();
+ const b=e.target.closest("button,[data-ch]");if(!b)return;const d=b.dataset;
+ if(b.id==="modoC"||b.id==="modoP"){modo=b.id==="modoC"?"C":"P";desenha();scrollTo(0,0)}
+ else if(d.ir){if(d.ir==="chales"&&(tela==="inicio"||FUT[tela])){de=ate=null}ir(d.ir)}
+ else if(d.dia)tocaDia(d.dia);
+ else if(d.mes){mes.setMonth(mes.getMonth()+ +d.mes);desenha()}
+ else if(d.p){pessoas+= +d.p;desenha()}
+ else if(d.ch)jChale(+d.ch);
+ else if(d.reservar){escolhido=chales[d.reservar-1];dlg.close();ir("dados")}
+ else if(d.aba){aba=d.aba;desenha()}
+ else if(d.sem){ini=mais(ini,+d.sem);desenha()}
+ else if(d.vago){const[n,s]=d.vago.split("|");jVago(+n,s)}
+ else if(d.res)jRes(+d.res);
+ else if(d.tirar){const i=R.findIndex(r=>r.id===+d.tirar);if(i>=0)R.splice(i,1);dlg.close();desenha()}
+ else if(d.a==="fecha")dlg.close();
+ else if(d.a==="zap")jZap();
+ else if(d.a==="pagar"){limpa();if(R.includes(atual)){atual.tipo="site";ir("pronto")}else desenha()}
+ else if(d.a==="desistir"){const i=R.indexOf(atual);if(i>=0)R.splice(i,1);ir("chales")}
+ else if(d.a==="verPainel"){modo="P";aba="cal";ini=mais(atual.de,-1);desenha();scrollTo(0,0)}
+});
+document.addEventListener("keydown",e=>{const g=e.target.closest?.("g[data-ch]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();jChale(+g.dataset.ch)}});
+document.addEventListener("change",e=>{
+ if(e.target.dataset.preco){const v=Math.round(+e.target.value),c=chales[e.target.dataset.preco-1];if(v>0&&v<=9999)c.preco=v;e.target.value=c.preco}
+ if(e.target.name==="tipo"){const b=e.target.value==="bloq";$("#lNome").hidden=b;$("#lNome input").required=!b}
+});
+document.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ if(e.target.id==="fDados"){
+  if(!livre(escolhido.n,de,ate)){ir("chales");return abre(`<div class="corpo"><h3>Esse chalé acabou de ser reservado</h3><p>Outra pessoa garantiu a data antes. Veja os outros chalés livres.</p><button class="btn" data-a="fecha">Ver chalés livres</button></div>`)}
+  atual=add(escolhido.n,de,ate,f.get("nome").trim()||"Cliente","pix",{fone:f.get("fone"),fim:Date.now()+30*60e3});ir("pix")}
+ if(e.target.id==="fVago"){const n=+e.target.dataset.n,s=e.target.dataset.s,fim=mais(s,+f.get("n")),t=f.get("tipo");
+  if(!livre(n,s,fim)){const p=$("#fVago .erro");p.hidden=false;p.textContent="Já existe uma reserva ou bloqueio nesse período. Diminua as noites ou escolha outro dia.";return}
+  add(n,s,fim,t==="bloq"?"Bloqueado":f.get("nome").trim()||"Cliente",t);dlg.close();desenha()}
+});
+desenha();
+</script>
+</body>
+</html>
