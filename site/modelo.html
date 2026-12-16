@@ -4,7 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Complexo Turístico Pedra do Cruzeiro (demonstração)</title>
+<meta name="claude:search" content="Demonstração do site de reservas de um complexo turístico de montanha. A pessoa escolhe datas e reserva chalé, camping ou campo de futebol por hora, envia pedidos para escolas e eventos e preenche fichas de hóspedes. Tem também o painel do dono, com agenda, preços e normas. Todos os dados são inventados.">
 <style>
 :root{
   --bg:#eef2f0; --card:#fff; --ink:#14302d; --ink2:#48605c; --ink3:#5f7571;
@@ -79,6 +81,7 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .quando{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}.quando b{font-weight:600}
 @media(min-width:800px){.quando{grid-template-columns:200px 1fr}}
 .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}.horas button{min-height:48px;border-radius:10px;background:var(--soft);font-size:17px}.horas button.sel{background:var(--ipe);font-weight:600}.horas button:disabled{background:none;color:var(--ink3);text-decoration:line-through;cursor:default}
+.aviso-teste{margin:0;padding:8px 16px;background:var(--ipe-soft);color:var(--ink);font-size:14px;text-align:center}
 .dia.fora small{color:var(--ink3)}
 .dia.meio{background:var(--ipe-soft);border-radius:0}
 .dia.sel,.dia.sel:hover{background:var(--ipe);font-weight:600}.dia.sel small{color:var(--ink)}
@@ -170,6 +173,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 0;bo
   <span>Demonstração</span>
   <div><button id="modoC" aria-pressed="true">Site do cliente</button><button id="modoP" aria-pressed="false">Meu painel</button></div>
 </header>
+<p class="aviso-teste">Site em teste. As reservas e os pagamentos não valem, e os dados somem ao recarregar.</p>
 <main id="app"></main>
 <dialog id="dlg" aria-label="Detalhes"></dialog>
 
@@ -360,7 +364,7 @@ function vInicio(){return `<section class="hero"><picture><source media="(min-wi
 <div class="wrap escolha" style="padding-bottom:16px"><div><h2>O que você quer fazer?</h2><p class="muted" style="margin-top:8px">Escolha uma placa para ver os dias livres e reservar</p></div>
 <nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
 <div class="wrap" style="padding-top:0;padding-bottom:40px"><button class="btn sec full" data-ir="busca">Já tenho reserva</button></div>
-<section class="wrap" style="padding-top:0"><h2>Quando funciona</h2><div class="conta" style="margin-top:16px;max-width:720px">${[["Hospedagem",regras.vespera?`Sexta, a partir das ${hora(regras.entraV)}, até domingo. Feriados e vésperas.`:"Sábado, domingo e feriados"],["Restaurante",`Sábado, domingo e feriados. No almoço, self-service por ${rs(regras.almoco)}. À noite, porções, caldos e lanches.`],["Campo society",`Quarta a sexta, das ${campo.ini}h às ${campo.fim}h. Sábado, domingo e feriados, das ${campo.fds}h às ${campo.fim}h.`],["Escolas e eventos","Segunda a sexta, só com agendamento"]].map(([a,b])=>`<div class="quando"><b>${a}</b><span class="muted">${b}</span></div>`).join("")}</div></section>
+<section class="wrap" style="padding-top:0"><h2>Quando funciona</h2><div class="conta" style="margin-top:16px;max-width:720px">${[["Hospedagem",regras.vespera?`Sexta, a partir das ${hora(regras.entraV)}, até domingo. Feriados e vésperas.`:"Sábado, domingo e feriados"],["Restaurante",`Sexta à noite: porções, caldos e lanches. Sábado, domingo e feriados: almoço self-service por ${rs(regras.almoco)} e, à noite, porções, caldos e lanches.`],["Campo society",`Quarta a sexta, das ${campo.ini}h às ${campo.fim}h. Sábado, domingo e feriados, das ${campo.fds}h às ${campo.fim}h.`],["Escolas e eventos","Segunda a sexta, só com agendamento"]].map(([a,b])=>`<div class="quando"><b>${a}</b><span class="muted">${b}</span></div>`).join("")}</div></section>
 <section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Toque num chalé ou num lugar para ver a foto</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div>${mapa(true)}${notaMapa}</div></section>
 <section class="wrap" style="padding-top:0"><h2>Conheça o lugar</h2><div class="fotos">
 <figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
@@ -600,7 +604,7 @@ function textoRegras(){const r=regras;return `<ul class="regras">
 <li><b>Preço dos chalés</b>A diária é para casal. Uma pessoa sozinha paga ${r.solo}% desse valor. Para 3 ou 4 pessoas, é preciso combinar antes.</li>
 <li><b>Área livre do camping</b>${rs(area.preco)} por pessoa e noite, com direito a banho quente.</li>
 <li><b>Café da manhã</b>Incluso nos chalés e no hotel de barracas. Na área livre do camping é à parte: ${rs(area.cafe)} por pessoa e manhã.</li>
-<li><b>Restaurante</b>Aos sábados, domingos e feriados. Almoço self-service por ${rs(r.almoco)} por pessoa. À noite, porções, caldos e lanches. Não está incluso na diária.</li>
+<li><b>Restaurante</b>Almoço self-service por ${rs(r.almoco)} por pessoa, aos sábados, domingos e feriados. Porções, caldos e lanches nessas noites e na sexta à noite. Não está incluso na diária.</li>
 <li><b>Arrumação do chalé</b>${arrumacao()}, com limpeza e troca de roupa de cama e toalhas. Você pode dispensar. No camping, cada grupo cuida da sua barraca.</li>
 <li><b>Documento</b>Todos apresentam documento na chegada, inclusive crianças e adolescentes.</li>
 <li><b>Menores de 18 anos</b>Só com pai, mãe ou responsável legal. Com outra pessoa, é preciso autorização escrita dos pais com firma reconhecida, ou autorização do juiz.</li>
