@@ -216,10 +216,10 @@ const pts=P=>P.map(q=>q.join(" ")).join("L");
 const perto=(x,y,L)=>{let m=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],[c,d]=L[i],k=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2)));m=Math.min(m,Math.hypot(x-a-k*(c-a),y-b-k*(d-b)))}return m};
 const MATA=(()=>{let s=11,h="";const r=()=>(s=(s*16807)%2147483647)/2147483647;
  for(let y=150;y<845;y+=17)for(let x=-66;x<410;x+=18){const a=x+r()*11-5,b=y+r()*9-4,t=8+r()*5;
-  if(dentro(a,b,ABERTO)||dentro(a,b,BRITA)||dentro(a,b,CAMPING)||perto(a,b,ALAMEDA)<22||perto(a,b,RUA_CASEIRO)<17||perto(a,b,[...CAMPING,CAMPING[0]])<9||perto(a,b,[...BRITA,BRITA[0]])<9||Math.hypot(a+14,b-566)<34||Math.hypot(a-252,b-790)<28||Math.abs(b-826)<14)continue;
+  if(dentro(a,b,ABERTO)||dentro(a,b,BRITA)||dentro(a,b,CAMPING)||perto(a,b,ALAMEDA)<22||perto(a,b,RUA_CASEIRO)<17||perto(a,b,[...CAMPING,CAMPING[0]])<9||perto(a,b,[...BRITA,BRITA[0]])<9||Math.hypot(a+14,b-566)<34||Math.hypot(a-214,b-612)<30||Math.hypot(a-252,b-790)<28||Math.abs(b-826)<14)continue;
   h+=`<circle cx="${a.toFixed(1)}" cy="${(b+3).toFixed(1)}" r="${t.toFixed(1)}" fill="#1f4636"/><circle cx="${(a-1.5).toFixed(1)}" cy="${(b-1).toFixed(1)}" r="${(t*.8).toFixed(1)}" fill="${["#3c7350","#477f58","#34694a"][Math.floor(r()*3)]}"/>`}
  return h})();
-const FLORES=(()=>{let h="";for(let i=1;i<ALAMEDA.length;i++){const[a,b]=ALAMEDA[i-1],[c,d]=ALAMEDA[i],L=Math.hypot(c-a,d-b),n=Math.max(1,Math.round(L/15));
+const FLORES=(()=>{let h="";for(let i=1;i<ALAMEDA.length-2;i++){const[a,b]=ALAMEDA[i-1],[c,d]=ALAMEDA[i],L=Math.hypot(c-a,d-b),n=Math.max(1,Math.round(L/15));
  for(let k=0;k<n;k++)for(const l of[-1,1]){const x=a+(c-a)*k/n-(d-b)/L*14*l,y=b+(d-b)*k/n+(c-a)/L*14*l;if(perto(x,y,ALAMEDA)<11||dentro(x,y,BRITA)||Math.hypot(x-8,y-432)<20)continue;
   h+=`<circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="7.500" fill="#7d3f7c"/><circle cx="${(x-1).toFixed(1)}" cy="${y.toFixed(1)}" r="6.500" fill="#c777c0"/><circle cx="${(x-3).toFixed(1)}" cy="${(y-2).toFixed(1)}" r="2.500" fill="#e6addf"/>`}}return h})();
 const PEDRINHAS=(()=>{let s=7,h="";const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<260;i++){const x=-54+r()*140,y=176+r()*250;if(dentro(x,y,BRITA))h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.200" fill="${i%2?"#a39e91":"#e2dfd7"}"/>`}return h})();
@@ -231,9 +231,16 @@ const LUGAR={
  quiosque:["Quiosque","Área coberta com bancos, perto do jardim.","quiosque",234,350,86],
  camping:["Camping","Área ampla para barracas, abaixo da casa do caseiro. Falta a foto do camping; esta é a vista do complexo.","serra",34,756,82,"camping","Ver como reservar o camping"],
  estacionamento:["Estacionamento","Estacionamento amplo, de brita, ao lado do campo.","campo",-2,372,0],
- entrada:["Recepção","A chegada, pela estrada de pedra entre as árvores floridas.","alameda",318,790,86]};
+ mirante:["Mirante das Quaresmeiras","A vista do vale, com as quaresmeiras floridas. Falta a foto tirada do próprio mirante.","serra",232,654,124],
+ banheiros:["Banheiros","Masculino e feminino, na lateral do palco.","",244,536,86],
+ chuveiros:["Chuveiros","Masculino e feminino, atrás do prédio, entre o palco e o salão.","",250,498,88],
+ cozinha:["Cozinha","Na parte de trás do prédio.","",252,458,74],
+ vagas:["Estacionamento dos chalés","Área prevista para os carros de quem se hospeda nos chalés.","",318,508,0],
+ entrada:["Recepção","A chegada, pela Estrada das Quaresmeiras.","alameda",318,790,86]};
 delete LUGAR.estacionamento; // ainda sem foto: no mapa é só texto
-const placaMapa=([k,[n,,,x,y,w]])=>`<g class="lug" tabindex="0" role="button" data-lug="${k}" aria-label="${n}, ver foto" transform="translate(${x} ${y})"><rect x="${-w/2-4}" y="-22" width="${w+8}" height="44" fill="transparent"/><rect class="pl" x="${-w/2}" y="-14" width="${w}" height="28" rx="7" fill="#fff"/><text y="6" text-anchor="middle" font-size="16.500" fill="#14302d">${n}</text></g>`;
+const placaMapa=([k,[n,,,x,y,w]])=>k==="vagas"?`<g class="lug" tabindex="0" role="button" data-lug="vagas" aria-label="${n}" transform="translate(${x} ${y})"><rect x="-24" y="-30" width="48" height="60" fill="transparent"/><rect class="pl" x="-13" y="-26" width="26" height="26" rx="6" fill="#fff"/><text y="-7" text-anchor="middle" font-size="18" font-weight="600" fill="#14302d">P</text></g>`
+ :k==="mirante"?`<g class="lug" tabindex="0" role="button" data-lug="mirante" aria-label="${n}, ver foto" transform="translate(${x} ${y})"><rect x="-66" y="-60" width="132" height="84" fill="transparent"/><rect class="pl" x="-62" y="-22" width="124" height="44" rx="7" fill="#fff"/><text y="-4" text-anchor="middle" font-size="16" fill="#14302d">Mirante das</text><text y="14" text-anchor="middle" font-size="16" fill="#14302d">Quaresmeiras</text></g>`
+ :`<g class="lug" tabindex="0" role="button" data-lug="${k}" aria-label="${n}" transform="translate(${x} ${y})"><rect x="${-w/2-4}" y="-19" width="${w+8}" height="38" fill="transparent"/><rect class="pl" x="${-w/2}" y="-14" width="${w}" height="28" rx="7" fill="#fff"/><text y="6" text-anchor="middle" font-size="16.500" fill="#14302d">${n}</text></g>`;
 const mapa=neutro=>`<svg class="mapa" viewBox="-60 0 460 840" role="group" aria-label="Mapa do complexo">
 <rect x="-60" width="460" height="840" fill="#cfe2e8"/>
 <path d="M-60 104-20 88 50 104 110 112 300 104 350 84 400 100V200H-60z" fill="#86a792"/>
@@ -270,6 +277,10 @@ ${[[-30,668,"#c4533c"],[-2,684,"#3d638c"],[-34,704,"#f4bd1f"],[24,716,"#c4533c"]
 <g font-size="15" fill="#14302d" text-anchor="middle"><text x="-2" y="392">Estaciona-</text><text x="-8" y="408">mento</text></g>
 <g font-size="15" fill="#fff" text-anchor="middle" stroke="#1f4636" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><text x="-14" y="522">Casa do</text><text x="-14" y="538">caseiro</text></g>
 <g transform="translate(256 790)"><path d="M-11-9h22v18h-22z" fill="#b5573f"/><path d="M-11 0h22v9h-22z" fill="#96432f"/></g>
+<g><path d="M186 600a28 26 0 0 0 56 0z" fill="#b98a5a" stroke="#6b4f33" stroke-width="3"/><path d="M196 602v17M205 602v22M214 602v24M223 602v22M232 602v17" stroke="#8a6a45" stroke-width="1.500"/><path d="M182 600h64" stroke="#6b4f33" stroke-width="3"/></g>
+<g stroke="#14302d" stroke-width="1.500"><path d="M230 458H216M208 498H206M204 536H196" /><g fill="#fff"><circle cx="214" cy="458" r="4"/><circle cx="203" cy="498" r="4"/><circle cx="188" cy="538" r="4"/></g></g>
+${[[302,524,"#3d638c"],[326,526,"#fff"]].map(([x,y,c])=>`<g transform="translate(${x} ${y}) rotate(90)"><rect x="-11" y="-6" width="22" height="12" rx="4" fill="${c}" stroke="#14302d" stroke-width=".8"/><rect x="-4" y="-4.500" width="9" height="9" rx="1.500" fill="#14302d" opacity=".55"/></g>`).join("")}
+<text transform="translate(97 652) rotate(57.500)" text-anchor="middle" font-size="15" fill="#fff" stroke="#1f4636" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Estrada das Quaresmeiras</text>
 ${Object.entries(LUGAR).map(placaMapa).join("")}
 ${chales.map(c=>{const ok=neutro||serve(c),cor=neutro?["#c4654a","#a44c36","#fff"]:ok?["#f9cd45","#e8ad0c","#14302d"]:["#98a39f","#7c8b86","#fff"],w=c.ad?28:34;
  return `<g class="ch" tabindex="0" role="button" data-ch="${c.n}" aria-label="Chalé ${c.n}${c.ad?", adaptado para cadeirantes":""}${neutro?"":ok?", livre":", "+motivo(c)}" transform="translate(${c.x} ${c.y})"><rect class="halo" x="${-w-8}" y="-20" width="${w*2+12}" height="40" rx="6"/><path d="M${-w-5}-7h8v20h-8z" fill="#6d5844"/><path d="M${-w}-15h${w*2}v31h${-w*2}z" fill="#14302d" opacity=".35" transform="translate(2 3)"/><path d="M${-w}-15h${w*2}v15h${-w*2}z" fill="${cor[0]}"/><path d="M${-w} 0h${w*2}v15h${-w*2}z" fill="${cor[1]}"/><path d="M${-w}-15h${w*2}v30h${-w*2}z" fill="none" stroke="${ok&&!neutro?"#14302d":"#fff"}" stroke-width="1.500"/>${c.ad?`<path d="M28 4h18l-18 11z" fill="#e6eaea" stroke="#14302d" stroke-width="1" stroke-linejoin="round"/>`:""}<text y="6" text-anchor="middle" font-size="19" font-weight="600" fill="${cor[2]}">${c.n}</text></g>`}).join("")}</svg>`;
@@ -298,7 +309,7 @@ function vInicio(){return `<section class="hero"><picture><source media="(min-wi
 <section class="wrap" style="padding-top:0"><h2>Conheça o lugar</h2><div class="fotos">
 <figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
 <figure><img src="${F.fila}" alt="Chalés de tijolo em fila"><figcaption>Os chalés, com varanda</figcaption></figure>
-<figure><img src="${F.alameda}" alt="Estrada de pedra entre árvores floridas"><figcaption>A entrada florida</figcaption></figure>
+<figure><img src="${F.alameda}" alt="Estrada de pedra entre árvores floridas"><figcaption>Estrada das Quaresmeiras</figcaption></figure>
 <figure><img src="${F.campo}" alt="Campo gramado e jardim"><figcaption>Campo e jardim</figcaption></figure>
 <figure><img src="${F.riacho}" alt="Pedras empilhadas num riacho"><figcaption>Riacho</figcaption></figure>
 <figure><img src="${F.sol}" alt="Pôr do sol atrás do jardim"><figcaption>Fim de tarde no jardim</figcaption></figure>
@@ -375,7 +386,7 @@ function vPainel(){limpa();
 /* ---------- janelas ---------- */
 const dlg=$("#dlg");
 function abre(h,comFoto){dlg.className=comFoto?"":"semfoto";dlg.innerHTML=`<button class="fecha" data-a="fecha" aria-label="Fechar">${ico("x")}</button>${h}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function jLugar(k){const[n,d,f,,,,ir,b]=LUGAR[k];abre(`<img class="foto" src="${F[f]}" alt="${n}"><div class="corpo"><div><h3>${n}</h3><p class="muted">${d}</p></div>${ir?`<button class="btn full" data-ir="${ir}">${b}</button>`:""}</div>`,true)}
+function jLugar(k){const[n,d,f,,,,ir,b]=LUGAR[k];abre(`${f?`<img class="foto" src="${F[f]}" alt="${n}">`:""}<div class="corpo"><div><h3>${n}</h3><p class="muted">${d}</p></div>${ir?`<button class="btn full" data-ir="${ir}">${b}</button>`:""}</div>`,!!f)}
 function jChale(n){const c=chales[n-1];
  if(tela==="inicio"||!(de&&ate))return abre(`${foto()}<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">${detalhe(c)[0].toUpperCase()+detalhe(c).slice(1)}. ${rs(c.preco)} por noite. Falta a foto deste chalé.</p></div><button class="btn full" data-ir="chales">Escolher as datas</button></div>`,true);
  if(!serve(c))return abre(`<div class="corpo"><h3>Chalé ${n}</h3><p>Não disponível: ${motivo(c)}.</p><button class="btn sec" data-a="fecha">Escolher outro</button></div>`);
