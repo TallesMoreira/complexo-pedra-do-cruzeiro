@@ -128,9 +128,23 @@ input,select{min-height:48px;border:1px solid #889a96;border-radius:10px;padding
 .grade .b{z-index:2;margin:8px 4px;border-radius:8px;color:#fff;font-size:14px;text-align:left;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .grade .ocup{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:17px;padding:0;background:color-mix(in srgb,var(--ipe) calc(var(--o)*70%),var(--card))}.grade .ocup small{font-size:12px;color:var(--ink2)}
 .k-site{background:var(--site)}.k-fone{background:var(--fone)}.k-bloq{background:#66756f}.grade .k-pix{background:var(--ipe);color:var(--ink)}
-.abas{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:4px;max-width:360px;margin-top:16px}
+.abas{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:4px;max-width:480px;margin-top:16px}
 .abas button{flex:1;min-height:40px;border-radius:6px}.abas button[aria-pressed=true]{background:#fff}
 .preco{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.preco>span:nth-child(2){flex:1}.preco input{width:112px;text-align:right}
+
+/* hóspedes */
+fieldset{border:0;padding:0;margin:0 0 28px;display:grid;gap:16px;min-width:0}legend{font-size:20px;font-weight:600;padding:0;margin-bottom:12px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.cx{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;font-size:16px;color:var(--ink);cursor:pointer}.cx input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--deep);margin:0}.cx small,.passos small{display:block;font-size:14px;color:var(--ink2)}
+.nota{background:var(--ipe-soft);border-radius:10px;padding:12px 16px;font-size:14px}
+.passos{list-style:none;margin:0;padding:0}.passos li{position:relative;display:flex;gap:12px;padding-bottom:16px}.passos li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}.passos i{width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid #889a96;display:grid;place-items:center;flex:none}.passos .ok i{background:var(--ipe);border-color:var(--ipe)}.passos .ico{width:16px;height:16px}
+.hosp+.hosp{margin-top:8px}.tarefa{padding:12px 0;border-top:1px solid var(--line)}.tarefa:first-of-type{margin-top:8px}.prox{border-top:1px solid var(--line)}.prox .item{border:0;flex:1;min-width:0}.prox .btn,.tarefa .btn{padding:0 12px;font-size:14px;white-space:nowrap}
+.regras{list-style:none;margin:0;padding:0;display:grid;gap:16px}.regras b{display:block;font-weight:600}#quadro p b{font-weight:600}
+.extra{display:grid;grid-template-columns:1fr 96px;gap:12px;margin-top:20px;align-items:end}.extra .btn{grid-column:1/-1}
+.tira{width:32px;height:32px;border-radius:8px;background:var(--soft);display:inline-grid;place-items:center;vertical-align:middle}.tira .ico{width:16px;height:16px}
+.preco.regra span{flex:1}.preco.regra input{width:124px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 0;border-top:1px solid var(--line);font-weight:400}th{color:var(--ink2);font-size:14px}td:last-child,th:last-child{text-align:right}
+@media print{body>*:not(dialog){display:none!important}dialog{position:static!important;max-height:none!important;width:100%!important;overflow:visible!important}.fecha,.naoimp{display:none!important}}
 
 @media(min-width:800px){
   .wrap{padding-top:40px}
@@ -178,7 +192,7 @@ const I={
  grupo:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 14c3 0 5 2 5 5"/>',
  zap:'<path d="M4 20l1.300-4A8 8 0 1 1 8.500 19zM9 9c0 3 3 6 6 6"/>',
  roda:'<circle cx="10" cy="4" r="1.500"/><path d="M10 8v6h5l3 6M10 10.500h4M8 11.500a5 5 0 1 0 6.500 6.500"/>',
- volta:'<path d="M15 5l-7 7 7 7"/>', vai:'<path d="M9 5l7 7-7 7"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ certo:'<path d="m5 12 5 5 9-10"/>', volta:'<path d="M15 5l-7 7 7 7"/>', vai:'<path d="M9 5l7 7-7 7"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
  pedra:'<path d="M2 20c3-7 5-12 9-14 0-3 5-3 5 0 3 3 4 8 6 14zM11 6c2 1 4 1 5 0"/>'
 };
 const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -187,9 +201,10 @@ const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</s
 const chales=[
  {n:1,cap:4,preco:390,x:274,y:574,ad:true},{n:2,cap:2,preco:280,x:341,y:394},{n:3,cap:4,preco:390,x:338,y:352},{n:4,cap:4,preco:390,x:335,y:310},
  {n:5,cap:5,preco:450,x:332,y:268},{n:6,cap:4,preco:390,x:329,y:226},{n:7,cap:6,preco:520,x:326,y:184}];
-/* hotel de barracas (8 e 9) e área livre (10). Limites estimados pela vista aérea: ~560 m² abertos */
+/* hotel de barracas (8 e 9) e área livre (10). Limite de 30 barracas dado pelo dono; 60 pessoas = 2 por barraca (estimativa) */
 const barracas=[{n:8,b:1,cap:3,preco:160},{n:9,b:2,cap:3,preco:160}];
-const area={n:10,maxP:30,maxB:12,preco:40};
+const regras={entra:"14:00",sai:"11:00",tarde:80,arruma:2,devolve:7};
+const area={n:10,maxP:60,maxB:30,preco:40};
 const UN=[...chales,...barracas,area], un=n=>UN[n-1];
 const nomeDe=c=>c===area?"Área livre do camping":c.b?`Barraca ${c.b} do hotel`:`Chalé ${c.n}`;
 const detalhe=c=>`até ${c.cap} pessoas${c.ad?", adaptado para cadeirantes":""}`;
@@ -199,18 +214,18 @@ const add=(ch,de,ate,nome,tipo,extra={})=>{const r={id:++id,ch,de,ate,nome,tipo,
  .forEach(([c,a,b,n,t])=>add(c,mais(HOJE,a),mais(HOJE,b),n,t));
 for(let c=1;c<=7;c++) add(c,mais(HOJE,16),mais(HOJE,18),"Grupo Horizonte","fone");
 const limpa=()=>{for(let i=R.length-1;i>=0;i--) if(R[i].tipo==="pix"&&R[i].fim<=Date.now()) R.splice(i,1)};
-const livre=(ch,a,b)=>{limpa();return !R.some(r=>r.ch===ch&&r.de<b&&a<r.ate)};
+const livre=(ch,a,b)=>{limpa();return !R.some(r=>r.ch===ch&&r.sit!=="naoveio"&&r.de<b&&a<r.ate)};
 
 for(const[a,b,n,p,q]of[[0,2,"Turma da Trilha",8,4],[1,3,"Pedro Sales",2,1],[2,4,"Escoteiros Aurora",18,7],[9,11,"Casal Moura",2,1]])add(10,mais(HOJE,a),mais(HOJE,b),n,"site",{pess:p,barr:q});
 add(8,mais(HOJE,2),mais(HOJE,4),"Júlia Freitas","site");
 /* vagas que sobram na área livre, contando a noite mais cheia do período */
-const vagas=(a,b)=>{limpa();let P=area.maxP,B=area.maxB;for(let s=a;s<b;s=mais(s,1)){let p=0,q=0;for(const r of R)if(r.ch===10&&r.de<=s&&s<r.ate){p+=r.pess;q+=r.barr}P=Math.min(P,area.maxP-p);B=Math.min(B,area.maxB-q)}return{p:Math.max(0,P),b:Math.max(0,B)}};
+const vagas=(a,b)=>{limpa();let P=area.maxP,B=area.maxB;for(let s=a;s<b;s=mais(s,1)){let p=0,q=0;for(const r of R)if(r.ch===10&&r.sit!=="naoveio"&&r.de<=s&&s<r.ate){p+=r.pess;q+=r.barr}P=Math.min(P,area.maxP-p);B=Math.min(B,area.maxB-q)}return{p:Math.max(0,P),b:Math.max(0,B)}};
 const cabe=(a,b,p,q)=>{const v=vagas(a,b);return v.p>=p&&v.b>=q};
 /* ---------- estado ---------- */
 let lugar="chale", barr=1;
 const disponivel=c=>c===area?cabe(de,ate,pessoas,barr):livre(c.n,de,ate);
 const total=c=>c.preco*noites(de,ate)*(c===area?pessoas:1);
-let tela="inicio", modo="C", aba="cal", pessoas=2, de=null, ate=null, atual=null, escolhido=null;
+let tela="inicio", modo="C", aba="hoje", pessoas=2, de=null, ate=null, atual=null, escolhido=null;
 let mes=dt(HOJE); mes.setDate(1);
 let ini=mais(HOJE,-1), relogio=null;
 function ir(t){tela=t;desenha();scrollTo(0,0)}
@@ -319,8 +334,9 @@ const FUT={
  grupo:["A escola ou instituição sugere uma data e diz o tamanho do grupo e a idade dos visitantes.","Você aprova antes de confirmar"]};
 
 function vInicio(){return `<section class="hero"><picture><source media="(min-width:800px)" srcset="${F.entrada}"><img src="${F.capa}" alt="Chalés de tijolo com a pedra ao fundo"></picture><div class="txt"><div class="logo">${ico("pedra")}Complexo Turístico Pedra do Cruzeiro</div><h1>Passe a noite aos pés da pedra</h1><p>Chalés, camping e campo de futebol em Dom Viçoso, Ervália, Minas Gerais</p></div></section>
-<div class="wrap escolha"><div><h2>O que você quer fazer?</h2><p class="muted" style="margin-top:8px">Escolha uma placa para ver as datas livres</p></div>
+<div class="wrap escolha" style="padding-bottom:16px"><div><h2>O que você quer fazer?</h2><p class="muted" style="margin-top:8px">Escolha uma placa para ver as datas livres</p></div>
 <nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
+<div class="wrap" style="padding-top:0;padding-bottom:40px"><button class="btn sec full" data-ir="busca">Já tenho reserva</button></div>
 <section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Toque num chalé ou num lugar para ver a foto</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div>${mapa(true)}${notaMapa}</div></section>
 <section class="wrap" style="padding-top:0"><h2>Conheça o lugar</h2><div class="fotos">
 <figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
@@ -379,7 +395,7 @@ function vEscolha(){if(lugar==="camping")return vAcampar();const liv=chales.filt
 function conta(c){const n=noites(de,ate),t=total(c);return `<div class="conta"><div class="linha"><span class="muted">${curta(de)} até ${curta(ate)}</span><span>${pl(n,"noite","noites")}</span></div><div class="linha"><span class="muted">${rs(c.preco)} por ${c===area?"pessoa e noite":"noite"}</span><span>${pl(pessoas,"pessoa","pessoas")}${c===area?`, ${pl(barr,"barraca","barracas")}`:""}</span></div><div class="linha tot"><span>Total</span><span>${rs(t)}</span></div><div class="linha"><span class="muted">Sinal agora, por PIX</span><span>${rs(t/2)}</span></div><div class="linha"><span class="muted">Na chegada</span><span>${rs(t/2)}</span></div></div>`}
 
 function vDados(){const c=escolhido;return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="escolha">${ico("volta")}Trocar ${lugar==="camping"?"opção":"chalé"}</button><h2>Reservar: ${nomeDe(c)}</h2></div><div class="painel">${conta(c)}</div>
-<form id="fDados" style="display:grid;gap:16px"><label>Seu nome<input name="nome" autocomplete="off" required maxlength="60"></label><label>Seu WhatsApp<input name="fone" inputmode="tel" autocomplete="off" required maxlength="20" placeholder="(00) 00000-0000"></label><p class="small muted">Você não precisa criar conta. Nesta demonstração, pode inventar os dados.</p><button class="btn full">Ir para o PIX</button></form></div></div>`}
+<form id="fDados" style="display:grid;gap:16px"><label>Seu nome<input name="nome" autocomplete="off" required maxlength="60"></label><label>Seu WhatsApp<input name="fone" inputmode="tel" autocomplete="off" required maxlength="20" placeholder="(00) 00000-0000"></label>${pessoas>1?`<label>Quantos são menores de 18 anos<select name="men">${Array.from({length:pessoas},(_,i)=>`<option value="${i}">${i||"Nenhum"}</option>`).join("")}</select></label>`:""}<div><label class="cx"><input type="checkbox" required><span>Li e aceito as regras da hospedagem</span></label><button type="button" class="btn sec" data-a="regras">Ler as regras</button></div><p class="small muted">Quem reserva precisa ter 18 anos ou mais. Você não precisa criar conta. Nesta demonstração, pode inventar os dados.</p><button class="btn full">Ir para o PIX</button></form></div></div>`}
 
 function qrFalso(){let h="",s=7;for(let y=0;y<25;y++)for(let x=0;x<25;x++){s=(s*1103515245+12345)%2147483648;const canto=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!canto&&s%100<48)h+=`<path d="M${x} ${y}h1v1h-1z"/>`}
  [[0,0],[18,0],[0,18]].forEach(([x,y])=>h+=`<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z"/>`);return `<svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="Código PIX de mentira" shape-rendering="crispEdges" fill="#14302d">${h}</svg>`}
@@ -389,32 +405,32 @@ function vPix(){const c=escolhido;return `<div class="wrap"><div class="estreito
 
 function vPronto(){const c=escolhido;return `<div class="wrap"><div class="estreito"><div><h2>Reserva confirmada, ${esc(atual.nome.split(" ")[0])}</h2><p class="muted" style="margin-top:8px">${nomeDe(c)}, de ${curta(de)} até ${curta(ate)}</p></div><div class="painel" style="padding:0;overflow:hidden">${lugar==="camping"?cenaCamping():foto()}<div style="padding:16px">${conta(c)}</div></div>
 <div><p class="small muted" style="margin-bottom:8px">Aviso que você, dono, receberia</p><div class="balao">Nova reserva: ${esc(atual.nome)}, ${nomeDe(c)}, ${curta(de)} até ${curta(ate)}, ${pl(pessoas,"pessoa","pessoas")}${c===area?` e ${pl(barr,"barraca","barracas")}`:""}. Sinal pago.</div></div>
-<button class="btn full" data-a="verPainel">Ver a reserva no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
+<div class="painel" style="display:grid;gap:12px"><h3>Próximo passo: as fichas dos hóspedes</h3><p class="muted">Preencha agora e, na chegada, é só mostrar o documento. Seu código é <b style="color:var(--ink)">${cod(atual)}</b>.</p><button class="btn full" data-a="abreMinha">Preencher as fichas</button></div><button class="btn sec full" data-a="verPainel">Ver a reserva no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
 
 function vFuturo(){const o=OPC[tela],f=FUT[tela];return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${o[1]}</h2></div><img class="capa" src="${F[{camping:"serra",campo:"campo",sala:"salao",grupo:"alameda"}[tela]]}" alt="Foto do complexo"><div class="painel" style="display:grid;gap:12px"><p>${f[0]}</p><p><b style="font-weight:600">${f[1]}</b></p></div><p class="muted">Esta parte ainda não funciona na demonstração. Por enquanto, só chalés e camping podem ser testados.</p><button class="btn full" data-ir="chales">Testar a reserva de chalé</button></div></div>${botaoZap}`}
 
 /* ---------- painel do dono ---------- */
 const TIPO={site:"Reserva pelo site",fone:"Reserva por telefone",pix:"Aguardando PIX",bloq:"Data bloqueada"};
 function vPainel(){limpa();
- const reais=R.filter(r=>r.tipo!=="bloq"&&r.tipo!=="pix");
- const li=(l,v)=>l.length?`<ul>${l.map(r=>`<li class="linha"><span>${esc(r.nome)}</span><span class="muted">${nomeDe(un(r.ch))}</span></li>`).join("")}</ul>`:`<p class="muted" style="margin-top:8px">${v}</p>`;
+ if(pv){const r=acha(pv.id);if(r&&pv.t==="ficha")return vFicha();if(r)return `<div class="wrap">${pv.t==="entrada"&&!r.sit?vEntrada(r):vEstadia(r)}</div>`;pv=null}
  let corpo;
- if(aba==="cal"){
+ if(aba==="hoje")corpo=vHoje();else if(aba==="lei")corpo=vLei();
+ else if(aba==="cal"){
   const fim=mais(ini,14);let g=`<div class="q" style="grid-area:1/1;border-top:0"></div>`;
   for(let i=0;i<14;i++){const s=mais(ini,i),w=dt(s).getDay(),f=w===0||w===6?"fds":"";g+=`<div class="d ${f} ${s===HOJE?"hoje":""}" style="grid-area:1/${i+2}"><small>${SEM[w]}</small>${dt(s).getDate()}</div>`;
    const o=vagas(s,mais(s,1)),usa=area.maxP-o.p;g+=`<button class="v ${f} ocup" data-area="${s}" aria-label="Área livre, ${curta(s)}, ${usa} de ${area.maxP} pessoas" style="grid-area:11/${i+2};--o:${Math.min(1,usa/area.maxP)}">${usa}<small>de ${area.maxP}</small></button>`;
    [...chales,...barracas].forEach(c=>g+=s<HOJE?`<span class="v ${f}" style="grid-area:${c.n+1}/${i+2}"></span>`:`<button class="v ${f}" data-vago="${c.n}|${s}" aria-label="${nomeDe(c)}, ${curta(s)}, livre" style="grid-area:${c.n+1}/${i+2}"></button>`)}
   UN.forEach(c=>g+=`<div class="q" style="grid-area:${c.n+1}/1">${c===area?"Área livre":c.b?`Barraca ${c.b}`:`Chalé ${c.n}`}</div>`);
-  R.filter(r=>r.ch<10&&r.de<fim&&r.ate>ini).forEach(r=>{const a=Math.max(0,noites(ini,r.de)),b=Math.min(14,noites(ini,r.ate));g+=`<button class="b k-${r.tipo}" data-res="${r.id}" style="grid-area:${r.ch+1}/${a+2}/${r.ch+2}/${b+2}">${esc(r.nome)}</button>`});
+  R.filter(r=>r.ch<10&&r.sit!=="naoveio"&&r.de<fim&&r.ate>ini).forEach(r=>{const a=Math.max(0,noites(ini,r.de)),b=Math.min(14,noites(ini,r.ate));g+=`<button class="b k-${r.tipo}" data-res="${r.id}" style="grid-area:${r.ch+1}/${a+2}/${r.ch+2}/${b+2}">${esc(r.nome)}</button>`});
   const x=dt(ini),y=dt(mais(ini,13));
-  corpo=`<div class="resumo"><section class="painel"><h3>Chegam hoje</h3>${li(reais.filter(r=>r.de===HOJE),"Ninguém chega hoje")}</section><section class="painel"><h3>Saem hoje</h3>${li(reais.filter(r=>r.ate===HOJE),"Ninguém sai hoje")}</section></div>
-  <div class="calhead"><button data-sem="-7" aria-label="Semana anterior">${ico("volta")}</button><h3>${x.getDate()} ${MES[x.getMonth()].slice(0,3)} a ${y.getDate()} ${MES[y.getMonth()].slice(0,3)}</h3><button data-sem="7" aria-label="Próxima semana">${ico("vai")}</button></div>
+  corpo=`<div class="calhead" style="margin-top:20px"><button data-sem="-7" aria-label="Semana anterior">${ico("volta")}</button><h3>${x.getDate()} ${MES[x.getMonth()].slice(0,3)} a ${y.getDate()} ${MES[y.getMonth()].slice(0,3)}</h3><button data-sem="7" aria-label="Próxima semana">${ico("vai")}</button></div>
   <div class="rolar"><div class="grade">${g}</div></div>
   <div class="leg"><span style="--c:var(--site)">Pelo site</span><span style="--c:var(--fone)">Por telefone</span><span style="--c:var(--ipe)">Aguardando PIX</span><span style="--c:#66756f">Bloqueado</span></div>
   <p class="muted small" style="margin-top:12px">Toque num dia vazio para bloquear ou lançar uma reserva por telefone. Toque numa reserva para ver os detalhes. Na área livre, o número mostra quantas pessoas vão acampar naquela noite.</p>`;
  }else corpo=`<section class="painel" style="margin-top:20px;max-width:560px"><h3>Preço por noite</h3><p class="muted small" style="margin:4px 0 12px">Mude aqui e o site do cliente muda na hora</p>${[...chales,...barracas].map(c=>`<label class="preco"><span class="num">${c.b||c.n}</span><span>${nomeDe(c)}, até ${c.cap} pessoas</span><input type="number" min="1" max="9999" step="1" inputmode="numeric" value="${c.preco}" data-preco="${c.n}" aria-label="Preço: ${nomeDe(c)}, em reais"></label>`).join("")}</section>
- <section class="painel" style="margin-top:16px;max-width:560px"><h3>Área livre do camping</h3>${[["preco","Preço por pessoa e noite"],["maxP","Máximo de pessoas por noite"],["maxB","Máximo de barracas por noite"]].map(([k,n])=>`<label class="preco"><span class="num">${ico(k==="maxP"?"grupo":"barraca")}</span><span>${n}</span><input type="number" min="1" max="9999" step="1" inputmode="numeric" value="${area[k]}" data-limite="${k}"></label>`).join("")}</section>`;
- return `<div class="wrap"><h2>Chalés e camping</h2><div class="abas"><button data-aba="cal" aria-pressed="${aba==="cal"}">Calendário</button><button data-aba="preco" aria-pressed="${aba==="preco"}">Preços</button></div>${corpo}</div>`}
+ <section class="painel" style="margin-top:16px;max-width:560px"><h3>Área livre do camping</h3>${[["preco","Preço por pessoa e noite"],["maxP","Máximo de pessoas por noite"],["maxB","Máximo de barracas por noite"]].map(([k,n])=>`<label class="preco"><span class="num">${ico(k==="maxP"?"grupo":"barraca")}</span><span>${n}</span><input type="number" min="1" max="9999" step="1" inputmode="numeric" value="${area[k]}" data-limite="${k}"></label>`).join("")}</section>
+ <section class="painel" style="margin-top:16px;max-width:560px"><h3>Regras da hospedagem</h3><p class="muted small" style="margin:4px 0 12px">O cliente lê e aceita estas regras antes de pagar</p>${[["entra","Entrada a partir das","time"],["sai","Saída até as","time"],["tarde","Entrar antes ou sair depois, em reais",0,9999],["arruma","Arrumação do chalé a cada quantos dias",1,30],["devolve","Dias antes da entrada para devolver o sinal",0,90]].map(([k,n,a,z])=>`<label class="preco regra"><span>${n}</span><input ${a==="time"?'type="time"':`type="number" min="${a}" max="${z}" inputmode="numeric"`} value="${regras[k]}" data-regra="${k}"></label>`).join("")}<p class="erro" id="eRegra" role="alert" hidden></p></section>`;
+ return `<div class="wrap"><h2>Chalés e camping</h2><div class="abas"><button data-aba="hoje" aria-pressed="${aba==="hoje"}">Hoje</button><button data-aba="cal" aria-pressed="${aba==="cal"}">Calendário</button><button data-aba="preco" aria-pressed="${aba==="preco"}">Ajustes</button><button data-aba="lei" aria-pressed="${aba==="lei"}">Normas</button></div>${corpo}</div>`}
 
 /* ---------- janelas ---------- */
 const dlg=$("#dlg");
@@ -428,18 +444,201 @@ function jChale(n){const c=un(n);
  abre(`${foto()}<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">${detalhe(c)[0].toUpperCase()+detalhe(c).slice(1)}. Falta a foto deste chalé.</p></div>${conta(c)}<button class="btn full" data-reservar="${n}">Reservar o Chalé ${n}</button></div>`,true)}
 function jZap(){const t=tela==="chales"||tela==="escolha"?(de&&ate?`Oi, quero ${lugar==="camping"?"acampar":"um chalé"} de ${curta(de)} até ${curta(ate)} para ${pl(pessoas,"pessoa","pessoas")}`:`Oi, tenho interesse ${lugar==="camping"?"no camping":"nos chalés"}`):OPC[tela]?`Oi, quero saber mais sobre: ${OPC[tela][1].toLowerCase()}`:"Oi, vim pelo site da Pedra do Cruzeiro";
  abre(`<div class="corpo"><h3>Aqui abriria o seu WhatsApp</h3><p class="muted">O cliente já chega com a mensagem pronta:</p><div class="balao">${t}</div><button class="btn sec" data-a="fecha">Entendi</button></div>`)}
-function jVago(n,s){abre(`<div class="corpo"><div><h3>${nomeDe(un(n))}</h3><p class="muted">A partir de ${curta(s)}</p></div><form id="fVago" data-n="${n}" data-s="${s}" style="display:grid;gap:16px"><label>O que você quer fazer<select name="tipo"><option value="fone">Lançar reserva por telefone</option><option value="bloq">Bloquear a data</option></select></label><label id="lNome">Nome do cliente<input name="nome" required maxlength="60" autocomplete="off"></label><label>Quantas noites<input name="n" type="number" min="1" max="30" value="1" required></label><p class="erro" role="alert" hidden></p><button class="btn">Salvar</button></form></div>`)}
-function jArea(s){limpa();const l=R.filter(r=>r.ch===10&&r.de<=s&&s<r.ate),o=vagas(s,mais(s,1));
+function jVago(n,s){abre(`<div class="corpo"><div><h3>${nomeDe(un(n))}</h3><p class="muted">A partir de ${curta(s)}</p></div><form id="fVago" data-n="${n}" data-s="${s}" style="display:grid;gap:16px"><label>O que você quer fazer<select name="tipo"><option value="fone">Lançar reserva por telefone</option><option value="bloq">Bloquear a data</option></select></label><div id="lNome" style="display:grid;gap:16px"><label>Nome do cliente<input name="nome" required maxlength="60" autocomplete="off"></label><label>WhatsApp do cliente<input name="fone" inputmode="tel" required maxlength="20" autocomplete="off"></label><div class="par"><label>Pessoas, ao todo<input name="p" type="number" min="1" max="${un(n).cap}" value="1" required></label><label>Menores de 18<input name="m" type="number" min="0" max="${un(n).cap-1}" value="0" required></label></div></div><label>Quantas noites<input name="n" type="number" min="1" max="30" value="1" required></label><p class="erro" role="alert" hidden></p><button class="btn">Salvar</button></form></div>`)}
+function jArea(s){limpa();const l=R.filter(r=>r.ch===10&&r.sit!=="naoveio"&&r.de<=s&&s<r.ate),o=vagas(s,mais(s,1));
  abre(`<div class="corpo"><div><h3>Área livre, ${curta(s)}</h3><p class="muted">Restam ${pl(o.p,"vaga","vagas")} e ${pl(o.b,"espaço","espaços")} de barraca</p></div>${l.length?`<div>${l.map(r=>`<button class="item" data-res="${r.id}"><span class="num">${r.pess}</span><span>${esc(r.nome)}<small>${pl(r.pess,"pessoa","pessoas")}, ${pl(r.barr,"barraca","barracas")}</small></span></button>`).join("")}</div>`:`<p>Ninguém acampando nessa noite.</p>`}
- ${s>=HOJE?`<form id="fArea" data-s="${s}" style="display:grid;gap:16px"><h3>Lançar reserva por telefone</h3><label>Nome do cliente<input name="nome" required maxlength="60" autocomplete="off"></label><div class="acoes" style="grid-template-columns:repeat(3,1fr)"><label>Pessoas<input name="p" type="number" min="1" max="200" value="2" required></label><label>Barracas<input name="q" type="number" min="1" max="100" value="1" required></label><label>Noites<input name="n" type="number" min="1" max="30" value="1" required></label></div><p class="erro" role="alert" hidden></p><button class="btn">Salvar</button></form>`:""}</div>`)}
-function jRes(i){const r=R.find(x=>x.id===i);if(!r)return desenha();abre(`<div class="corpo"><div><h3>${esc(r.nome)}</h3><p class="muted">${TIPO[r.tipo]}</p></div><div class="conta"><div class="linha"><span class="muted">Lugar</span><span>${nomeDe(un(r.ch))}</span></div>${r.pess?`<div class="linha"><span class="muted">Grupo</span><span>${pl(r.pess,"pessoa","pessoas")}${r.barr?`, ${pl(r.barr,"barraca","barracas")}`:""}</span></div>`:""}<div class="linha"><span class="muted">Entrada</span><span>${curta(r.de)}</span></div><div class="linha"><span class="muted">Saída</span><span>${curta(r.ate)}</span></div>${r.fone?`<div class="linha"><span class="muted">WhatsApp</span><span>${esc(r.fone)}</span></div>`:""}</div><button class="btn sec" data-tirar="${r.id}">${r.tipo==="bloq"?"Desbloquear a data":"Cancelar e liberar a data"}</button></div>`)}
+ ${s>=HOJE?`<form id="fArea" data-s="${s}" style="display:grid;gap:16px"><h3>Lançar reserva por telefone</h3><label>Nome do cliente<input name="nome" required maxlength="60" autocomplete="off"></label><label>WhatsApp do cliente<input name="fone" inputmode="tel" required maxlength="20" autocomplete="off"></label><div class="par"><label>Pessoas, ao todo<input name="p" type="number" min="1" max="200" value="2" required></label><label>Menores de 18<input name="m" type="number" min="0" max="199" value="0" required></label></div><div class="par"><label>Barracas<input name="q" type="number" min="1" max="100" value="1" required></label><label>Noites<input name="n" type="number" min="1" max="30" value="1" required></label></div><p class="erro" role="alert" hidden></p><button class="btn">Salvar</button></form>`:""}</div>`)}
+function jRes(i){const r=R.find(x=>x.id===i);if(!r)return desenha();abre(`<div class="corpo"><div><h3>${esc(r.nome)}</h3><p class="muted">${TIPO[r.tipo]}</p></div><div class="conta"><div class="linha"><span class="muted">Lugar</span><span>${nomeDe(un(r.ch))}</span></div>${r.pess?`<div class="linha"><span class="muted">Grupo</span><span>${pl(r.pess,"pessoa","pessoas")}${r.barr?`, ${pl(r.barr,"barraca","barracas")}`:""}</span></div>`:""}<div class="linha"><span class="muted">Entrada</span><span>${curta(r.de)}</span></div><div class="linha"><span class="muted">Saída</span><span>${curta(r.ate)}</span></div>${r.fone?`<div class="linha"><span class="muted">WhatsApp</span><span>${esc(r.fone)}</span></div>`:""}${r.tipo==="bloq"?"":`<div class="linha"><span class="muted">Situação</span><span>${SIT(r)}</span></div><div class="linha"><span class="muted">Código</span><span>${cod(r)}</span></div>`}</div>${["site","fone"].includes(r.tipo)?`<button class="btn" data-abrir="${r.id}">${r.sit?"Abrir estadia":"Abrir entrada e fichas"}</button>`:""}${r.sit?"":`<button class="btn sec" data-tirar="${r.id}">${r.tipo==="bloq"?"Desbloquear a data":"Cancelar e liberar a data"}</button>`}</div>`)}
+
+/* ---------- hóspedes: ficha, entrada, estadia e saída ---------- */
+const hora=s=>s.replace(/^0/,"").replace(":00","h").replace(":","h");
+const agora=()=>{const d=new Date();return `${d.getHours()}h${String(d.getMinutes()).padStart(2,"0")}`};
+const minutos=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+const cod=r=>"PC"+(1000+r.id*7919%9000);
+const ultimos=r=>String(r.fone||"").replace(/\D/g,"").slice(-4);
+const grupo=r=>r.hosp||(r.hosp=Array.from({length:r.pess||1},(_,i)=>({menor:i>=(r.pess||1)-(r.men||0),nome:i?"":r.nome})));
+const faltam=r=>grupo(r).filter(h=>!h.d).length;
+const valor=r=>r.valor??un(r.ch).preco*noites(r.de,r.ate)*(r.ch===10?r.pess:1);
+const pago=r=>r.pago??(r.tipo==="site"?valor(r)/2:0);
+const gastos=r=>(r.extras||[]).reduce((s,x)=>s+x.v,0);
+const saldo=r=>valor(r)+gastos(r)-pago(r);
+const temFNRH=r=>r.ch!==10;
+const sujo=new Map(), avisos=[];
+const SIT=r=>r.sit==="dentro"?"Hospedado":r.sit==="saiu"?"Saída feita":r.sit==="naoveio"?"Não veio":r.tipo==="pix"?"Aguardando PIX":faltam(r)?(faltam(r)===1?"Falta 1 ficha":`Faltam ${faltam(r)} fichas`):"Fichas prontas";
+const acha=i=>R.find(r=>r.id===i);
+let minha=null, ficha=null, pv=null;
+const marca=(ok,t,s="")=>`<li class="${ok?"ok":""}"><i>${ok?ico("certo"):""}</i><span>${t}${s?`<small>${s}</small>`:""}</span></li>`;
+const arrumacao=()=>regras.arruma===1?"Todo dia, entre 9h e 12h":`A cada ${regras.arruma} dias, entre 9h e 12h`;
+
+/* regras que o hóspede lê e aceita antes de pagar */
+function textoRegras(){const r=regras;return `<ul class="regras">
+<li><b>Entrada e saída</b>Entrada a partir das ${hora(r.entra)}. Saída até as ${hora(r.sai)}. A diária é de 24 horas e já inclui a limpeza entre um hóspede e outro, de até ${minutos(r.entra)-minutos(r.sai)} minutos.</li>
+<li><b>Entrar antes ou sair depois</b>Só se o lugar estiver livre. Combine antes pelo WhatsApp. Custa ${rs(r.tarde)}.</li>
+<li><b>Arrumação do chalé</b>${arrumacao()}, com limpeza e troca de roupa de cama e toalhas. Você pode dispensar. No camping, cada grupo cuida da sua barraca.</li>
+<li><b>Documento</b>Todos apresentam documento na chegada, inclusive crianças e adolescentes.</li>
+<li><b>Menores de 18 anos</b>Só com pai, mãe ou responsável legal. Com outra pessoa, é preciso autorização escrita dos pais com firma reconhecida, ou autorização do juiz.</li>
+<li><b>Cancelamento</b>Até 7 dias depois de reservar pelo site, devolvemos todo o sinal. Depois disso, devolvemos tudo se faltarem ${r.devolve} dias ou mais para a entrada. Com menos tempo, o sinal não volta.</li>
+<li><b>Acessibilidade</b>O Chalé 1 é adaptado e tem rampa. Fale com a gente sobre o que você precisa.</li></ul>`}
+function jRegras(){abre(`<div class="corpo"><div><h3>Regras da hospedagem</h3><p class="muted small">Valores e prazos de exemplo</p></div>${textoRegras()}<button class="btn" data-a="fecha">Fechar</button></div>`)}
+
+/* ----- lado do hóspede ----- */
+function vBusca(){const ex=R.find(r=>r.nome==="Renata Dias");return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>Abrir minha reserva</h2><p class="muted" style="margin-top:8px">O código aparece quando a reserva é confirmada</p></div>
+<form id="fBusca" style="display:grid;gap:16px"><label>Código da reserva<input name="c" required maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="PC0000"></label><label>4 últimos números do WhatsApp<input name="f" required inputmode="numeric" maxlength="4" autocomplete="off"></label><p class="erro" role="alert" hidden></p><button class="btn full">Abrir</button></form>
+${ex?`<p class="small muted">Para testar, use o código ${cod(ex)} e os números ${ultimos(ex)}</p>`:""}</div></div>${botaoZap}`}
+const linhaHosp=(r,h,i,q)=>`<button class="item" data-ficha="${r.id}|${i}|${q}"><span class="num" ${h.d?"":'style="background:var(--soft)"'}>${h.d?ico("certo"):i+1}</span><span>${esc(h.d?h.d.nome:h.nome||(h.menor?"Criança ou adolescente":"Hóspede "+(i+1)))}<small>${h.menor?"Menor de 18 anos, ":""}${h.d?"ficha pronta":"falta preencher"}</small></span><span class="r">${ico("vai")}</span></button>`;
+function contaEstadia(r){return `<div class="conta"><div class="linha"><span class="muted">Hospedagem</span><span>${rs(valor(r))}</span></div>${(r.extras||[]).map((x,i)=>`<div class="linha"><span class="muted">${esc(x.n)}</span><span>${rs(x.v)}${modo==="P"&&r.sit==="dentro"?` <button class="tira" data-tiraextra="${r.id}|${i}" aria-label="Tirar ${esc(x.n)}">${ico("x")}</button>`:""}</span></div>`).join("")}<div class="linha"><span class="muted">Já pago</span><span>${rs(pago(r))}</span></div><div class="linha tot"><span>Falta pagar</span><span>${rs(saldo(r))}</span></div></div>`}
+function vMinha(){const r=acha(minha);if(!r){tela="busca";return vBusca()}const g=grupo(r),f=faltam(r),c=un(r.ch);
+ return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${r.sit==="dentro"?"Boa estadia":r.sit==="saiu"?"Obrigado pela visita":r.sit==="naoveio"?"Reserva encerrada":f?"Adiante sua entrada":"Tudo pronto para a chegada"}</h2><p class="muted" style="margin-top:8px">${nomeDe(c)}, ${curta(r.de)} até ${curta(r.ate)}. Código ${cod(r)}</p></div>
+ <ol class="passos">${marca(true,"Reserva confirmada",pago(r)?`Já pago: ${rs(pago(r))}`:"Pagamento na chegada")}${marca(!f,"Fichas dos hóspedes",f?`${g.length-f} de ${g.length} prontas`:"Todas prontas")}${marca(!!r.entrou,"Entrada",r.entrou?`Feita às ${r.entrou}`:`${curta(r.de)}, a partir das ${hora(regras.entra)}. Leve os documentos.`)}${marca(!!r.saiu,"Saída",r.saiu?`Feita às ${r.saiu}`:`${curta(r.ate)}, até as ${hora(regras.sai)}`)}</ol>
+ ${r.sit?"":`<section class="painel"><h3>Quem vem</h3><p class="muted small" style="margin:4px 0 8px">Cada hóspede tem sua ficha. Preenchendo agora, na chegada é só mostrar o documento.</p>${g.map((h,i)=>linhaHosp(r,h,i,"c")).join("")}</section>
+ <label>A que horas você chega?<select data-chega="${r.id}"><option value="">Ainda não sei</option>${["14h às 16h","16h às 18h","18h às 20h","Depois das 20h"].map(x=>`<option ${r.chega===x?"selected":""}>${x}</option>`).join("")}</select></label>`}
+ ${r.sit==="dentro"&&r.ch<8?`<section class="painel linha"><div><h3>Arrumação do chalé</h3><p class="muted small">${r.semArruma?"Você dispensou a arrumação":arrumacao()}</p></div><button class="btn sec" data-arruma="${r.id}">${r.semArruma?"Voltar a receber":"Dispensar"}</button></section>`:""}
+ ${r.sit==="dentro"||r.sit==="saiu"?`<section class="painel">${contaEstadia(r)}</section>`:""}
+ <button class="btn sec full" data-a="regras">Ver regras da hospedagem</button>${r.sit?"":`<button class="btn sec full" data-cancela="${r.id}">Cancelar reserva</button>`}</div></div>${botaoZap}`}
+function devolucao(r){return noites(r.feita||HOJE,HOJE)<=7||noites(HOJE,r.de)>=regras.devolve?pago(r):0}
+function jCancela(i){const r=acha(i),v=devolucao(r);abre(`<div class="corpo"><h3>Cancelar a reserva?</h3><p>${nomeDe(un(r.ch))}, ${curta(r.de)} até ${curta(r.ate)}</p><p>${!pago(r)?"Nada foi pago ainda, então não há valor a devolver.":v?`Você recebe de volta ${rs(v)}, todo o sinal que pagou.`:`A reserva foi feita há mais de 7 dias e falta menos de ${pl(regras.devolve,"dia","dias")} para a entrada. Pelas regras, o sinal de ${rs(pago(r))} não volta.`}</p><button class="btn" data-a="fecha">Manter a reserva</button><button class="btn sec" data-cancelasim="${i}">Cancelar a reserva</button></div>`)}
+
+/* ----- ficha: campos do Anexo I da Portaria MTur 41/2025 ----- */
+const cpfOk=s=>{const n=s.replace(/\D/g,"");if(n.length!==11||/^(\d)\1+$/.test(n))return false;const dv=k=>{let t=0;for(let i=0;i<k;i++)t+=+n[i]*(k+1-i);return t*10%11%10};return dv(9)===+n[9]&&dv(10)===+n[10]};
+const idade=(n,ref)=>{const a=dt(n),b=dt(ref);let x=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))x--;return x};
+const UF="AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+const HERDA=["pais","cep","uf","cidade","rua","compl","bairro","motivo","origem","destino","transporte","placa"];
+const SEMDOC="Não tem documento";
+function vFicha(){const{id:rid,i,q}=ficha,r=acha(rid),g=grupo(r),h=g[i],d=h.d||{},v=k=>esc(d[k]??""),pri=g[0],igual=i>0&&pri.d&&temFNRH(r)&&!h.menor,mesmo=igual&&(!h.d||d.igual);
+ const campo=(k,t,o="")=>`<label>${t}<input name="${k}" value="${v(k)}" autocomplete="off" maxlength="80" ${o}></label>`;
+ const sel=(k,t,l)=>`<label>${t}<select name="${k}" required><option value="">Escolha</option>${l.map(x=>`<option ${d[k]===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`;
+ const nome=`<label>Nome completo<input name="nome" value="${esc(d.nome??h.nome??"")}" required maxlength="80" autocomplete="off"></label>`;
+ const nasc=`<label>Data de nascimento<input name="nasc" type="date" value="${v("nasc")}" min="1900-01-01" max="${HOJE}" required></label>`;
+ const resto=mesmo?"hidden disabled":"";
+ return `<div class="wrap"><div class="estreito"><div><button class="back" data-a="voltaFicha">${ico("volta")}Voltar</button><h2>${h.menor?"Ficha da criança ou adolescente":`Ficha do hóspede ${i+1}`}</h2><p class="muted" style="margin-top:8px">${q==="p"?"Preencha com a pessoa e o documento na sua frente":"Copie os dados do documento"}</p></div>
+ <button class="btn sec full" data-a="inventa">Preencher com dados inventados</button>
+ <form id="fFicha">${h.menor?`<fieldset><legend>Quem é</legend>${nome}${nasc}${campo("natural","Cidade onde nasceu","required")}
+ ${sel("doct","Documento que vai levar",["Carteira de identidade","Certidão de nascimento","Passaporte",SEMDOC])}<div data-semdoc>${campo("docn","Número do documento","required")}</div>
+ <p class="nota" data-avisodoc hidden>Leve ao menos a certidão de nascimento. Sem documento, o complexo é obrigado a avisar o Conselho Tutelar e a delegacia.</p></fieldset>
+ <fieldset><legend>Quem acompanha</legend>${sel("acomp","A criança ou adolescente vem com",["Pai ou mãe","Responsável legal","Outra pessoa, com autorização"])}${sel("resp","Nome de quem acompanha",g.filter(x=>!x.menor).map((x,k)=>x.d?x.d.nome:x.nome||`Hóspede ${k+1}`))}
+ <p class="nota" data-avisoaut hidden>Leve a autorização escrita dos pais com firma reconhecida, ou a autorização do juiz. Sem ela, a entrada não pode ser feita.</p></fieldset>`
+ :`<fieldset><legend>Quem é</legend>${nome}${campo("social","Nome social, se usar")}${nasc}${sel("sexo","Sexo",["Feminino","Masculino","Outro"])}${sel("nac","Nacionalidade",["Brasileira","Estrangeira"])}
+ <div data-br style="display:grid;gap:16px">${campo("cpf","CPF",'inputmode="numeric" required')}${campo("rg","Documento com foto: tipo e número",'placeholder="RG, CNH..." required')}</div><div data-ex hidden>${campo("passa","Número do passaporte","disabled")}</div></fieldset>
+ <fieldset><legend>Contato</legend>${campo("fone","Telefone",'required inputmode="tel"')}${campo("email","E-mail",'required type="email"')}</fieldset>
+ ${temFNRH(r)?`${igual?`<label class="cx" style="margin-bottom:16px"><input type="checkbox" name="igual" ${mesmo?"checked":""}><span>Mesmo endereço e mesma viagem de ${esc(pri.d.nome.split(" ")[0])}</span></label>`:""}
+ <fieldset data-resto ${resto}><legend>Onde mora</legend><label>País<input name="pais" value="${v("pais")||"Brasil"}" required maxlength="40" autocomplete="off"></label><div class="par">${campo("cep","CEP",'inputmode="numeric" required')}${sel("uf","Estado",[...UF,"Fora do Brasil"])}</div>${campo("cidade","Cidade","required")}${campo("rua","Rua e número","required")}${campo("compl","Complemento, se tiver")}${campo("bairro","Bairro","required")}</fieldset>
+ <fieldset data-resto ${resto}><legend>Sobre a viagem</legend>${sel("motivo","Motivo",["Lazer","Negócios","Outro"])}${campo("origem","De qual cidade está vindo","required")}${campo("destino","Para onde vai depois, se souber")}${sel("transporte","Como vem",["Veículo próprio","Ônibus ou van","Avião","Trem","Barco"])}${campo("placa","Placa do veículo, se vier de carro")}</fieldset>`:""}`}
+ <p class="erro" role="alert" hidden></p><p class="small muted" style="margin:12px 0 16px">${h.menor?"Estes dados são exigidos por lei para proteger crianças e adolescentes.":temFNRH(r)?"Estes dados são da ficha de hóspedes do Ministério do Turismo. Não são usados para propaganda.":"Estes dados ficam só com o complexo e não são usados para propaganda."}</p><button class="btn full">Salvar ficha</button></form></div></div>`}
+function ajustaFicha(){const f=$("#fFicha");if(!f)return;
+ const liga=(q,on)=>f.querySelectorAll(q).forEach(x=>{x.hidden=!on;if(x.tagName==="FIELDSET")x.disabled=!on;else x.querySelectorAll("input").forEach(y=>{y.disabled=!on;y.required=on})});
+ if(f.nac){const ex=f.nac.value==="Estrangeira";liga("[data-br]",!ex);liga("[data-ex]",ex)}
+ if(f.igual)liga("[data-resto]",!f.igual.checked);
+ if(f.doct){const s=f.doct.value===SEMDOC;liga("[data-semdoc]",!s);f.querySelector("[data-avisodoc]").hidden=!s;f.querySelector("[data-avisoaut]").hidden=!f.acomp.value.startsWith("Outra")}}
+const FALSOS=["Ana Teste da Silva","Bruno Teste Souza","Carla Teste Lima","Davi Teste Rocha"];
+function inventado(h,i,r){const p=grupo(r)[0];return h.menor?{nome:h.nome||"Bia Teste da Silva",nasc:(+HOJE.slice(0,4)-9)+"-03-10",natural:"Viçosa, MG",doct:"Carteira de identidade",docn:"MG-00.000.000",acomp:"Pai ou mãe",resp:p.d?.nome||p.nome}
+ :{nome:/\s/.test(h.nome)?h.nome:h.nome?h.nome+" Teste":FALSOS[i%4],social:"",nasc:"1988-05-20",sexo:"Feminino",nac:"Brasileira",cpf:"111.444.777-35",rg:"CNH 00000000000",fone:"(00) 00000-0000",email:"teste@exemplo.com",pais:"Brasil",cep:"00000-000",uf:"MG",cidade:"Viçosa",rua:"Rua de Exemplo, 10",compl:"",bairro:"Centro",motivo:"Lazer",origem:"Viçosa, MG",destino:"",transporte:"Veículo próprio",placa:"AAA0A00"}}
+function salvaFicha(f){const{id:rid,i,q}=ficha,r=acha(rid),g=grupo(r),h=g[i],d=Object.fromEntries(new FormData(f)),erro=(t,k)=>{const p=f.querySelector(".erro");p.hidden=false;p.textContent=t;f[k].focus()};
+ d.nome=d.nome.trim();if(!/\S+\s+\S+/.test(d.nome))return erro("Escreva o nome e o sobrenome, como no documento.","nome");
+ const a=idade(d.nasc,r.de);if(a<0)return erro("Confira a data de nascimento.","nasc");
+ if(h.menor&&a>=18)return erro("Esta pessoa terá 18 anos ou mais na entrada. Confira a data ou fale com a gente no WhatsApp.","nasc");
+ if(!h.menor&&a<18)return erro("Esta pessoa é menor de 18 anos, mas a reserva conta como adulto. Confira a data ou fale com a gente no WhatsApp.","nasc");
+ if(d.cpf!==undefined&&!cpfOk(d.cpf))return erro("O CPF não confere. Veja os números.","cpf");
+ if(d.igual)HERDA.forEach(k=>d[k]=g[0].d[k]);
+ h.d=d;h.visto=h.aut=false;
+ if(i===0)g.forEach(x=>{if(x!==h&&x.d?.igual)HERDA.forEach(k=>x.d[k]=d[k])});
+ if(q==="c")ir("minha");else{pv={t:"entrada",id:rid};desenha();scrollTo(0,0)}}
+
+/* ----- lado do dono ----- */
+const cx=(on,at,t)=>`<label class="cx"><input type="checkbox" ${on?"checked":""} ${at}><span>${t}</span></label>`;
+const linhaRes=(r,s)=>`<button class="item" data-abrir="${r.id}"><span class="num">${r.ch===10?ico("barraca"):r.ch>7?"B"+(r.ch-7):r.ch}</span><span>${esc(r.nome)}<small>${s}</small></span><span class="r">${ico("vai")}</span></button>`;
+function vHoje(){const v=R.filter(r=>["site","fone"].includes(r.tipo)),cheg=v.filter(r=>!r.sit&&r.de<=HOJE),dentro=v.filter(r=>r.sit==="dentro"&&r.ate>HOJE),saem=v.filter(r=>r.sit==="dentro"&&r.ate<=HOJE),prox=v.filter(r=>!r.sit&&r.de>HOJE&&r.de<=mais(HOJE,5)).sort((a,b)=>a.de<b.de?-1:1);
+ const bloco=(t,l,vazio,s)=>`<section class="painel"><h3>${t}</h3>${l.length?`<div style="margin-top:8px">${l.map(r=>linhaRes(r,s(r))).join("")}</div>`:`<p class="muted" style="margin-top:8px">${vazio}</p>`}</section>`;
+ return `${avisos.length?`<section class="painel" style="margin-top:20px"><h3>Para resolver</h3>${avisos.map((a,i)=>`<div class="linha tarefa"><span>${esc(a)}</span><button class="btn sec" data-resolve="${i}">Feito</button></div>`).join("")}</section>`:""}
+ <div class="resumo">${bloco("Chegam hoje",cheg,"Ninguém mais chega hoje",r=>`${nomeDe(un(r.ch))}. ${SIT(r)}${r.chega?`. Chega ${r.chega.toLowerCase()}`:""}${r.de<HOJE?`. Era para ${curta(r.de)}`:""}`)}${bloco("Saem hoje",saem,"Ninguém mais sai hoje",r=>`${nomeDe(un(r.ch))}. Até as ${hora(regras.sai)}${saldo(r)?`. Falta pagar ${rs(saldo(r))}`:""}`)}
+ ${bloco("Hospedados",dentro,"Ninguém hospedado agora",r=>`${nomeDe(un(r.ch))}. Saída ${curta(r.ate)}${r.semArruma?". Dispensou a arrumação":""}`)}
+ <section class="painel"><h3>Limpeza</h3>${sujo.size?[...sujo].map(([n,h])=>`<div class="linha tarefa"><span>${nomeDe(un(n))}<br><small class="muted">Desocupado às ${h}. Prazo: 3 horas.</small></span><button class="btn sec" data-limpo="${n}">Está limpo</button></div>`).join(""):`<p class="muted" style="margin-top:8px">Tudo limpo</p>`}</section></div>
+ <section class="painel"><h3>Próximos 5 dias</h3>${prox.length?prox.map(r=>`<div class="linha prox">${linhaRes(r,`${curta(r.de)}, ${nomeDe(un(r.ch))}. ${SIT(r)}`)}${faltam(r)?`<button class="btn sec" data-lembra="${r.id}" aria-label="Pedir as fichas de ${esc(r.nome)}">Pedir fichas</button>`:""}</div>`).join(""):`<p class="muted" style="margin-top:8px">Nenhuma chegada marcada</p>`}</section>`}
+function jLembra(i){const r=acha(i);abre(`<div class="corpo"><h3>Pedir as fichas</h3><p class="muted">O WhatsApp abriria com esta mensagem pronta:</p><div class="balao">Oi, ${esc(r.nome)}. Sua chegada na Pedra do Cruzeiro é ${curta(r.de)}, a partir das ${hora(regras.entra)}. Para entrar sem fila, preencha a ficha de cada hóspede no site, em "Já tenho reserva". Seu código é ${cod(r)}. No dia, traga os documentos de todos, também das crianças.</div><button class="btn" data-a="fecha">Entendi</button></div>`)}
+const pedeAut=h=>h.menor&&h.d?.acomp.startsWith("Outra");
+const faltaEntrar=r=>{const l=[],g=grupo(r),n=g.filter(h=>h.d&&!h.visto).length;if(r.de>HOJE)l.push(`chegar o dia da entrada, ${curta(r.de)}`);if(sujo.has(r.ch))l.push("terminar a limpeza");if(faltam(r))l.push(pl(faltam(r),"ficha por preencher","fichas por preencher"));if(n)l.push(pl(n,"documento por conferir","documentos por conferir"));if(g.some(h=>pedeAut(h)&&!h.aut))l.push("autorização do menor");if(!r.aceite)l.push("aceite das regras");return l};
+const nascido=d=>`Nasceu em ${dt(d.nasc).toLocaleDateString("pt-BR")}`;
+function vEntrada(r){const g=grupo(r),l=faltaEntrar(r);return `<div class="estreito"><div><button class="back" data-a="voltaHoje">${ico("volta")}Hoje</button><h2>Entrada de ${esc(r.nome)}</h2><p class="muted" style="margin-top:8px">${nomeDe(un(r.ch))}, ${curta(r.de)} até ${curta(r.ate)}, ${pl(g.length,"pessoa","pessoas")}. Código ${cod(r)}</p></div>
+ <section class="painel"><h3 style="margin-bottom:8px">1. Fichas e documentos</h3>${g.map((h,i)=>{const d=h.d,sd=d?.doct===SEMDOC;return `<div class="hosp">${linhaHosp(r,h,i,"p")}${d?`<p class="small muted">${h.menor?`${nascido(d)}, em ${esc(d.natural)}. ${sd?"Sem documento":`${esc(d.doct)} ${esc(d.docn)}`}. Vem com: ${esc(d.acomp.toLowerCase())}, ${esc(d.resp)}.`:`${nascido(d)}. ${d.passa?`Passaporte ${esc(d.passa)}`:`CPF ${esc(d.cpf)}. ${esc(d.rg)}`}.`}</p>
+ ${cx(h.visto,`data-visto="${r.id}|${i}|visto"`,sd?"Avisei o Conselho Tutelar e a delegacia, e guardei cópia do documento de quem acompanha":h.menor?"Conferi o documento e quem acompanha, e guardei cópia":"Conferi com o documento")}${pedeAut(h)?cx(h.aut,`data-visto="${r.id}|${i}|aut"`,"Recebi a autorização com firma reconhecida, ou a do juiz"):""}`:""}</div>`}).join("")}</section>
+ <section class="painel"><h3>2. Regras</h3>${r.tipo==="site"?`<p class="muted" style="margin-top:8px">Lidas e aceitas no site, na hora da reserva</p>`:cx(r.aceite,`data-aceite="${r.id}"`,"O hóspede leu e aceitou as regras")}<button class="btn sec" style="margin-top:12px" data-a="regras">Ver regras</button></section>
+ <section class="painel"><h3 style="margin-bottom:12px">3. Pagamento</h3>${contaEstadia(r)}${saldo(r)?`<button class="btn sec full" style="margin-top:12px" data-recebi="${r.id}">Recebi ${rs(saldo(r))}</button><p class="small muted" style="margin-top:8px">Se preferir, receba na saída</p>`:""}</section>
+ <div style="display:grid;gap:8px">${l.length?`<p class="nota">Falta: ${l.join(", ")}</p>`:""}<button class="btn full" data-entrar="${r.id}" ${l.length?"disabled":""}>Confirmar entrada</button>${r.de<=HOJE?`<button class="btn sec full" data-naoveio="${r.id}">O hóspede não veio</button>`:""}</div></div>`}
+function vEstadia(r){const g=grupo(r),s=r.vist||(r.vist={}),ok=!saldo(r)&&s.a&&s.b,fim=r.sit==="saiu";return `<div class="estreito"><div><button class="back" data-a="voltaHoje">${ico("volta")}Hoje</button><h2>${fim?"Saída feita":r.ate<=HOJE?"Saída":"Estadia"}: ${esc(r.nome)}</h2><p class="muted" style="margin-top:8px">${nomeDe(un(r.ch))}, ${pl(g.length,"pessoa","pessoas")}. Entrou às ${r.entrou}. ${fim?`Saiu às ${r.saiu}.`:`Sai ${curta(r.ate)}, até as ${hora(regras.sai)}.`}</p></div>
+ <p class="nota">${temFNRH(r)?`Ficha do Ministério do Turismo: ${fim?"saída registrada":"entrada registrada"} para ${pl(g.filter(h=>!h.menor).length,"adulto","adultos")}${g.some(h=>h.menor)?", com os menores ligados ao responsável":""}. Nesta demonstração nada é enviado.`:"Camping: as fichas ficam guardadas com o complexo."}</p>
+ <section class="painel"><h3 style="margin-bottom:12px">Conta</h3>${contaEstadia(r)}${saldo(r)&&!fim?`<button class="btn sec full" style="margin-top:12px" data-recebi="${r.id}">Recebi ${rs(saldo(r))}</button>`:""}
+ ${fim?"":`<form id="fExtra" data-id="${r.id}" class="extra"><label>Lançar um gasto<input name="n" required maxlength="40" autocomplete="off" placeholder="Lenha, bebida..."></label><label>Valor<input name="v" type="number" min="1" max="99999" required inputmode="numeric"></label><button class="btn sec">Lançar</button></form>`}</section>
+ ${fim?`<section class="painel"><h3>Hóspedes</h3>${g.map(h=>`<p style="padding:8px 0">${esc(h.d.nome)}${h.menor?", menor de 18 anos":""}</p>`).join("")}</section>`:`<section class="painel"><h3>Antes de sair</h3>${cx(s.a,`data-vist="${r.id}|a"`,r.ch===10?"Espaço conferido, sem lixo nem fogo aceso":"Chave devolvida")}${cx(s.b,`data-vist="${r.id}|b"`,r.ch===10?"Nada esquecido":"Lugar conferido, nada quebrado nem esquecido")}</section>
+ <div style="display:grid;gap:8px">${r.ate>HOJE?`<p class="nota">A saída prevista é ${curta(r.ate)}. Se confirmar agora, as noites que sobram ficam livres. O valor da conta não muda sozinho.</p>`:""}<button class="btn full" data-sair="${r.id}" ${ok?"":"disabled"}>Confirmar saída</button>${ok?"":`<p class="small muted">Para liberar o botão, marque a conferência${saldo(r)?" e receba o que falta":""}</p>`}</div>`}</div>`}
+
+/* ----- o que a lei pede do estabelecimento ----- */
+const LEI=[["Antes de abrir",[["cad","Cadastur dos chalés e do camping","Cada atividade tem seu cadastro. Vale 2 anos. O número aparece no site e na propaganda."],["alv","Licença de funcionamento","Na prefeitura de Ervália. O Cadastur não substitui a licença."],["bom","Bombeiros e vigilância sanitária","Confirme com cada órgão o que vale para o complexo."],["fn","Acesso à ficha digital do Ministério do Turismo","O responsável entra com a conta gov.br, depois do Cadastur."],["aces","Chalé 1 conferido por um profissional","Pelo menos um quarto precisa ser acessível. Só a rampa pode não bastar."]]],
+["Camping",[["via","Acesso adequado para veículos",""],["agua","Água potável e esgoto tratado",""],["san","Banheiros suficientes para o limite de pessoas",""],["lixo","Coleta e destino certo do lixo",""],["fogo","Prevenção de incêndio e emergência",""],["vig","Vigilância ou controle de entrada",""],["soc","Equipe treinada em primeiros socorros e incêndio",""]]],
+["Na recepção",[["quad","Quadro com preços, horários, acessibilidade e pagamento",""],["men","Aviso da ficha de crianças e adolescentes","Lei mineira 20.341/2012"],["exp","Aviso contra a exploração sexual de crianças e adolescentes","Lei 11.577/2007"],["rec","Canal de reclamação e certificado do Cadastur à vista",""]]]];
+const feito=new Set();
+function vLei(){const t=LEI.flatMap(x=>x[1]).length;return `<div class="estreito" style="margin:20px 0 0"><p>${feito.size} de ${t} itens resolvidos. A lista ajuda a se organizar, mas não substitui o contador ou o advogado.</p>${LEI.map(([n,l])=>`<section class="painel"><h3>${n}</h3>${l.map(([k,a,b])=>cx(feito.has(k),`data-lei="${k}"`,`${a}${b?`<small>${b}</small>`:""}`)).join("")}</section>`).join("")}<button class="btn full" data-a="quadro">Ver o quadro da recepção</button></div>`}
+function jQuadro(){abre(`<div class="corpo" id="quadro"><div><h3>Complexo Turístico Pedra do Cruzeiro</h3><p class="muted small">Rascunho com preços de exemplo. Cadastur: a preencher.</p></div><table><tr><th>Lugar</th><th>Preço por noite</th></tr>${chales.map(c=>`<tr><td>Chalé ${c.n}, até ${c.cap} pessoas${c.ad?", adaptado":""}</td><td>${rs(c.preco)}</td></tr>`).join("")}${barracas.map(c=>`<tr><td>Barraca ${c.b} do hotel, até ${c.cap} pessoas</td><td>${rs(c.preco)}</td></tr>`).join("")}<tr><td>Área livre do camping</td><td>${rs(area.preco)} por pessoa</td></tr></table>
+ ${textoRegras()}<p><b>Pagamento</b><br>PIX. Outras formas a definir.</p><p><b>Reclamações e sugestões</b><br>Na recepção ou pelo nosso WhatsApp.</p>
+ <p><b>Ficha de crianças e adolescentes</b><br>É obrigatório preencher a ficha de identificação de toda criança e adolescente hospedado, mesmo com os pais. Lei estadual 20.341/2012.</p>
+ <p><b>EXPLORAÇÃO SEXUAL E TRÁFICO DE CRIANÇAS E ADOLESCENTES SÃO CRIMES: DENUNCIE JÁ!</b><br>Disque 100</p><p class="muted small naoimp">Falta incluir as versões oficiais deste aviso em inglês e espanhol.</p>
+ <button class="btn naoimp" data-a="imprime">Imprimir</button></div>`)}
+
+/* toques desta parte: devolve true quando tratou */
+function painelVai(t,i){pv=t?{t,id:i}:null;desenha();scrollTo(0,0)}
+function toqueHospede(d){
+ if(d.ficha){const[a,b,q]=d.ficha.split("|");ficha={id:+a,i:+b,q};if(q==="c")ir("ficha");else painelVai("ficha",+a);ajustaFicha()}
+ else if(d.abrir){const r=acha(+d.abrir);dlg.close();aba="hoje";painelVai(r.sit?"estadia":"entrada",r.id)}
+ else if(d.cancela)jCancela(+d.cancela);
+ else if(d.cancelasim){const i=R.findIndex(r=>r.id===+d.cancelasim),r=R[i],v=devolucao(r);R.splice(i,1);avisos.push(`${r.nome} cancelou ${nomeDe(un(r.ch))}, ${curta(r.de)}. ${v?`Devolver ${rs(v)}.`:pago(r)?"Pelas regras, o sinal não volta.":"Nada a devolver."}`);dlg.close();minha=null;ir("inicio");abre(`<div class="corpo"><h3>Reserva cancelada</h3><p>${v?`O complexo recebeu o aviso para devolver ${rs(v)}.`:"As datas foram liberadas."}</p><button class="btn" data-a="fecha">Entendi</button></div>`)}
+ else if(d.arruma){const r=acha(+d.arruma);r.semArruma=!r.semArruma;desenha()}
+ else if(d.lembra)jLembra(+d.lembra);
+ else if(d.limpo){sujo.delete(+d.limpo);desenha()}
+ else if(d.resolve){avisos.splice(+d.resolve,1);desenha()}
+ else if(d.recebi){const r=acha(+d.recebi);r.pago=pago(r)+saldo(r);desenha()}
+ else if(d.tiraextra){const[a,b]=d.tiraextra.split("|");acha(+a).extras.splice(+b,1);desenha()}
+ else if(d.entrar){const r=acha(+d.entrar);if(!faltaEntrar(r).length){r.valor=valor(r);r.pago=pago(r);r.sit="dentro";r.entrou=agora();painelVai("estadia",r.id)}}
+ else if(d.naoveio){const r=acha(+d.naoveio);abre(`<div class="corpo"><h3>${esc(r.nome)} não veio?</h3><p>As noites ficam livres para outra pessoa e as fichas não contam como hospedagem. Isso não pode ser desfeito aqui.</p><button class="btn sec" data-naoveiosim="${r.id}">Confirmar que não veio</button><button class="btn" data-a="fecha">Voltar</button></div>`)}
+ else if(d.naoveiosim){acha(+d.naoveiosim).sit="naoveio";dlg.close();painelVai()}
+ else if(d.sair){const r=acha(+d.sair);if(!saldo(r)&&r.vist?.a&&r.vist?.b){r.sit="saiu";r.saiu=agora();if(r.ate>HOJE)r.ate=r.de<HOJE?HOJE:mais(r.de,1);if(r.ch<10)sujo.set(r.ch,r.saiu);painelVai("estadia",r.id)}}
+ else if(d.a==="regras")jRegras();
+ else if(d.a==="quadro")jQuadro();
+ else if(d.a==="imprime")print();
+ else if(d.a==="voltaHoje")painelVai();
+ else if(d.a==="voltaFicha"){if(ficha.q==="c")ir("minha");else painelVai("entrada",ficha.id)}
+ else if(d.a==="abreMinha"){minha=atual.id;ir("minha")}
+ else if(d.a==="inventa"){const f=$("#fFicha"),r=acha(ficha.id),x=inventado(grupo(r)[ficha.i],ficha.i,r);for(const k of["nac","doct","acomp"])if(f[k])f[k].value=x[k];ajustaFicha();for(const k in x)if(f[k])f[k].value=x[k]}
+ else return false;return true}
+function mudaHospede(t){const d=t.dataset;
+ if(t.closest("#fFicha"))return ajustaFicha();
+ if(d.visto){const[a,b,k]=d.visto.split("|");grupo(acha(+a))[+b][k]=t.checked;desenha()}
+ if(d.aceite){acha(+d.aceite).aceite=t.checked;desenha()}
+ if(d.vist){const[a,k]=d.vist.split("|");acha(+a).vist[k]=t.checked;desenha()}
+ if(d.lei){t.checked?feito.add(d.lei):feito.delete(d.lei);desenha()}
+ if(d.chega)acha(+d.chega).chega=t.value;
+ if(d.regra){const k=d.regra,e=$("#eRegra");
+  if(k==="entra"||k==="sai"){const n={...regras,[k]:t.value},x=t.value?minutos(n.entra)-minutos(n.sai):0;
+   if(x<=0||x>180){e.hidden=false;e.textContent=x>180?"Não salvo. Entre a saída e a entrada pode haver no máximo 3 horas, pela Portaria 28/2025.":"Não salvo. A entrada precisa ser depois da saída.";t.value=regras[k];return}
+   regras[k]=t.value;e.hidden=true}
+  else{const v=Math.round(+t.value);if(t.value!==""&&v>=+t.min&&v<=+t.max)regras[k]=v;t.value=regras[k]}}}
+function enviaHospede(form,f){
+ if(form.id==="fBusca"){const r=R.find(x=>["site","fone"].includes(x.tipo)&&cod(x)===f.get("c").trim().toUpperCase()&&ultimos(x).length===4&&ultimos(x)===f.get("f").trim());if(!r){const p=form.querySelector(".erro");p.hidden=false;p.textContent="Não achamos essa reserva. Confira o código e os 4 números.";return}minha=r.id;ir("minha")}
+ if(form.id==="fFicha")salvaFicha(form);
+ if(form.id==="fExtra"){const r=acha(+form.dataset.id);(r.extras||(r.extras=[])).push({n:f.get("n").trim()||"Gasto",v:Math.round(+f.get("v"))});desenha()}}
+
+/* reservas inventadas: completa com telefone, grupo e quem já está hospedado */
+{const por=n=>R.find(r=>r.nome===n),n=(x,p,m)=>Object.assign(por(x),{pess:p,men:m}),enche=r=>grupo(r).forEach((h,i)=>h.d=inventado(h,i,r));
+ R.forEach((r,i)=>{if(r.tipo==="bloq")return;r.fone=`(00) 00000-${1001+i*37}`;r.feita=mais(HOJE,-20);r.aceite=r.tipo==="site";r.pess=r.pess||2});
+ n("Marina Alves",3,1);n("Renata Dias",4,1);n("Família Nunes",5,2);n("Família Rocha",2,1);
+ por("Família Nunes").nome="Sílvia Nunes";por("Família Rocha").nome="Paulo Rocha";
+ enche(por("Marina Alves"));por("Marina Alves").chega="14h às 16h";
+ for(const x of["João Pedro","Carlos Lima"]){const r=por(x);enche(r);r.valor=r.pago=valor(r);r.aceite=true;r.sit="dentro";r.entrou="15h20"}
+ por("Carlos Lima").extras=[{n:"Lenha",v:30}]}
 
 /* ---------- desenhar e responder aos toques ---------- */
 function desenha(){
  clearInterval(relogio);
  $("#modoC").setAttribute("aria-pressed",modo==="C");$("#modoP").setAttribute("aria-pressed",modo==="P");
  const rol=$(".rolar")?.scrollLeft;
- $("#app").innerHTML=modo==="P"?vPainel():({inicio:vInicio,chales:vChales,escolha:vEscolha,dados:vDados,pix:vPix,pronto:vPronto}[tela]||vFuturo)();
+ $("#app").innerHTML=modo==="P"?vPainel():({inicio:vInicio,chales:vChales,escolha:vEscolha,dados:vDados,pix:vPix,pronto:vPronto,busca:vBusca,minha:vMinha,ficha:vFicha}[tela]||vFuturo)();
  if(rol&&$(".rolar"))$(".rolar").scrollLeft=rol;
  if(modo==="C"&&tela==="pix"){const t=()=>{const f=Math.max(0,Math.ceil((atual.fim-Date.now())/1000));if(!f||!R.includes(atual)){clearInterval(relogio);limpa();tela="escolha";desenha();return abre(`<div class="corpo"><h3>A data foi liberada</h3><p>O PIX não foi pago a tempo ou a reserva foi cancelada. Você pode escolher de novo.</p><button class="btn" data-a="fecha">Escolher de novo</button></div>`)}
   $("#tempo").textContent=`${String(Math.floor(f/60)).padStart(2,"0")}:${String(f%60).padStart(2,"0")}`};relogio=setInterval(t,1000);t()}
@@ -448,7 +647,8 @@ function tocaDia(s){if(!de||ate||s<=de){de=s;ate=null}else{ate=s;return ir("esco
 document.addEventListener("click",e=>{
  if(e.target===dlg)return dlg.close();
  const b=e.target.closest("button,[data-ch],[data-lug]");if(!b)return;const d=b.dataset;
- if(b.id==="modoC"||b.id==="modoP"){modo=b.id==="modoC"?"C":"P";desenha();scrollTo(0,0)}
+ if(b.id==="modoC"||b.id==="modoP"){modo=b.id==="modoC"?"C":"P";if(tela==="ficha")tela="minha";if(pv?.t==="ficha")pv=null;desenha();scrollTo(0,0)}
+ else if(toqueHospede(d));
  else if(d.lug)jLugar(d.lug);
  else if(d.ir){dlg.close();if(d.ir==="camping"||(d.ir==="chales"&&(tela==="inicio"||FUT[tela]))){de=ate=null;barr=1;lugar=d.ir==="camping"?"camping":"chale";if(lugar==="chale")pessoas=Math.min(pessoas,6)}ir(d.ir==="camping"?"chales":d.ir)}
  else if(d.b){barr+= +d.b;desenha()}
@@ -458,7 +658,7 @@ document.addEventListener("click",e=>{
  else if(d.p){pessoas+= +d.p;desenha()}
  else if(d.ch)jChale(+d.ch);
  else if(d.reservar){escolhido=un(+d.reservar);dlg.close();ir("dados")}
- else if(d.aba){aba=d.aba;desenha()}
+ else if(d.aba){aba=d.aba;pv=null;desenha()}
  else if(d.sem){ini=mais(ini,+d.sem);desenha()}
  else if(d.vago){const[n,s]=d.vago.split("|");jVago(+n,s)}
  else if(d.res)jRes(+d.res);
@@ -467,24 +667,26 @@ document.addEventListener("click",e=>{
  else if(d.a==="zap")jZap();
  else if(d.a==="pagar"){limpa();if(R.includes(atual)){atual.tipo="site";ir("pronto")}else desenha()}
  else if(d.a==="desistir"){const i=R.indexOf(atual);if(i>=0)R.splice(i,1);ir("escolha")}
- else if(d.a==="verPainel"){modo="P";aba="cal";ini=mais(atual.de,-1);desenha();scrollTo(0,0)}
+ else if(d.a==="verPainel"){modo="P";aba="cal";pv=null;ini=mais(atual.de,-1);desenha();scrollTo(0,0)}
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest?.("g[data-ch],g[data-lug]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dataset.lug?jLugar(g.dataset.lug):jChale(+g.dataset.ch)}});
-document.addEventListener("change",e=>{
+document.addEventListener("change",e=>{mudaHospede(e.target);
  if(e.target.dataset.preco){const v=Math.round(+e.target.value),c=un(+e.target.dataset.preco);if(v>0&&v<=9999)c.preco=v;e.target.value=c.preco}
  if(e.target.dataset.limite){const k=e.target.dataset.limite,v=Math.round(+e.target.value);if(v>0&&v<=9999)area[k]=v;e.target.value=area[k]}
- if(e.target.name==="tipo"){const b=e.target.value==="bloq";$("#lNome").hidden=b;$("#lNome input").required=!b}
+ if(e.target.name==="tipo"){const b=e.target.value==="bloq";$("#lNome").hidden=b;$$("#lNome input").forEach(x=>{x.disabled=b})}
 });
 document.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
  if(e.target.id==="fDados"){
   if(!disponivel(escolhido)){ir("escolha");return abre(`<div class="corpo"><h3>Essa vaga acabou de ser reservada</h3><p>Outra pessoa garantiu a data antes. Veja o que ainda está livre.</p><button class="btn" data-a="fecha">Ver opções livres</button></div>`)}
-  atual=add(escolhido.n,de,ate,f.get("nome").trim()||"Cliente","pix",{fone:f.get("fone"),pess:pessoas,barr:escolhido===area?barr:0,fim:Date.now()+30*60e3});ir("pix")}
- if(e.target.id==="fArea"){const s=e.target.dataset.s,fim=mais(s,+f.get("n")),a=+f.get("p"),q=+f.get("q");
+  atual=add(escolhido.n,de,ate,f.get("nome").trim()||"Cliente","pix",{fone:f.get("fone"),men:+f.get("men")||0,aceite:true,feita:HOJE,valor:total(escolhido),pess:pessoas,barr:escolhido===area?barr:0,fim:Date.now()+30*60e3});ir("pix")}
+ enviaHospede(e.target,f);
+ const semAdulto=()=>{if(+f.get("m")<+f.get("p"))return false;const x=e.target.querySelector(".erro");x.hidden=false;x.textContent="Precisa haver pelo menos um adulto no grupo.";return true};
+ if(e.target.id==="fArea"){if(semAdulto())return;const s=e.target.dataset.s,fim=mais(s,+f.get("n")),a=+f.get("p"),q=+f.get("q");
   if(!cabe(s,fim,a,q)){const v=vagas(s,fim),x=$("#fArea .erro");x.hidden=false;x.textContent=`Não cabe. Nesse período restam ${pl(v.p,"vaga","vagas")} e ${pl(v.b,"espaço","espaços")} de barraca.`;return}
-  add(10,s,fim,f.get("nome").trim()||"Cliente","fone",{pess:a,barr:q});dlg.close();desenha()}
- if(e.target.id==="fVago"){const n=+e.target.dataset.n,s=e.target.dataset.s,fim=mais(s,+f.get("n")),t=f.get("tipo");
+  add(10,s,fim,f.get("nome").trim()||"Cliente","fone",{pess:a,barr:q,men:+f.get("m"),fone:f.get("fone"),feita:HOJE});dlg.close();desenha()}
+ if(e.target.id==="fVago"){const n=+e.target.dataset.n,s=e.target.dataset.s,fim=mais(s,+f.get("n")),t=f.get("tipo");if(t==="fone"&&semAdulto())return;
   if(!livre(n,s,fim)){const p=$("#fVago .erro");p.hidden=false;p.textContent="Já existe uma reserva ou bloqueio nesse período. Diminua as noites ou escolha outro dia.";return}
-  add(n,s,fim,t==="bloq"?"Bloqueado":f.get("nome").trim()||"Cliente",t);dlg.close();desenha()}
+  add(n,s,fim,t==="bloq"?"Bloqueado":f.get("nome").trim()||"Cliente",t,t==="bloq"?{}:{pess:+f.get("p"),men:+f.get("m"),fone:f.get("fone"),feita:HOJE});dlg.close();desenha()}
 });
 desenha();
 </script>
