@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Complexo Turístico Pico do Cruzeiro (demonstração)</title>
+<title>Complexo Turístico Pedra do Cruzeiro (demonstração)</title>
 <style>
 :root{
   --bg:#eef2f0; --card:#fff; --ink:#14302d; --ink2:#48605c; --ink3:#5f7571;
@@ -83,7 +83,9 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 
 .duas{display:grid;gap:24px;margin-top:20px}
 .mapa{display:block;width:100%;height:auto;border-radius:16px}
-.mapa .ch{cursor:pointer}.mapa .ch:focus-visible{outline:none}
+.mapa .ch,.mapa .lug{cursor:pointer}.mapa .lug:focus-visible{outline:none}.mapa .lug:hover .pl,.mapa .lug:focus-visible .pl{fill:#fdf0c4;stroke:#14302d}
+.explora{display:grid;gap:20px}.so-pc{display:none!important}
+.mapa .ch:focus-visible{outline:none}
 .mapa .ch .halo{fill:transparent}.mapa .ch:hover .halo,.mapa .ch:focus-visible .halo{fill:rgba(255,255,255,.35)}
 .leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink2);margin-top:12px}
 .leg span{display:flex;align-items:center;gap:8px}.leg span::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
@@ -100,7 +102,7 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:min(100%,480px);max-width:100%;max-height:92dvh;border-radius:16px 16px 0 0;margin:auto auto 0;overflow:auto}
 dialog::backdrop{background:rgba(12,34,32,.6)}
 dialog .corpo{padding:20px 16px 24px;display:grid;gap:16px}
-dialog .foto,.foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 60%}
+dialog .foto,.foto{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .fecha{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:10px;background:#fff;display:grid;place-items:center;z-index:1}
 .semfoto .fecha{background:var(--soft)}.semfoto h3{padding-right:52px}
 .conta{display:grid;gap:8px}.conta .tot{border-top:1px solid var(--line);padding-top:12px;font-size:20px;font-weight:600}
@@ -131,8 +133,9 @@ input,select{min-height:48px;border:1px solid #889a96;border-radius:10px;padding
   .wrap{padding-top:40px}
   .hero{height:max(600px,42vw);align-items:center}.hero img{object-position:50% 45%}
   .hero::after{background:linear-gradient(to right,rgba(14,26,24,.86) 0,rgba(14,26,24,.66) 36%,rgba(14,26,24,0) 68%)}
-  .fotos{grid-template-columns:repeat(3,1fr);gap:20px}.fotos .p{grid-column:auto}.fotos .g img{aspect-ratio:21/9;object-position:50% 70%}
+  .fotos{grid-template-columns:repeat(3,1fr);gap:20px}.fotos .g img{aspect-ratio:21/9;object-position:50% 70%}
   .fatos{grid-template-columns:repeat(3,1fr)}
+  .explora{grid-template-columns:1fr 460px;gap:64px;align-items:start}.so-pc{display:block!important;margin-top:24px}
   .escolha{grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
   .duas{grid-template-columns:1fr 1.1fr;align-items:start;gap:32px}
   .resumo{grid-template-columns:1fr 1fr}
@@ -178,8 +181,8 @@ const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</s
 
 /* ---------- dados inventados ---------- */
 const chales=[
- {n:1,cap:2,preco:280,x:36,y:206},{n:2,cap:2,preco:280,x:86,y:198},{n:3,cap:4,preco:390,x:136,y:194},
- {n:4,cap:4,preco:390,x:186,y:192},{n:5,cap:5,preco:450,x:236,y:194},{n:6,cap:4,preco:390,x:286,y:198},{n:7,cap:6,preco:520,x:336,y:206}];
+ {n:1,cap:2,preco:280,x:341,y:394},{n:2,cap:2,preco:280,x:338,y:352},{n:3,cap:4,preco:390,x:335,y:310},
+ {n:4,cap:4,preco:390,x:332,y:268},{n:5,cap:5,preco:450,x:329,y:226},{n:6,cap:4,preco:390,x:326,y:184},{n:7,cap:6,preco:520,x:274,y:574}];
 let id=0; const R=[];
 const add=(ch,de,ate,nome,tipo,extra={})=>{const r={id:++id,ch,de,ate,nome,tipo,...extra};R.push(r);return r};
 [[1,0,3,"Marina Alves","site"],[2,2,5,"Família Rocha","fone"],[3,-1,2,"João Pedro","site"],[4,4,7,"Renata Dias","site"],[5,1,4,"Manutenção","bloq"],[6,-2,0,"Carlos Lima","fone"],[7,3,8,"Família Nunes","site"],[6,5,9,"Bianca Reis","site"],[3,6,8,"Tiago Melo","fone"],[1,8,11,"Lúcia Prado","site"]]
@@ -195,26 +198,61 @@ let ini=mais(HOJE,-1), relogio=null;
 function ir(t){tela=t;desenha();scrollTo(0,0)}
 
 /* ---------- desenhos ---------- */
-const F={entrada:"@@entrada@@",chales:"@@chales@@",chales_h:"@@chales_h@@",serra:"@@serra@@",campo:"@@campo@@",predio:"@@predio@@",noite:"@@noite@@",pedra:"@@pedra@@"};
+const F={entrada:"@@entrada@@",fila:"@@fila@@",serra:"@@serra@@",noite:"@@noite@@",capa:"@@capa@@",campo:"@@campo@@",palco:"@@palco@@",salao:"@@salao@@",quiosque:"@@quiosque@@",alameda:"@@alameda@@",tarde:"@@tarde@@",riacho:"@@riacho@@",sol:"@@sol@@"};
 const pinho=(x,y,s,c="#14352f")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-40 10-22H5L14-8H3V0h-6v-8h-11L-5-22h-5z" fill="${c}"/>`;
-const foto=()=>`<img class="foto" src="${F.chales_h}" alt="Varanda dos chalés com a pedra ao fundo">`;
-const arvore=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-1.500 0h3v-14h-3z" fill="#5a4a38"/><ellipse cy="-24" rx="8" ry="16" fill="#2f5d45"/><ellipse cx="3" cy="-21" rx="5" ry="12" fill="#24503b"/></g>`;
-const flor=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#b565b0"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#d596cf"/>`;
-const mapa=()=>`<svg class="mapa" viewBox="0 0 370 390" role="group" aria-label="Mapa dos chalés">
-<rect width="370" height="390" fill="#dbe8ea"/>
-<path d="M0 112 60 96 130 108 250 100 320 84 370 98V180H0z" fill="#a8bfae"/>
-<path d="M84 150C104 104 130 62 172 38c8-5 14-6 18-6 1-16 28-18 34-1 34 22 62 66 84 119z" fill="#6d736b"/>
-<path d="M190 32c1-16 28-18 34-1 34 22 62 66 84 119h-74c-4-40-14-70-30-98-4-8-9-14-14-20z" fill="#565d57"/>
-<path d="M150 62c-8 24-14 50-16 84M176 46c0 30-4 60-4 100" fill="none" stroke="#5a615a" stroke-width="2"/>
-<path d="M0 142C90 120 280 120 370 142V390H0z" fill="#9dbd7c"/>
-<path d="M0 226C90 206 280 206 370 226V254C280 232 90 232 0 254z" fill="#c9875a"/>
-${[[20,158],[48,150],[78,146],[110,142],[142,140],[230,140],[262,142],[296,146],[326,150],[352,158]].map(([x,y],i)=>arvore(x,y,.85+(i%3)*.12)).join("")}
-<path d="M342 390C340 350 350 320 350 244" fill="none" stroke="#b9b4a6" stroke-width="12"/>
-<g stroke="#fff" stroke-width="2" fill="#6fa653"><rect x="24" y="272" width="140" height="66" rx="2"/><path d="M94 272v66"/><circle cx="94" cy="305" r="10" fill="none"/></g>
-<path d="M196 276h52c40 0 66 22 72 58H196z" fill="#b5473f"/><path d="M206 286h40c28 0 46 14 54 38h-94z" fill="#b9c0c0"/>
-${[[20,366],[44,370],[68,364],[92,370],[116,365],[140,370],[164,366],[322,374],[322,352]].map(([x,y])=>flor(x,y)).join("")}
-<g font-size="13" fill="#14302d" text-anchor="middle"><text x="94" y="354">Campo</text><text x="256" y="352">Prédio principal</text></g>
-${chales.map(c=>{const ok=serve(c);return `<g class="ch" tabindex="0" role="button" data-ch="${c.n}" aria-label="Chalé ${c.n}, ${ok?"livre":motivo(c)}" transform="translate(${c.x} ${c.y})"><rect class="halo" x="-24" y="-38" width="48" height="60" rx="8"/><path d="M-17-10h34v24h-34z" fill="${ok?"#fff":"#c3ccc8"}" stroke="${ok?"#14302d":"#75847f"}"/><path d="M-23-8 0-30 23-8z" fill="${ok?"#f4bd1f":"#7c8b86"}" stroke="${ok?"#14302d":"#75847f"}" stroke-linejoin="round"/><text y="9" text-anchor="middle" font-size="18" font-weight="600" fill="${ok?"#14302d":"#4f5f5a"}">${c.n}</text></g>`}).join("")}</svg>`;
+const foto=()=>`<img class="foto" src="${F.fila}" alt="Chalés de tijolo em fila, com varanda">`;
+/* mapa: posições tiradas da vista aérea, com os chalés um pouco maiores para o toque */
+const dentro=(x,y,P)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
+const ABERTO=[[62,168],[250,152],[262,140],[392,140],[396,480],[392,610],[330,632],[212,622],[130,560],[14,436],[12,340],[50,250]];
+const ALAMEDA=[[204,742],[168,704],[124,642],[78,562],[36,492],[16,448],[24,428],[48,446],[96,498],[150,548],[206,584]];
+const perto=(x,y,L)=>{let m=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],[c,d]=L[i],k=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2)));m=Math.min(m,Math.hypot(x-a-k*(c-a),y-b-k*(d-b)))}return m};
+const MATA=(()=>{let s=11,h="";const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let y=150;y<775;y+=17)for(let x=-4;x<410;x+=18){const a=x+r()*11-5,b=y+r()*9-4,t=8+r()*5;
+  if(dentro(a,b,ABERTO)||perto(a,b,ALAMEDA)<22||Math.hypot(a-34,b-618)<34||Math.hypot(a-74,b-704)<30||Math.hypot(a-214,b-728)<26)continue;
+  h+=`<circle cx="${a.toFixed(1)}" cy="${(b+3).toFixed(1)}" r="${t.toFixed(1)}" fill="#1f4636"/><circle cx="${(a-1.5).toFixed(1)}" cy="${(b-1).toFixed(1)}" r="${(t*.8).toFixed(1)}" fill="${["#3c7350","#477f58","#34694a"][Math.floor(r()*3)]}"/>`}
+ return h})();
+const FLORES=(()=>{let h="";for(let i=1;i<ALAMEDA.length;i++){const[a,b]=ALAMEDA[i-1],[c,d]=ALAMEDA[i],L=Math.hypot(c-a,d-b),n=Math.max(1,Math.round(L/15));
+ for(let k=0;k<n;k++)for(const l of[-1,1]){const x=a+(c-a)*k/n-(d-b)/L*14*l,y=b+(d-b)*k/n+(c-a)/L*14*l;if(perto(x,y,ALAMEDA)<11)continue;
+  h+=`<circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="7.500" fill="#7d3f7c"/><circle cx="${(x-1).toFixed(1)}" cy="${y.toFixed(1)}" r="6.500" fill="#c777c0"/><circle cx="${(x-3).toFixed(1)}" cy="${(y-2).toFixed(1)}" r="2.500" fill="#e6addf"/>`}}return h})();
+const LUGAR={
+ pedra:["Pedra do Cruzeiro","A pedra no fim da tarde, vista do campo.","tarde",204,112,122],
+ campo:["Campo","Campo gramado e cercado, ao lado do jardim.","campo",118,300,58,"campo","Ver como reservar o campo"],
+ palco:["Palco","Palco coberto, de frente para o gramado.","palco",168,500,50],
+ salao:["Salão","Salão com janelas para o jardim e o campo.","salao",206,424,56,"sala","Ver como alugar o espaço"],
+ quiosque:["Quiosque","Área coberta com bancos, perto do jardim.","quiosque",236,352,76],
+ entrada:["Entrada","Estrada de pedra entre as árvores floridas.","alameda",150,748,66]};
+const placaMapa=([k,[n,,,x,y,w]])=>`<g class="lug" tabindex="0" role="button" data-lug="${k}" aria-label="${n}, ver foto" transform="translate(${x} ${y})"><rect x="${-w/2-4}" y="-22" width="${w+8}" height="44" fill="transparent"/><rect class="pl" x="${-w/2}" y="-12" width="${w}" height="24" rx="6" fill="#fff"/><text y="5" text-anchor="middle" font-size="14" fill="#14302d">${n}</text></g>`;
+const mapa=neutro=>`<svg class="mapa" viewBox="0 0 400 770" role="group" aria-label="Mapa do complexo">
+<rect width="400" height="770" fill="#cfe2e8"/>
+<path d="M0 120 50 92 110 112 300 104 350 84 400 100V200H0z" fill="#86a792"/>
+<path d="M66 176C96 112 136 58 184 34c5-18 34-20 42-1 50 26 92 82 116 143z" fill="#77786c"/>
+<path d="M202 22c12-2 21 2 24 11 50 26 92 82 116 143h-96c-2-50-14-84-30-112-5-10-9-26-14-42z" fill="#5c5f57"/>
+<path d="M160 62c-12 30-20 66-22 106M188 46c0 34-6 74-4 122M262 78c12 28 20 58 22 90" fill="none" stroke="#4f534c" stroke-width="2" opacity=".6"/>
+<path d="M0 158C120 140 280 140 400 156V770H0z" fill="#2c5a42"/>
+<path d="M62 168 250 152 262 140H392L396 480 392 610 330 632 212 622 130 560 14 436 12 340 50 250z" fill="#86ab62"/>
+<path d="M236 168C262 200 268 300 278 440L300 470 296 560 262 540C236 520 262 440 270 420L246 340C226 290 222 220 236 168z" fill="#8c8a55"/>
+<path d="M276 160C290 138 330 138 346 160 366 190 384 400 388 480 392 540 384 600 336 622L214 616C204 590 204 560 208 520L240 470 262 440 280 470 262 520 268 548C300 572 352 560 352 500 350 470 312 456 296 430 280 360 262 230 276 160z" fill="#d9a56c"/>
+<ellipse cx="312" cy="508" rx="27" ry="32" fill="#e3b983"/>
+<g><path d="M94 206 214 258 142 396 28 338z" fill="#6da24d"/><path d="M94 206 124 219 54 351 28 338zM154 232 184 245 112 381 84 366z" fill="#78ae57"/><path d="M94 206 214 258 142 396 28 338z" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M154 232 84 367" stroke="#fff" stroke-width="1.500"/><circle cx="119" cy="300" r="14" fill="none" stroke="#fff" stroke-width="1.500"/></g>
+<path d="M24 350 138 408C136 450 144 500 160 548L120 524 20 420z" fill="#79b056"/>
+<path d="M218 270 244 330 224 366C196 376 170 394 154 420L148 400z" fill="#93bd69"/>
+<path d="M214 282 238 332M204 302 222 354M180 346 196 376M150 402 168 400" fill="none" stroke="#d2cf3f" stroke-width="6" stroke-linecap="round"/><path d="M218 264 146 402 28 344" fill="none" stroke="#c3c43c" stroke-width="4"/>
+<path d="M230 366C176 386 138 440 160 546L206 536C198 500 210 462 260 428z" fill="#8f2f2c"/>
+<path d="M230 360C176 380 138 434 160 538L184 532C170 450 196 412 245 392z" fill="#e6eaea"/><path d="M245 392C196 412 170 450 184 532L206 528C198 492 210 456 260 422z" fill="#b9b3a8"/>
+<path d="M147 456 198 468" stroke="#8f2f2c" stroke-width="4"/><path d="M216 366 238 402M190 382 218 418M166 408 200 438M151 490 188 486" stroke="#aab2b2" stroke-width="1"/>
+<g transform="translate(262 388) rotate(62)"><path d="M-20-12h40v24h-40z" fill="#b5573f"/><path d="M-20 0h40v12h-40z" fill="#96432f"/></g>
+<g fill="#fff" stroke="#14302d" stroke-width=".8">${[[214,560],[214,576],[214,592]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="10" rx="3"/>`).join("")}</g>
+${MATA}
+<path d="${"M"+ALAMEDA.map(p=>p.join(" ")).join("L")}" fill="none" stroke="#8e8a80" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="${"M"+ALAMEDA.map(p=>p.join(" ")).join("L")}" fill="none" stroke="#b9b4a6" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+${FLORES}
+<path d="M0 762C120 752 280 752 400 764" fill="none" stroke="#d9a56c" stroke-width="12"/>
+<ellipse cx="74" cy="704" rx="22" ry="24" fill="#d8b27c"/><g transform="translate(34 618) rotate(42)"><path d="M-22-11h44v22h-44z" fill="#b5573f"/><path d="M-22 0h44v11h-44z" fill="#96432f"/></g>
+<g transform="translate(226 734)"><path d="M-11-9h22v18h-22z" fill="#b5573f"/><path d="M-11 0h22v9h-22z" fill="#96432f"/></g>
+<text x="306" y="612" text-anchor="middle" font-size="14" fill="#14302d">Estacionamento</text>
+${Object.entries(LUGAR).map(placaMapa).join("")}
+${chales.map(c=>{const ok=neutro||serve(c),cor=neutro?["#c4654a","#a44c36","#fff"]:ok?["#f9cd45","#e8ad0c","#14302d"]:["#98a39f","#7c8b86","#fff"],w=c.n===7?26:34;
+ return `<g class="ch" tabindex="0" role="button" data-ch="${c.n}" aria-label="Chalé ${c.n}${neutro?"":ok?", livre":", "+motivo(c)}" transform="translate(${c.x} ${c.y})"><rect class="halo" x="${-w-8}" y="-20" width="${w*2+12}" height="40" rx="6"/><path d="M${-w-5}-7h8v20h-8z" fill="#6d5844"/><path d="M${-w}-15h${w*2}v31h${-w*2}z" fill="#14302d" opacity=".35" transform="translate(2 3)"/><path d="M${-w}-15h${w*2}v15h${-w*2}z" fill="${cor[0]}"/><path d="M${-w} 0h${w*2}v15h${-w*2}z" fill="${cor[1]}"/><path d="M${-w}-15h${w*2}v30h${-w*2}z" fill="none" stroke="${ok&&!neutro?"#14302d":"#fff"}" stroke-width="1.500" ${c.n===7?'stroke-dasharray="4 3"':""}/><text y="6" text-anchor="middle" font-size="19" font-weight="600" fill="${cor[2]}">${c.n}</text></g>`}).join("")}</svg>`;
+const notaMapa=`<p class="small muted" style="margin-top:8px">Desenho feito a partir da vista aérea, sem escala exata. A numeração dos chalés e o lugar do Chalé 7 ainda precisam ser conferidos.</p>`;
 
 /* ---------- site do cliente ---------- */
 const serve=c=>c.cap>=pessoas&&livre(c.n,de,ate);
@@ -232,15 +270,19 @@ const FUT={
  sala:["O cliente escolhe manhã, tarde ou dia inteiro e conta como será o evento.","Você aprova antes de confirmar"],
  grupo:["A escola ou instituição sugere uma data e diz o tamanho do grupo e a idade dos visitantes.","Você aprova antes de confirmar"]};
 
-function vInicio(){return `<section class="hero"><picture><source media="(min-width:800px)" srcset="${F.entrada}"><img src="${F.chales}" alt="A pedra do Pico do Cruzeiro vista do complexo"></picture><div class="txt"><div class="logo">${ico("pedra")}Complexo Turístico Pico do Cruzeiro</div><h1>Passe a noite aos pés da pedra</h1><p>Chalés, camping e campo de futebol em Dom Viçoso, Ervália, Minas Gerais</p></div></section>
+function vInicio(){return `<section class="hero"><picture><source media="(min-width:800px)" srcset="${F.entrada}"><img src="${F.capa}" alt="Chalés de tijolo com a pedra ao fundo"></picture><div class="txt"><div class="logo">${ico("pedra")}Complexo Turístico Pedra do Cruzeiro</div><h1>Passe a noite aos pés da pedra</h1><p>Chalés, camping e campo de futebol em Dom Viçoso, Ervália, Minas Gerais</p></div></section>
 <div class="wrap escolha"><div><h2>O que você quer fazer?</h2><p class="muted" style="margin-top:8px">Escolha uma placa para ver as datas livres</p></div>
 <nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
+<section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Toque num chalé ou num lugar para ver a foto</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div>${mapa(true)}${notaMapa}</div></section>
 <section class="wrap" style="padding-top:0"><h2>Conheça o lugar</h2><div class="fotos">
 <figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
-<figure><img src="${F.campo}" alt="Campo gramado ao lado do prédio vermelho"><figcaption>Campo e prédio principal</figcaption></figure>
-<figure><img src="${F.noite}" alt="Complexo ao anoitecer"><figcaption>Anoitecer, com os chalés acesos na encosta</figcaption></figure>
-<figure class="p"><img src="${F.pedra}" alt="Pedra do Pico do Cruzeiro"><figcaption>A pedra vista do campo</figcaption></figure></div>
-<div class="fatos"><p><b>1.144 m</b>altitude do complexo</p><p><b>1.671 m</b>altitude do Pico do Cruzeiro</p><p><b>Serra do Brigadeiro</b>região do parque estadual</p></div></section>${botaoZap}`}
+<figure><img src="${F.fila}" alt="Chalés de tijolo em fila"><figcaption>Os chalés, com varanda</figcaption></figure>
+<figure><img src="${F.alameda}" alt="Estrada de pedra entre árvores floridas"><figcaption>A entrada florida</figcaption></figure>
+<figure><img src="${F.campo}" alt="Campo gramado e jardim"><figcaption>Campo e jardim</figcaption></figure>
+<figure><img src="${F.riacho}" alt="Pedras empilhadas num riacho"><figcaption>Riacho</figcaption></figure>
+<figure><img src="${F.sol}" alt="Pôr do sol atrás do jardim"><figcaption>Fim de tarde no jardim</figcaption></figure>
+<figure><img src="${F.noite}" alt="Complexo ao anoitecer"><figcaption>Chalés acesos na encosta</figcaption></figure></div>
+<div class="fatos"><p><b>1.144 m</b>altitude do complexo</p><p><b>1.671 m</b>altitude da pedra</p><p><b>Serra do Brigadeiro</b>região do parque estadual</p></div></section>${botaoZap}`}
 
 function calendario(){
  const a=mes.getFullYear(),m=mes.getMonth(),vazio=mes.getDay(),tot=new Date(a,m+1,0).getDate();let h="";
@@ -256,9 +298,9 @@ function vChales(){
  return `<div class="wrap"><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${pronto?(liv?pl(liv,"chalé livre","chalés livres")+" para você":"Nenhum chalé livre nessas datas"):de?"Agora toque no dia da saída":"Quando você quer vir?"}</h2>
  <p class="muted" style="margin-top:8px">${pronto?`${curta(de)} até ${curta(ate)}, ${pl(n,"noite","noites")}`:de?`Entrada: ${curta(de)}`:"Toque no dia da entrada e depois no dia da saída"}</p>
  <div class="duas"><section class="painel"><div class="linha" style="margin-bottom:16px"><span>Quantas pessoas</span><div class="step"><button data-p="-1" aria-label="Menos uma pessoa" ${pessoas<=1?"disabled":""}>−</button><b>${pessoas}</b><button data-p="1" aria-label="Mais uma pessoa" ${pessoas>=6?"disabled":""}>+</button></div></div>${calendario()}</section>
- ${pronto?`<section id="mapa">${mapa()}<div class="leg"><span style="--c:#f4bd1f">Livre, toque para ver</span><span style="--c:#7c8b86">Não disponível</span></div><p class="small muted" style="margin-top:8px">Desenho feito a partir das fotos. A ordem dos chalés ainda precisa ser conferida.</p>
+ ${pronto?`<section id="mapa">${mapa(false)}<div class="leg"><span style="--c:#f4bd1f">Livre, toque para ver</span><span style="--c:#7c8b86">Não disponível</span></div>${notaMapa}
  <div class="lista">${[...chales].sort((a,b)=>serve(b)-serve(a)).map(c=>{const ok=serve(c);return `<button class="item" data-ch="${c.n}" ${ok?"":"disabled"}><span class="num">${c.n}</span><span>Chalé ${c.n}<small>${ok?`até ${c.cap} pessoas`:motivo(c)}</small></span>${ok?`<span class="r"><b>${rs(c.preco*n)}</b><small>total</small></span>`:""}</button>`}).join("")}</div></section>`
- :`<section class="muted">Depois de escolher as datas, o mapa do lugar aparece aqui com os chalés livres</section>`}</div></div>${botaoZap}`}
+ :`<section>${mapa(true)}<p class="muted" style="margin-top:12px">Depois de escolher as datas, o mapa mostra quais chalés estão livres</p></section>`}</div></div>${botaoZap}`}
 
 function conta(c){const n=noites(de,ate),t=c.preco*n;return `<div class="conta"><div class="linha"><span class="muted">${curta(de)} até ${curta(ate)}</span><span>${pl(n,"noite","noites")}</span></div><div class="linha"><span class="muted">${rs(c.preco)} por noite</span><span>${pl(pessoas,"pessoa","pessoas")}</span></div><div class="linha tot"><span>Total</span><span>${rs(t)}</span></div><div class="linha"><span class="muted">Sinal agora, por PIX</span><span>${rs(t/2)}</span></div><div class="linha"><span class="muted">Na chegada</span><span>${rs(t/2)}</span></div></div>`}
 
@@ -275,7 +317,7 @@ function vPronto(){const c=escolhido;return `<div class="wrap"><div class="estre
 <div><p class="small muted" style="margin-bottom:8px">Aviso que você, dono, receberia</p><div class="balao">Nova reserva: ${esc(atual.nome)}, Chalé ${c.n}, ${curta(de)} até ${curta(ate)}, ${pl(pessoas,"pessoa","pessoas")}. Sinal pago.</div></div>
 <button class="btn full" data-a="verPainel">Ver a reserva no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
 
-function vFuturo(){const o=OPC[tela],f=FUT[tela];return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${o[1]}</h2></div><img class="capa" src="${F[{camping:"serra",campo:"campo",sala:"predio",grupo:"entrada"}[tela]]}" alt="Foto do complexo"><div class="painel" style="display:grid;gap:12px"><p>${f[0]}</p><p><b style="font-weight:600">${f[1]}</b></p></div><p class="muted">Esta parte ainda não funciona na demonstração. Por enquanto, só a reserva de chalé pode ser testada.</p><button class="btn full" data-ir="chales">Testar a reserva de chalé</button></div></div>${botaoZap}`}
+function vFuturo(){const o=OPC[tela],f=FUT[tela];return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${o[1]}</h2></div><img class="capa" src="${F[{camping:"serra",campo:"campo",sala:"salao",grupo:"alameda"}[tela]]}" alt="Foto do complexo"><div class="painel" style="display:grid;gap:12px"><p>${f[0]}</p><p><b style="font-weight:600">${f[1]}</b></p></div><p class="muted">Esta parte ainda não funciona na demonstração. Por enquanto, só a reserva de chalé pode ser testada.</p><button class="btn full" data-ir="chales">Testar a reserva de chalé</button></div></div>${botaoZap}`}
 
 /* ---------- painel do dono ---------- */
 const TIPO={site:"Reserva pelo site",fone:"Reserva por telefone",pix:"Aguardando PIX",bloq:"Data bloqueada"};
@@ -301,8 +343,11 @@ function vPainel(){limpa();
 /* ---------- janelas ---------- */
 const dlg=$("#dlg");
 function abre(h,comFoto){dlg.className=comFoto?"":"semfoto";dlg.innerHTML=`<button class="fecha" data-a="fecha" aria-label="Fechar">${ico("x")}</button>${h}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function jChale(n){const c=chales[n-1];if(!serve(c))return abre(`<div class="corpo"><h3>Chalé ${n}</h3><p>Não disponível: ${motivo(c)}.</p><button class="btn sec" data-a="fecha">Escolher outro</button></div>`);
- abre(`${foto()}<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">Até ${c.cap} pessoas. Esta é a área externa. Falta a foto deste chalé.</p></div>${conta(c)}<button class="btn full" data-reservar="${n}">Reservar o Chalé ${n}</button></div>`,true)}
+function jLugar(k){const[n,d,f,,,,ir,b]=LUGAR[k];abre(`<img class="foto" src="${F[f]}" alt="${n}"><div class="corpo"><div><h3>${n}</h3><p class="muted">${d}</p></div>${ir?`<button class="btn full" data-ir="${ir}">${b}</button>`:""}</div>`,true)}
+function jChale(n){const c=chales[n-1];
+ if(tela==="inicio"||!(de&&ate))return abre(`${foto()}<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">Até ${c.cap} pessoas, ${rs(c.preco)} por noite. Falta a foto deste chalé.</p></div><button class="btn full" data-ir="chales">Escolher as datas</button></div>`,true);
+ if(!serve(c))return abre(`<div class="corpo"><h3>Chalé ${n}</h3><p>Não disponível: ${motivo(c)}.</p><button class="btn sec" data-a="fecha">Escolher outro</button></div>`);
+ abre(`${foto()}<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">Até ${c.cap} pessoas. Falta a foto deste chalé.</p></div>${conta(c)}<button class="btn full" data-reservar="${n}">Reservar o Chalé ${n}</button></div>`,true)}
 function jZap(){const t=tela==="chales"?(de&&ate?`Oi, quero um chalé de ${curta(de)} até ${curta(ate)} para ${pl(pessoas,"pessoa","pessoas")}`:"Oi, tenho interesse nos chalés"):OPC[tela]?`Oi, quero saber mais sobre: ${OPC[tela][1].toLowerCase()}`:"Oi, vim pelo site do Pico do Cruzeiro";
  abre(`<div class="corpo"><h3>Aqui abriria o seu WhatsApp</h3><p class="muted">O cliente já chega com a mensagem pronta:</p><div class="balao">${t}</div><button class="btn sec" data-a="fecha">Entendi</button></div>`)}
 function jVago(n,s){abre(`<div class="corpo"><div><h3>Chalé ${n}</h3><p class="muted">A partir de ${curta(s)}</p></div><form id="fVago" data-n="${n}" data-s="${s}" style="display:grid;gap:16px"><label>O que você quer fazer<select name="tipo"><option value="fone">Lançar reserva por telefone</option><option value="bloq">Bloquear a data</option></select></label><label id="lNome">Nome do cliente<input name="nome" required maxlength="60" autocomplete="off"></label><label>Quantas noites<input name="n" type="number" min="1" max="30" value="1" required></label><p class="erro" role="alert" hidden></p><button class="btn">Salvar</button></form></div>`)}
@@ -321,9 +366,10 @@ function desenha(){
 function tocaDia(s){if(!de||ate||s<=de){de=s;ate=null}else ate=s;desenha();if(ate&&innerWidth<800)$("#mapa").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}
 document.addEventListener("click",e=>{
  if(e.target===dlg)return dlg.close();
- const b=e.target.closest("button,[data-ch]");if(!b)return;const d=b.dataset;
+ const b=e.target.closest("button,[data-ch],[data-lug]");if(!b)return;const d=b.dataset;
  if(b.id==="modoC"||b.id==="modoP"){modo=b.id==="modoC"?"C":"P";desenha();scrollTo(0,0)}
- else if(d.ir){if(d.ir==="chales"&&(tela==="inicio"||FUT[tela])){de=ate=null}ir(d.ir)}
+ else if(d.lug)jLugar(d.lug);
+ else if(d.ir){dlg.close();if(d.ir==="chales"&&(tela==="inicio"||FUT[tela])){de=ate=null}ir(d.ir)}
  else if(d.dia)tocaDia(d.dia);
  else if(d.mes){mes.setMonth(mes.getMonth()+ +d.mes);desenha()}
  else if(d.p){pessoas+= +d.p;desenha()}
@@ -340,7 +386,7 @@ document.addEventListener("click",e=>{
  else if(d.a==="desistir"){const i=R.indexOf(atual);if(i>=0)R.splice(i,1);ir("chales")}
  else if(d.a==="verPainel"){modo="P";aba="cal";ini=mais(atual.de,-1);desenha();scrollTo(0,0)}
 });
-document.addEventListener("keydown",e=>{const g=e.target.closest?.("g[data-ch]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();jChale(+g.dataset.ch)}});
+document.addEventListener("keydown",e=>{const g=e.target.closest?.("g[data-ch],g[data-lug]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dataset.lug?jLugar(g.dataset.lug):jChale(+g.dataset.ch)}});
 document.addEventListener("change",e=>{
  if(e.target.dataset.preco){const v=Math.round(+e.target.value),c=chales[e.target.dataset.preco-1];if(v>0&&v<=9999)c.preco=v;e.target.value=c.preco}
  if(e.target.name==="tipo"){const b=e.target.value==="bloq";$("#lNome").hidden=b;$("#lNome input").required=!b}
