@@ -213,15 +213,15 @@ const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</s
 /* ---------- dados inventados ---------- */
 /* preco = noite para casal, com café. Uma pessoa paga regras.solo %. Para 3 ou 4 pessoas o valor é combinado */
 const chales=[
- {n:1,cap:4,preco:390,x:274,y:574,ad:true},{n:2,cap:4,preco:390,x:341,y:394},{n:3,cap:4,preco:390,x:338,y:352},{n:4,cap:4,preco:390,x:335,y:310},
- {n:5,cap:4,preco:390,x:332,y:268},{n:6,cap:4,preco:390,x:329,y:226},{n:7,cap:4,preco:390,x:326,y:184}];
+ {n:1,cap:4,preco:300,x:274,y:574,ad:true},{n:2,cap:4,preco:300,x:341,y:394},{n:3,cap:4,preco:300,x:338,y:352},{n:4,cap:4,preco:300,x:335,y:310},
+ {n:5,cap:4,preco:300,x:332,y:268},{n:6,cap:4,preco:300,x:329,y:226},{n:7,cap:4,preco:300,x:326,y:184}];
 /* hotel de barracas (8 e 9) e área livre (10). Limite de 30 barracas dado pelo dono; 60 pessoas = 2 por barraca (estimativa) */
 const barracas=[{n:8,b:1,cap:3,preco:160},{n:9,b:2,cap:3,preco:160}];
 const regras={entra:"14:00",sai:"11:00",tarde:80,arruma:2,devolve:7,solo:70,vespera:true,entraV:"12:00"};
 /* sexta e véspera de feriado: entrada mais cedo, porque ninguém dormiu na noite anterior. Se dormiu, vale o horário normal */
 const entraDe=s=>(dt(s).getDay()===5||!aberto(s))&&!noiteAberta(mais(s,-1))?regras.entraV:regras.entra;
 const quando=()=>regras.vespera?`Recebemos hóspedes de sexta, a partir das ${hora(regras.entraV)}, até domingo, e também nos feriados e vésperas.`:"Recebemos hóspedes aos sábados, domingos e feriados.";
-const area={n:10,maxP:60,maxB:30,preco:40,cafe:25};
+const area={n:10,maxP:60,maxB:30,preco:50,cafe:25};
 const UN=[...chales,...barracas,area], un=n=>UN[n-1];
 const nomeDe=c=>c===area?"Área livre do camping":c.b?`Barraca ${c.b} do hotel`:`Chalé ${c.n}`;
 const detalhe=c=>`para casal, ou até ${c.cap} pessoas se combinado antes${c.ad?", adaptado para cadeirantes":""}`;
@@ -287,7 +287,7 @@ const LUGAR={
  estacionamento:["Estacionamento","Estacionamento amplo, de brita, ao lado do campo.","campo",-2,372,0],
  mirante:["Mirante das Quaresmeiras","A vista do vale, com as quaresmeiras floridas. Falta a foto tirada do próprio mirante.","serra",232,654,124],
  banheiros:["Banheiros","Banheiros amplos, masculino e feminino, no prédio ao lado do palco.","",244,536,86],
- chuveiros:["Chuveiros","Seis chuveiros atrás do palco, divididos entre masculino e feminino.","",250,498,88],
+ chuveiros:["Chuveiros","Seis chuveiros com água quente atrás do palco, divididos entre masculino e feminino.","",250,498,88],
  cozinha:["Cozinha","Na parte de trás do prédio.","",252,458,74],
  vagas:["Estacionamento dos chalés","Área prevista para os carros de quem se hospeda nos chalés.","",318,508,0],
  entrada:["Recepção","A chegada, pela Estrada das Quaresmeiras.","alameda",318,790,86]};
@@ -403,7 +403,7 @@ function vAcampar(){const v=vagas(de,ate),n=noites(de,ate);barr=Math.max(1,Math.
  ${cenaCamping()}
  <section class="livres"><div><h3>Hotel de barracas</h3><p class="muted" style="margin-top:4px">A barraca já está montada, com colchão, iluminação, área coberta, piso de madeira e café da manhã incluso. É só chegar.</p></div>
  ${barracas.map(c=>{const s=serve(c);return `<article class="painel"><div class="linha"><span class="num" ${s?"":'style="background:var(--soft)"'}>${c.b}</span><div style="flex:1"><h3>Barraca ${c.b}</h3><p class="muted small">${s?`Até ${c.cap} pessoas`:`Não disponível: ${motivo(c)}`}</p></div>${s?`<div style="text-align:right"><b style="font-size:20px;font-weight:600">${rs(total(c))}</b><p class="muted small">total</p></div>`:""}</div>${s?`<div class="acoes"><button class="btn sec" data-ch="${c.n}">Ver detalhes</button><button class="btn" data-reservar="${c.n}">Reservar</button></div>`:""}</article>`}).join("")}</section>
- <section class="livres"><div><h3>Área livre</h3><p class="muted" style="margin-top:4px">Traga sua barraca e escolha seu canto. Banheiros e seis chuveiros ficam junto ao palco.</p></div>
+ <section class="livres"><div><h3>Área livre</h3><p class="muted" style="margin-top:4px">Traga sua barraca e escolha seu canto. Banho quente incluso, nos seis chuveiros junto ao palco.</p></div>
  <article class="painel">${ok?`<div class="linha"><span>Quantas barracas</span><div class="step"><button data-b="-1" aria-label="Menos uma barraca" ${barr<=1?"disabled":""}>−</button><b>${barr}</b><button data-b="1" aria-label="Mais uma barraca" ${barr>=Math.min(v.b,pessoas)?"disabled":""}>+</button></div></div>
  ${cx(cafe,"data-cafe","Quero café da manhã<small>"+rs(area.cafe)+" por pessoa e manhã</small>")}
  <div class="linha"><div><b style="font-size:20px;font-weight:600">${rs(total(area))}</b><p class="muted small">total, ${rs(area.preco)} por pessoa e noite</p></div><p class="muted small" style="text-align:right">Restam ${pl(v.p,"vaga","vagas")}<br>e ${pl(v.b,"espaço","espaços")} de barraca</p></div><button class="btn full" data-reservar="10">Reservar meu espaço</button>`
@@ -513,6 +513,7 @@ function textoRegras(){const r=regras;return `<ul class="regras">
 <li><b>Entrar antes ou sair depois</b>Só se o lugar estiver livre. Combine antes pelo WhatsApp. Custa ${rs(r.tarde)}.</li>
 <li><b>Dias de funcionamento</b>Aberto a visitantes aos sábados, domingos e feriados. ${quando()} Nos outros dias, o complexo fecha para manutenção.</li>
 <li><b>Preço dos chalés</b>A diária é para casal. Uma pessoa sozinha paga ${r.solo}% desse valor. Para 3 ou 4 pessoas, é preciso combinar antes.</li>
+<li><b>Área livre do camping</b>${rs(area.preco)} por pessoa e noite, com direito a banho quente.</li>
 <li><b>Café da manhã</b>Incluso nos chalés e no hotel de barracas. Na área livre do camping é à parte: ${rs(area.cafe)} por pessoa e manhã.</li>
 <li><b>Arrumação do chalé</b>${arrumacao()}, com limpeza e troca de roupa de cama e toalhas. Você pode dispensar. No camping, cada grupo cuida da sua barraca.</li>
 <li><b>Documento</b>Todos apresentam documento na chegada, inclusive crianças e adolescentes.</li>
@@ -618,7 +619,7 @@ const LEI=[["Antes de abrir",[["cad","Cadastur dos chalés e do camping","Cada a
 ["Na recepção",[["quad","Quadro com preços, horários, acessibilidade e pagamento",""],["men","Aviso da ficha de crianças e adolescentes","Lei mineira 20.341/2012"],["exp","Aviso contra a exploração sexual de crianças e adolescentes","Lei 11.577/2007"],["rec","Canal de reclamação e certificado do Cadastur à vista",""]]]];
 const feito=new Set();
 function vLei(){const t=LEI.flatMap(x=>x[1]).length;return `<div class="estreito" style="margin:20px 0 0"><p>${feito.size} de ${t} itens resolvidos. A lista ajuda a se organizar, mas não substitui o contador ou o advogado.</p>${LEI.map(([n,l])=>`<section class="painel"><h3>${n}</h3>${l.map(([k,a,b])=>cx(feito.has(k),`data-lei="${k}"`,`${a}${b?`<small>${b}</small>`:""}`)).join("")}</section>`).join("")}<button class="btn full" data-a="quadro">Ver o quadro da recepção</button></div>`}
-function jQuadro(){abre(`<div class="corpo" id="quadro"><div><h3>Complexo Turístico Pedra do Cruzeiro</h3><p class="muted small">Rascunho com preços de exemplo. Cadastur: a preencher.</p></div><table><tr><th>Lugar</th><th>Preço por noite</th></tr>${chales.map(c=>`<tr><td>Chalé ${c.n}${c.ad?", adaptado":""}, com café</td><td>Casal ${rs(c.preco)}<br>Individual ${rs(solo(c))}</td></tr>`).join("")}${barracas.map(c=>`<tr><td>Barraca ${c.b} do hotel, até ${c.cap} pessoas, com café</td><td>${rs(c.preco)}</td></tr>`).join("")}<tr><td>Área livre do camping</td><td>${rs(area.preco)} por pessoa</td></tr><tr><td>Café da manhã na área livre</td><td>${rs(area.cafe)} por pessoa</td></tr></table>
+function jQuadro(){abre(`<div class="corpo" id="quadro"><div><h3>Complexo Turístico Pedra do Cruzeiro</h3><p class="muted small">Rascunho com preços de exemplo. Cadastur: a preencher.</p></div><table><tr><th>Lugar</th><th>Preço por noite</th></tr>${chales.map(c=>`<tr><td>Chalé ${c.n}${c.ad?", adaptado":""}, com café</td><td>Casal ${rs(c.preco)}<br>Individual ${rs(solo(c))}</td></tr>`).join("")}${barracas.map(c=>`<tr><td>Barraca ${c.b} do hotel, até ${c.cap} pessoas, com café</td><td>${rs(c.preco)}</td></tr>`).join("")}<tr><td>Área livre do camping, com banho quente</td><td>${rs(area.preco)} por pessoa</td></tr><tr><td>Café da manhã na área livre</td><td>${rs(area.cafe)} por pessoa</td></tr></table>
  ${textoRegras()}<p><b>Pagamento</b><br>PIX. Outras formas a definir.</p><p><b>Reclamações e sugestões</b><br>Na recepção ou pelo nosso WhatsApp.</p>
  <p><b>Ficha de crianças e adolescentes</b><br>É obrigatório preencher a ficha de identificação de toda criança e adolescente hospedado, mesmo com os pais. Lei estadual 20.341/2012.</p>
  <p><b>EXPLORAÇÃO SEXUAL E TRÁFICO DE CRIANÇAS E ADOLESCENTES SÃO CRIMES: DENUNCIE JÁ!</b><br>Disque 100</p><p class="muted small naoimp">Falta incluir as versões oficiais deste aviso em inglês e espanhol.</p>
@@ -670,7 +671,7 @@ function enviaHospede(form,f){
 /* reservas inventadas: completa com telefone, grupo e quem já está hospedado */
 {const por=n=>R.find(r=>r.nome===n),n=(x,p,m)=>Object.assign(por(x),{pess:p,men:m}),enche=r=>grupo(r).forEach((h,i)=>h.d=inventado(h,i,r));
  R.forEach((r,i)=>{if(r.tipo==="bloq")return;r.fone=`(00) 00000-${1001+i*37}`;r.feita=mais(HOJE,-20);r.aceite=r.tipo==="site";r.pess=r.pess||2});
- n("Marina Alves",3,1);n("Renata Dias",4,1);n("Família Nunes",4,2);por("Marina Alves").valor=520;por("Renata Dias").valor=600;por("Família Nunes").valor=600;n("Lúcia Prado",1,0);n("Família Rocha",2,1);
+ n("Marina Alves",3,1);n("Renata Dias",4,1);n("Família Nunes",4,2);por("Marina Alves").valor=390;por("Renata Dias").valor=450;por("Família Nunes").valor=450;n("Lúcia Prado",1,0);n("Família Rocha",2,1);
  por("Família Nunes").nome="Sílvia Nunes";por("Família Rocha").nome="Paulo Rocha";
  enche(por("Marina Alves"));por("Marina Alves").chega="14h às 16h";
  for(const x of["João Pedro","Carlos Lima"]){const r=por(x);enche(r);r.valor=r.pago=valor(r);r.aceite=true;r.sit="dentro";r.entrou="12h40"}
