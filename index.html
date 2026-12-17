@@ -78,6 +78,9 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .dia:hover:not(:disabled){background:var(--soft)}
 .dia:disabled{color:#a4b1ae;cursor:default}
 .dia.cheio:not(.sel):not(.meio){color:#84938f}.dia.cheio small{color:var(--ink3)}
+a.btn{text-decoration:none;color:inherit}
+.chegar{display:grid;gap:24px}.mapa-real{position:relative;min-height:320px;border-radius:16px;overflow:hidden;background:var(--soft);display:grid;place-items:center;padding:16px;text-align:center}.mapa-real iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(min-width:800px){.chegar{grid-template-columns:1fr 1.5fr;gap:64px;align-items:center}.mapa-real{min-height:420px}}
 .quando{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}.quando b{font-weight:600}
 @media(min-width:800px){.quando{grid-template-columns:200px 1fr}}
 .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}.horas button{min-height:48px;border-radius:10px;background:var(--soft);font-size:17px}.horas button.sel{background:var(--ipe);font-weight:600}.horas button:disabled{background:none;color:var(--ink3);text-decoration:line-through;cursor:default}
@@ -213,6 +216,7 @@ const I={
  zap:'<path d="M4 20l1.300-4A8 8 0 1 1 8.500 19zM9 9c0 3 3 6 6 6"/>',
  roda:'<circle cx="10" cy="4" r="1.500"/><path d="M10 8v6h5l3 6M10 10.500h4M8 11.500a5 5 0 1 0 6.500 6.500"/>',
  certo:'<path d="m5 12 5 5 9-10"/>', volta:'<path d="M15 5l-7 7 7 7"/>', vai:'<path d="M9 5l7 7-7 7"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ pino:'<path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
  pedra:'<path d="M2 20c3-7 5-12 9-14 0-3 5-3 5 0 3 3 4 8 6 14zM11 6c2 1 4 1 5 0"/>'
 };
 const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -360,12 +364,18 @@ const OPC={
  sala:["sala","Fazer um evento","Conferências, com agendamento"],
  grupo:["grupo","Trazer um grupo","Visitas de escolas, com agendamento"]};
 const FUT={campo:1,sala:1,grupo:1};
+/* ponto do complexo cadastrado no Google Maps */
+const LOCAL={nome:"Complexo Turístico Pedra do Cruzeiro (Dom Viçoso)",lat:-20.7743737,lng:-42.4972903,id:"ChIJpQ7wir2rvAARoY5wzhwvRIg"};
+const ROTA=`https://www.google.com/maps/dir/?api=1&destination=${LOCAL.lat},${LOCAL.lng}&destination_place_id=${LOCAL.id}`;
+const botaoRota=(sec=false)=>`<a class="btn full${sec?" sec":""}" href="${esc(ROTA)}" target="_blank" rel="noopener">${ico("pino")}Como chegar, pelo Google Maps</a>`;
+const comoChegar=()=>`<section class="wrap chegar" id="chegar" style="padding-top:0"><div><h2>Como chegar</h2><p style="margin-top:16px">${LOCAL.nome}<br>Dom Viçoso (Grama), Ervália, Minas Gerais<br>CEP 36555-000</p><p class="muted small" style="margin:8px 0 20px">O botão abre a rota a partir de onde você estiver. Abra antes de sair, porque o sinal de celular pode falhar na estrada.</p>${botaoRota()}</div><div class="mapa-real"><p class="muted small">Se o mapa não aparecer, use o botão Como chegar.</p><iframe title="Mapa do Google com a localização do complexo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=${LOCAL.lat},${LOCAL.lng}&amp;z=14&amp;hl=pt-BR&amp;output=embed"></iframe></div></section>`;
 function vInicio(){return `<section class="hero"><picture><source media="(min-width:800px)" srcset="${F.entrada}"><img src="${F.capa}" alt="Chalés de tijolo com a pedra ao fundo"></picture><div class="txt"><div class="logo">${ico("pedra")}Complexo Turístico Pedra do Cruzeiro</div><h1>Passe a noite aos pés da pedra</h1><p>Chalés, camping e campo de futebol em Dom Viçoso, Ervália, Minas Gerais</p></div></section>
 <div class="wrap escolha" style="padding-bottom:16px"><div><h2>O que você quer fazer?</h2><p class="muted" style="margin-top:8px">Escolha uma placa para ver os dias livres e reservar</p></div>
 <nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
 <div class="wrap" style="padding-top:0;padding-bottom:40px"><button class="btn sec full" data-ir="busca">Já tenho reserva</button></div>
 <section class="wrap" style="padding-top:0"><h2>Quando funciona</h2><div class="conta" style="margin-top:16px;max-width:720px">${[["Hospedagem",regras.vespera?`Sexta, a partir das ${hora(regras.entraV)}, até domingo. Feriados e vésperas.`:"Sábado, domingo e feriados"],["Restaurante",`Sexta à noite: porções, caldos e lanches. Sábado, domingo e feriados: almoço self-service por ${rs(regras.almoco)} e, à noite, porções, caldos e lanches.`],["Campo society",`Quarta a sexta, das ${campo.ini}h às ${campo.fim}h. Sábado, domingo e feriados, das ${campo.fds}h às ${campo.fim}h.`],["Escolas e eventos","Segunda a sexta, só com agendamento"]].map(([a,b])=>`<div class="quando"><b>${a}</b><span class="muted">${b}</span></div>`).join("")}</div></section>
 <section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Toque num chalé ou num lugar para ver a foto</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div>${mapa(true)}${notaMapa}</div></section>
+${comoChegar()}
 <section class="wrap" style="padding-top:0"><h2>Conheça o lugar</h2><div class="fotos">
 <figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
 <figure><img src="${F.fila}" alt="Chalés de tijolo em fila"><figcaption>Os chalés, com varanda</figcaption></figure>
@@ -442,7 +452,7 @@ const blocoPedidos=()=>pedidos.length?`<section class="painel" style="margin-top
 const recado=(t,m)=>abre(`<div class="corpo"><h3>${t}</h3><p class="muted">O WhatsApp abriria com esta mensagem pronta:</p><div class="balao">${m}</div><button class="btn sec" data-a="fecha">Entendi</button></div>`);
 function vPronto(){const c=escolhido;return `<div class="wrap"><div class="estreito"><div><h2>Reserva confirmada, ${esc(atual.nome.split(" ")[0])}</h2><p class="muted" style="margin-top:8px">${nomeDe(c)}, de ${curta(de)} até ${curta(ate)}</p></div><div class="painel" style="padding:0;overflow:hidden">${lugar==="camping"?cenaCamping():foto()}<div style="padding:16px">${conta(c)}</div></div>
 <div><p class="small muted" style="margin-bottom:8px">Aviso que você, dono, receberia</p><div class="balao">Nova reserva: ${esc(atual.nome)}, ${nomeDe(c)}, ${curta(de)} até ${curta(ate)}, ${pl(pessoas,"pessoa","pessoas")}${c===area?` e ${pl(barr,"barraca","barracas")}`:""}. Sinal pago.</div></div>
-<div class="painel" style="display:grid;gap:12px"><h3>Próximo passo: as fichas dos hóspedes</h3><p class="muted">Preencha agora e, na chegada, é só mostrar o documento. Seu código é <b style="color:var(--ink)">${cod(atual)}</b>.</p><button class="btn full" data-a="abreMinha">Preencher as fichas</button></div><button class="btn sec full" data-a="verPainel">Ver a reserva no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
+<div class="painel" style="display:grid;gap:12px"><h3>Próximo passo: as fichas dos hóspedes</h3><p class="muted">Preencha agora e, na chegada, é só mostrar o documento. Seu código é <b style="color:var(--ink)">${cod(atual)}</b>.</p><button class="btn full" data-a="abreMinha">Preencher as fichas</button></div>${botaoRota(true)}<button class="btn sec full" data-a="verPainel">Ver a reserva no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
 
 /* ---------- campo por hora ---------- */
 const campo={preco:60,ini:17,fds:8,fim:22};
@@ -473,7 +483,7 @@ function vCampoPix(){const r=campoAtual;return `<div class="wrap"><div class="es
 <button class="btn full" data-a="cpagar">Simular pagamento</button><button class="btn sec full" data-a="cdesiste">Desistir e liberar o horário</button></div></div>`}
 function vCampoOk(){const r=campoAtual;return `<div class="wrap"><div class="estreito"><div><h2>Campo reservado, ${esc(r.nome.split(" ")[0])}</h2><p class="muted" style="margin-top:8px">${curta(r.s)}, ${faixa(r)}</p></div><div class="painel">${contaCampo(r)}</div>
 <div><p class="small muted" style="margin-bottom:8px">Aviso que você, dono, receberia</p><div class="balao">Campo reservado: ${esc(r.nome)}, ${curta(r.s)}, ${faixa(r)}. Separar bolas e coletes. Sinal pago.</div></div>
-<button class="btn full" data-a="verAgenda">Ver no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
+${botaoRota(true)}<button class="btn full" data-a="verAgenda">Ver no meu painel</button><button class="btn sec full" data-ir="inicio">Voltar ao início</button></div></div>`}
 
 /* ---------- escolas, conferências e outros eventos: só pedido, de segunda a sexta ---------- */
 const diaEvento=s=>{const w=dt(s).getDay();return w>0&&w<6&&!feriado(s)&&dias.get(s)!==false};
@@ -625,7 +635,7 @@ function vMinha(){const r=acha(minha);if(!r){tela="busca";return vBusca()}const 
  <label>A que horas você chega?<select data-chega="${r.id}"><option value="">Ainda não sei</option>${[...(entraDe(r.de)<"14:00"?["12h às 14h"]:[]),"14h às 16h","16h às 18h","18h às 20h","Depois das 20h"].map(x=>`<option ${r.chega===x?"selected":""}>${x}</option>`).join("")}</select></label>`}
  ${r.sit==="dentro"&&r.ch<8?`<section class="painel linha"><div><h3>Arrumação do chalé</h3><p class="muted small">${r.semArruma?"Você dispensou a arrumação":arrumacao()}</p></div><button class="btn sec" data-arruma="${r.id}">${r.semArruma?"Voltar a receber":"Dispensar"}</button></section>`:""}
  ${r.sit==="dentro"||r.sit==="saiu"?`<section class="painel">${contaEstadia(r)}</section>`:""}
- <button class="btn sec full" data-a="regras">Ver regras da hospedagem</button>${r.sit?"":`<button class="btn sec full" data-cancela="${r.id}">Cancelar reserva</button>`}</div></div>${botaoZap}`}
+ ${r.sit?"":botaoRota(true)}<button class="btn sec full" data-a="regras">Ver regras da hospedagem</button>${r.sit?"":`<button class="btn sec full" data-cancela="${r.id}">Cancelar reserva</button>`}</div></div>${botaoZap}`}
 function devolucao(r){return noites(r.feita||HOJE,HOJE)<=7||noites(HOJE,r.de)>=regras.devolve?pago(r):0}
 function jCancela(i){const r=acha(i),v=devolucao(r);abre(`<div class="corpo"><h3>Cancelar a reserva?</h3><p>${nomeDe(un(r.ch))}, ${curta(r.de)} até ${curta(r.ate)}</p><p>${!pago(r)?"Nada foi pago ainda, então não há valor a devolver.":v?`Você recebe de volta ${rs(v)}, todo o sinal que pagou.`:`A reserva foi feita há mais de 7 dias e falta menos de ${pl(regras.devolve,"dia","dias")} para a entrada. Pelas regras, o sinal de ${rs(pago(r))} não volta.`}</p><button class="btn" data-a="fecha">Manter a reserva</button><button class="btn sec" data-cancelasim="${i}">Cancelar a reserva</button></div>`)}
 
