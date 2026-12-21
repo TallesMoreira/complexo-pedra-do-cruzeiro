@@ -39,3 +39,7 @@ Envie a mudança para o GitHub e o link se atualiza em alguns minutos.
 - PIX de verdade
 - Avisos pelo WhatsApp
 - Fotos de dentro dos chalés e permissão de uso das fotos
+
+## Ideias para depois
+
+- [Vídeos curtos feitos com IA](documentos/ideia-videos.md) a partir das fotos reais
