@@ -27,6 +27,7 @@ Definido por você em 16 de dezembro de 2026:
 - **Campo:** R$ 60 por hora, com bolas e coletes. Quarta a sexta, das 17h às 22h. Sábado, domingo e feriados, das 8h às 22h.
 - **Escolas, conferências e atividades maiores:** de segunda a sexta, só com agendamento e sua confirmação.
 - **Horários:** entrada às 14h e saída às 11h. Na sexta, entrada a partir das 12h. A véspera de feriado segue a mesma regra. Quando a noite anterior também está aberta, vale 14h, para dar tempo de limpar.
+- **Entrada antecipada (21 de dezembro de 2026):** se o chalé estiver vazio na véspera de uma chegada, a venda dessa noite fecha às 18h e o painel avisa que pode limpar. Quando você toca em "Chalé pronto", o cliente é avisado e pode entrar a partir das 9h, sem custo. O café incluso começa no dia seguinte. Os horários podem ser trocados em Ajustes.
 - **Camping:** R$ 50 por pessoa e noite na área livre, com banho quente. Até 30 barracas.
 - **Banheiros:** 6 chuveiros atrás do palco, divididos por gênero, e banheiros amplos no prédio.
 
@@ -98,7 +99,7 @@ O decreto é de 4 de dezembro de 2026 e já está valendo.
 
 ## Valores de exemplo que você precisa decidir
 
-- Entrada antecipada ou saída tardia: R$ 80
+- Entrada antecipada a pedido do hóspede ou saída tardia: R$ 80
 - Arrumação: a cada 2 dias
 - Sinal do campo: metade do valor
 - Devolução do sinal: com 7 dias ou mais de antecedência
