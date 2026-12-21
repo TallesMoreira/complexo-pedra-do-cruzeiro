@@ -31,3 +31,5 @@ for p in glob.glob("fotos/*.jpg"):
     im=Image.open(p).convert("RGB"); n=os.path.basename(p)[:-4]
     l={"entrada":1200,"serra":1000,"capa":695}.get(n,600)
     im.thumbnail((l,l*2)); im.save(p,quality=60 if n!="capa" else 70,optimize=True,progressive=True)
+# foto da abertura: inteira e com mais qualidade
+f("estrada","IMG-20210917-WA0015.jpg",q=78)
