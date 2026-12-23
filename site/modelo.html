@@ -58,13 +58,17 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .fatos{display:grid;gap:16px;margin-top:32px}.fatos b{display:block;font-size:28px;font-weight:600;line-height:1.2}
 .capa{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
 .escolha{display:grid;gap:24px}
-.poste{position:relative;display:grid;gap:12px;padding:8px 0 24px}
-.poste::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:16px;background:#6d5844;border-radius:4px}
-.placa{position:relative;display:flex;align-items:center;gap:16px;text-align:left;min-height:76px;padding:12px 48px 12px 20px;background:var(--deep);color:#fff;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%);transition:background-color .15s var(--ease),transform .15s var(--ease)}
-.placa:nth-child(3n+1){background:var(--ipe);color:var(--ink)}.placa:nth-child(3n+1):hover{background:#e6ae0b}
-.placa:nth-child(3n+2){background:#1b5fa6}.placa:nth-child(3n+2):hover{background:#164f8b}
-.placa:nth-child(3n){background:#b8322a}.placa:nth-child(3n):hover{background:#9d2822}
-@media(hover:hover){.placa:hover{transform:translateX(6px)}}
+/* encruzilhada: poste no meio, uma placa para cada lado */
+.poste{position:relative;display:grid;gap:14px;padding:28px 0 40px;overflow-x:clip}
+.poste::before{content:"";position:absolute;left:calc(50% - 10px);top:0;bottom:0;width:20px;background:linear-gradient(90deg,#5b4a39,#75614c 45%,#524232);border-radius:6px 6px 2px 2px}
+.placa{position:relative;display:flex;align-items:center;gap:14px;text-align:left;width:88%;min-height:76px;padding:12px 40px 12px 18px;color:#fff;justify-self:end;rotate:-1.5deg;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%);transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.placa:nth-child(even){justify-self:start;rotate:1.5deg;padding:12px 18px 12px 40px;clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 50%)}
+.placa.p1{background:var(--ipe);color:var(--ink)}.placa.p1:hover{background:#e6ae0b}
+.placa.p2{background:#1b5fa6}.placa.p2:hover{background:#164f8b}
+.placa.p3{background:#b8322a}.placa.p3:hover{background:#9d2822}
+.placa.p4{background:#2b7a3d}.placa.p4:hover{background:#226432}
+.placa.p5{background:#87481c}.placa.p5:hover{background:#6f3a15}
+@media(hover:hover){.placa:hover{transform:translateX(6px)}.placa:nth-child(even):hover{transform:translateX(-6px)}}
 .placa:active{transform:scale(.98)}
 .placa:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .placa .ico{width:28px;height:28px}
