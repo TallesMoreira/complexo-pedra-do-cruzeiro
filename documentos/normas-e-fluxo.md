@@ -36,8 +36,19 @@ Falta definir: os horários do restaurante e um banheiro perto do camping.
 ## Regras que o cliente lê (23 de dezembro de 2026)
 
 - **Sem valores.** Os preços aparecem na consulta de datas, no painel e no quadro da recepção.
-- **Incluídas a partir de modelos de pousadas e campings, a confirmar:** silêncio das 22h às 8h, animais só com autorização, visitantes fora das acomodações, fogo só em local autorizado, proibição de fumar nas acomodações e ressarcimento de danos.
+- **Incluídas a partir de modelos de pousadas e campings, a confirmar:** silêncio das 22h às 8h, visitantes fora das acomodações, fogo só em local autorizado, proibição de fumar nas acomodações e ressarcimento de danos.
 - **Objetos pessoais:** não usar a frase "não nos responsabilizamos". Pelos artigos 649 e 650 do Código Civil, a hospedagem responde pela bagagem, salvo se provar que o fato não podia ser evitado.
+
+## Animais de estimação (23 de dezembro de 2026)
+
+Você decidiu aceitar animais. As regras do site seguem estas fontes:
+
+- **Recolher dejetos, guia, supervisão, áreas restritas e vacinação:** recomendações do [Manual de Boas Práticas para o Turismo Pet Friendly](https://www.gov.br/turismo/pt-br/acesso-a-informacao/acoes-e-programas/produtos-e-experiencias-turisticas/turismo-pet-friendly-no-brasil), do Ministério do Turismo. Não são obrigação legal.
+- **Danos:** artigo 936 do [Código Civil](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm). O dono responde, salvo culpa da vítima ou força maior.
+- **Cães de grande porte e força:** [Lei mineira 16.301/2006](https://www.almg.gov.br/legislacao-mineira/texto/LEI/16301/2006/atualizado). Exige focinheira, coleira e condutor maior de 18 anos em via pública e no transporte. O site estende a regra ao complexo. A lei também proíbe a entrada de pit bull no Estado. A Lei 21.970/2016 permite a adoção de pit bull adestrado e castrado.
+- **Cão-guia:** [Lei 11.126/2005](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11126.htm). Não pode ser barrado.
+
+O manual traz, na página 75, um modelo de termo de responsabilidade para hospedagem. Falta verificar se Ervália tem lei municipal sobre animais.
 
 ## O que cada norma pede
 
