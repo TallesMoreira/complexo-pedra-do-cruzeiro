@@ -160,7 +160,7 @@ fieldset{border:0;padding:0;margin:0 0 28px;display:grid;gap:16px;min-width:0}le
 .nota{background:var(--ipe-soft);border-radius:10px;padding:12px 16px;font-size:14px}
 .passos{list-style:none;margin:0;padding:0}.passos li{position:relative;display:flex;gap:12px;padding-bottom:16px}.passos li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}.passos i{width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid #889a96;display:grid;place-items:center;flex:none}.passos .ok i{background:var(--ipe);border-color:var(--ipe)}.passos .ico{width:16px;height:16px}
 .hosp+.hosp{margin-top:8px}.tarefa{padding:12px 0;border-top:1px solid var(--line)}.tarefa:first-of-type{margin-top:8px}.prox{border-top:1px solid var(--line)}.prox .item{border:0;flex:1;min-width:0}.prox .btn,.tarefa .btn{padding:0 12px;font-size:14px;white-space:nowrap}
-.regras{list-style:none;margin:0;padding:0;display:grid;gap:16px}.regras b{display:block;font-weight:600}#quadro p b{font-weight:600}
+.regras{list-style:none;margin:0;padding:0;display:grid;gap:16px}.regras b{display:block;font-weight:600}.grupos{display:grid;gap:16px}.grupos h4{margin:16px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:18px;font-weight:600}.grupos h4:first-child{margin-top:0}#quadro p b{font-weight:600}
 .extra{display:grid;grid-template-columns:1fr 96px;gap:12px;margin-top:20px;align-items:end}.extra .btn{grid-column:1/-1}
 .tira{width:32px;height:32px;border-radius:8px;background:var(--soft);display:inline-grid;place-items:center;vertical-align:middle}.tira .ico{width:16px;height:16px}
 .preco.regra span{flex:1}.preco.regra input{width:124px}
@@ -428,7 +428,7 @@ function vChales(){
  const pronto=de&&ate;
  return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>${pronto?"Datas selecionadas":de?"Selecione a data de saída":"Selecione as datas da hospedagem"}</h2>
  <p class="muted" style="margin-top:8px">${pronto?`${curta(de)} até ${curta(ate)}. Para alterar, selecione uma nova data de entrada.`:de?`Entrada: ${curta(de)}`:"Selecione a data de entrada e, em seguida, a data de saída"}</p></div>
- <section class="painel"><div class="linha" style="margin-bottom:16px"><span>Número de pessoas</span><div class="step"><button data-p="-1" aria-label="Menos uma pessoa" ${pessoas<=1?"disabled":""}>−</button><b>${pessoas}</b><button data-p="1" aria-label="Mais uma pessoa" ${pessoas>=(lugar==="camping"?12:4)?"disabled":""}>+</button></div></div>${lugar==="chale"?`<p class="small muted" style="margin:-8px 0 16px">${pessoas===1?`Uso individual: ${regras.solo}% da diária de casal`:pessoas===2?"Diária para casal":"Para 3 ou 4 pessoas, envie uma solicitação e informaremos o valor"}</p>`:""}${calendario()}</section>
+ <section class="painel"><div class="linha" style="margin-bottom:16px"><span>Número de pessoas</span><div class="step"><button data-p="-1" aria-label="Menos uma pessoa" ${pessoas<=1?"disabled":""}>−</button><b>${pessoas}</b><button data-p="1" aria-label="Mais uma pessoa" ${pessoas>=(lugar==="camping"?12:4)?"disabled":""}>+</button></div></div>${lugar==="chale"?`<p class="small muted" style="margin:-8px 0 16px">${pessoas===1?"Diária para uso individual":pessoas===2?"Diária para casal":"Para 3 ou 4 pessoas, envie uma solicitação e informaremos o valor"}</p>`:""}${calendario()}</section>
  ${pronto?`<button class="btn full" data-ir="escolha">${lugar==="camping"?"Ver opções de camping":"Ver chalés disponíveis"}</button>`:""}</div></div>${botaoZap}`}
 
 /* os chalés vistos de frente, como quem chega pela estrada de terra */
@@ -676,22 +676,38 @@ const marca=(ok,t,s="")=>`<li class="${ok?"ok":""}"><i>${ok?ico("certo"):""}</i>
 const arrumacao=()=>regras.arruma===1?"Todo dia, entre 9h e 12h":`A cada ${regras.arruma} dias, entre 9h e 12h`;
 
 const CAFE1="O café da manhã incluso começa no dia seguinte à entrada.";
-/* regras que o hóspede lê e aceita antes de pagar */
-function textoRegras(){const r=regras;return `<ul class="regras">
-<li><b>Entrada e saída</b>Entrada a partir das ${hora(r.entra)}.${r.vespera?` Às sextas e vésperas de feriado, a partir das ${hora(r.entraV)}, exceto quando a noite anterior também estiver aberta para hóspedes.`:""} Saída até as ${hora(r.sai)}. A diária é de 24 horas e já inclui a limpeza entre um hóspede e outro, de até ${minutos(r.entra)-minutos(r.sai)} minutos.</li>
-${r.antecipa?`<li><b>Entrada antecipada sem custo</b>Caso o chalé esteja desocupado na noite anterior, a entrada poderá ser liberada a partir das ${hora(r.cedo)}, sem custo. A antecipação é válida somente após o nosso aviso. ${CAFE1}</li>`:""}
-<li><b>Entrada antecipada ou saída tardia, por solicitação</b>Sujeita à disponibilidade e à confirmação prévia pelo WhatsApp. Taxa de ${rs(r.tarde)}.</li>
-<li><b>Dias de funcionamento</b>Aberto a visitantes aos sábados, domingos e feriados. ${quando()} Durante a semana, o complexo realiza manutenção e atende grupos agendados e locações do campo.</li>
-<li><b>Preço dos chalés</b>A diária é para casal. No uso individual, aplica-se ${r.solo}% desse valor. Para 3 ou 4 pessoas, é necessária consulta prévia.</li>
-<li><b>Área livre do camping</b>${rs(area.preco)} por pessoa e noite, com direito a banho quente.</li>
-<li><b>Café da manhã</b>Incluso nos chalés e no hotel de barracas. Na área livre do camping, é cobrado à parte: ${rs(area.cafe)} por pessoa e manhã.</li>
-<li><b>Restaurante</b>Almoço self-service aos sábados, domingos e feriados. Porções, caldos e lanches nessas noites e na sexta à noite. Não está incluso na diária.</li>
-<li><b>Arrumação do chalé</b>${arrumacao()}, com limpeza e troca de roupa de cama e toalhas. O serviço pode ser dispensado. No camping, cada grupo é responsável pela própria barraca.</li>
-<li><b>Documento</b>Todos os hóspedes devem apresentar documento na chegada, inclusive crianças e adolescentes.</li>
-<li><b>Menores de 18 anos</b>Hospedagem permitida somente na companhia do pai, da mãe ou do responsável legal. Na companhia de outra pessoa, é necessária autorização escrita dos pais, com firma reconhecida, ou autorização judicial.</li>
-<li><b>Cancelamento</b>${regraCancela()}</li>
-<li><b>Acessibilidade</b>O Chalé 1 é adaptado e tem rampa. Entre em contato para informar necessidades específicas.</li></ul>`}
-function jRegras(){abre(`<div class="corpo"><div><h3>Regras da hospedagem</h3><p class="muted small">Valores e prazos de exemplo</p></div>${textoRegras()}<button class="btn" data-a="fecha">Fechar</button></div>`)}
+/* regras que o hóspede lê e aceita antes de pagar. Sem valores, a pedido do dono: preços só na consulta de datas, no painel e no quadro da recepção */
+function textoRegras(){const r=regras,g=(t,l)=>`<h4>${t}</h4><ul class="regras">${l.filter(Boolean).map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join("")}</ul>`;return `<div class="grupos">
+${g("Reserva, entrada e saída",[
+["Entrada e saída",`Entrada a partir das ${hora(r.entra)}.${r.vespera?` Às sextas e vésperas de feriado, a partir das ${hora(r.entraV)}, exceto quando a noite anterior também estiver aberta para hóspedes.`:""} Saída até as ${hora(r.sai)}. A diária é de 24 horas e já inclui a limpeza entre um hóspede e outro, de até ${(m=>m%60?`${m} minutos`:pl(m/60,"hora","horas"))(minutos(r.entra)-minutos(r.sai))}.`],
+r.antecipa&&["Entrada antecipada sem custo",`Caso o chalé esteja desocupado na noite anterior, a entrada poderá ser liberada a partir das ${hora(r.cedo)}. A antecipação é válida somente após o nosso aviso. ${CAFE1}`],
+["Entrada antecipada ou saída tardia, por solicitação","Sujeita à disponibilidade e à confirmação prévia pelo WhatsApp. Se houver taxa, ela será informada antes da confirmação."],
+["Dias de funcionamento",`Aberto a visitantes aos sábados, domingos e feriados. ${quando()} Durante a semana, o complexo realiza manutenção e atende grupos agendados e locações do campo.`],
+["Cancelamento",regraCancela()]])}
+${g("Hóspedes e documentos",[
+["Documento","Todos os hóspedes devem apresentar documento na chegada, inclusive crianças e adolescentes."],
+["Menores de 18 anos","Hospedagem permitida somente na companhia do pai, da mãe ou do responsável legal. Na companhia de outra pessoa, é necessária autorização escrita dos pais, com firma reconhecida, ou autorização judicial."],
+["Número de hóspedes","A acomodação é destinada somente às pessoas informadas na reserva. Alterações devem ser solicitadas com antecedência. Os chalés para 3 ou 4 pessoas dependem de consulta prévia."],
+["Visitantes","O acesso aos chalés e às barracas é restrito aos hóspedes registrados."],
+["Crianças","Devem permanecer sob a supervisão dos responsáveis em todas as áreas do complexo."]])}
+${g("Serviços",[
+["Café da manhã","Incluso nos chalés e no hotel de barracas. Na área livre do camping, é opcional e contratado à parte."],
+["Restaurante","Almoço self-service aos sábados, domingos e feriados. Porções, caldos e lanches nessas noites e na sexta à noite. Não está incluso na diária."],
+["Arrumação do chalé",`${arrumacao()}, com limpeza e troca de roupa de cama e toalhas. O serviço pode ser dispensado.`],
+["Área livre do camping","A hospedagem dá direito a banho quente. Cada grupo é responsável pela própria barraca e pela limpeza do seu espaço."],
+["Acessibilidade","O Chalé 1 é adaptado e tem rampa. Entre em contato para informar necessidades específicas."]])}
+${g("Convivência e segurança",[
+["Horário de silêncio","Das 22h às 8h. Nos demais horários, o som deve ser mantido em volume que não incomode os outros hóspedes."],
+["Fumo","Não é permitido fumar no interior dos chalés, das barracas do hotel e das áreas fechadas de uso comum."],
+["Animais de estimação","Somente mediante consulta e autorização prévias."],
+["Fogo","Fogueiras e churrasqueiras são permitidas somente em local autorizado pela equipe. Não é permitido acender fogo dentro das acomodações nem soltar fogos de artifício."],
+["Itens proibidos","Não é permitida a entrada com armas ou drogas ilícitas."],
+["Lixo e natureza","O lixo deve ser descartado nas lixeiras. Não é permitido retirar plantas nem danificar a vegetação."]])}
+${g("Cuidados com a acomodação",[
+["Conservação","Móveis, roupa de cama, toalhas e utensílios devem permanecer na acomodação. Danos ou faltas causados pelo hóspede deverão ser ressarcidos."],
+["Chaves","Devem ser devolvidas na recepção, no momento da saída."],
+["Objetos pessoais","Mantenha a acomodação fechada ao sair. Em caso de objeto perdido ou esquecido, comunique a recepção."]])}</div>`}
+function jRegras(){abre(`<div class="corpo"><div><h3>Regras da hospedagem</h3><p class="muted small">Leia com atenção antes de confirmar a reserva</p></div>${textoRegras()}<button class="btn" data-a="fecha">Fechar</button></div>`)}
 
 /* ----- lado do hóspede ----- */
 function vBusca(){const ex=R.find(r=>r.nome==="Renata Dias");return `<div class="wrap"><div class="estreito"><div><button class="back" data-ir="inicio">${ico("volta")}Início</button><h2>Consultar minha reserva</h2><p class="muted" style="margin-top:8px">O código é informado na confirmação da reserva</p></div>

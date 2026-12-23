@@ -33,6 +33,12 @@ Definido por você em 16 de dezembro de 2026:
 
 Falta definir: os horários do restaurante e um banheiro perto do camping.
 
+## Regras que o cliente lê (23 de dezembro de 2026)
+
+- **Sem valores.** Os preços aparecem na consulta de datas, no painel e no quadro da recepção.
+- **Incluídas a partir de modelos de pousadas e campings, a confirmar:** silêncio das 22h às 8h, animais só com autorização, visitantes fora das acomodações, fogo só em local autorizado, proibição de fumar nas acomodações e ressarcimento de danos.
+- **Objetos pessoais:** não usar a frase "não nos responsabilizamos". Pelos artigos 649 e 650 do Código Civil, a hospedagem responde pela bagagem, salvo se provar que o fato não podia ser evitado.
+
 ## O que cada norma pede
 
 ### Portaria MTur 28/2025: entrada, saída e limpeza
