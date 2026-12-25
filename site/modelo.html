@@ -105,6 +105,10 @@ a.btn{text-decoration:none;color:inherit}
 .duas{display:grid;gap:24px;margin-top:20px}
 .mapa{display:block;width:100%;height:auto;border-radius:16px}
 .mapa .ch,.mapa .lug{cursor:pointer}.mapa .lug:focus-visible{outline:none}.mapa .lug:hover .pl,.mapa .lug:focus-visible .pl{fill:#fdf0c4;stroke:#14302d}
+.m3d{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(#a9cfe0,#dfecec 62%,#e6ece6);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.m3d:active{cursor:grabbing}.m3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.m3d canvas:focus-visible{outline:3px solid var(--ipe);outline-offset:-3px}
+.m3d .rot>*{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1;color:#14302d}.m3d .rot button{padding:6px 7px;border-radius:7px;background:#fff;box-shadow:0 1px 3px rgba(20,48,45,.35)}.m3d .rot button:hover,.m3d .rot button:focus-visible{background:#fdf0c4}.m3d .rot .n{min-width:24px;padding:4px;border-radius:6px;background:var(--ipe);font-weight:600;font-size:15px}.m3d .rot span{padding:4px;pointer-events:none;color:#fff;text-shadow:0 0 3px #14302d,0 0 3px #14302d,0 0 5px #14302d}
+.m3d .ctl{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.m3d .ctl button{width:44px;height:44px;border-radius:10px;background:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 1px 3px rgba(20,48,45,.35)}
+@media(min-width:800px){.m3d{aspect-ratio:1}}
 .explora{display:grid;gap:20px}.so-pc{display:none!important}
 .mapa .ch:focus-visible{outline:none}
 .mapa .ch .halo{fill:transparent}.mapa .ch:hover .halo,.mapa .ch:focus-visible .halo{fill:rgba(255,255,255,.35)}
@@ -305,13 +309,14 @@ const CAMPING=[[-54,652],[-28,618],[8,648],[56,704],[112,756],[172,800],[120,812
 const RUA_CASEIRO=[[4,586],[36,622],[82,680],[138,738],[216,792]];
 const pts=P=>P.map(q=>q.join(" ")).join("L");
 const perto=(x,y,L)=>{let m=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],[c,d]=L[i],k=Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2)));m=Math.min(m,Math.hypot(x-a-k*(c-a),y-b-k*(d-b)))}return m};
+const ARV=[],QUA=[]; // posições das árvores, usadas também na maquete em 3D
 const MATA=(()=>{let s=11,h="";const r=()=>(s=(s*16807)%2147483647)/2147483647;
  for(let y=150;y<845;y+=17)for(let x=-66;x<410;x+=18){const a=x+r()*11-5,b=y+r()*9-4,t=8+r()*5;
-  if(dentro(a,b,ABERTO)||dentro(a,b,BRITA)||dentro(a,b,CAMPING)||perto(a,b,ALAMEDA)<22||perto(a,b,RUA_CASEIRO)<17||perto(a,b,[...CAMPING,CAMPING[0]])<9||perto(a,b,[...BRITA,BRITA[0]])<9||Math.hypot(a+14,b-566)<34||Math.hypot(a-214,b-612)<30||Math.hypot(a-252,b-790)<28||Math.abs(b-826)<14)continue;
+  if(dentro(a,b,ABERTO)||dentro(a,b,BRITA)||dentro(a,b,CAMPING)||perto(a,b,ALAMEDA)<22||perto(a,b,RUA_CASEIRO)<17||perto(a,b,[...CAMPING,CAMPING[0]])<9||perto(a,b,[...BRITA,BRITA[0]])<9||Math.hypot(a+14,b-566)<34||Math.hypot(a-214,b-612)<30||Math.hypot(a-252,b-790)<28||Math.abs(b-826)<14)continue;ARV.push([a,b,t]);
   h+=`<circle cx="${a.toFixed(1)}" cy="${(b+3).toFixed(1)}" r="${t.toFixed(1)}" fill="#1f4636"/><circle cx="${(a-1.5).toFixed(1)}" cy="${(b-1).toFixed(1)}" r="${(t*.8).toFixed(1)}" fill="${["#3c7350","#477f58","#34694a"][Math.floor(r()*3)]}"/>`}
  return h})();
 const FLORES=(()=>{let h="";for(let i=1;i<ALAMEDA.length-2;i++){const[a,b]=ALAMEDA[i-1],[c,d]=ALAMEDA[i],L=Math.hypot(c-a,d-b),n=Math.max(1,Math.round(L/15));
- for(let k=0;k<n;k++)for(const l of[-1,1]){const x=a+(c-a)*k/n-(d-b)/L*14*l,y=b+(d-b)*k/n+(c-a)/L*14*l;if(perto(x,y,ALAMEDA)<11||dentro(x,y,BRITA)||Math.hypot(x-8,y-432)<20)continue;
+ for(let k=0;k<n;k++)for(const l of[-1,1]){const x=a+(c-a)*k/n-(d-b)/L*14*l,y=b+(d-b)*k/n+(c-a)/L*14*l;if(perto(x,y,ALAMEDA)<11||dentro(x,y,BRITA)||Math.hypot(x-8,y-432)<20)continue;QUA.push([x,y]);
   h+=`<circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="7.500" fill="#7d3f7c"/><circle cx="${(x-1).toFixed(1)}" cy="${y.toFixed(1)}" r="6.500" fill="#c777c0"/><circle cx="${(x-3).toFixed(1)}" cy="${(y-2).toFixed(1)}" r="2.500" fill="#e6addf"/>`}}return h})();
 const PEDRINHAS=(()=>{let s=7,h="";const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<260;i++){const x=-54+r()*140,y=176+r()*250;if(dentro(x,y,BRITA))h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.200" fill="${i%2?"#a39e91":"#e2dfd7"}"/>`}return h})();
 const LUGAR={
@@ -380,6 +385,8 @@ ${chales.map(c=>{const ok=neutro||serve(c),cor=neutro?["#c4654a","#a44c36","#fff
  return `<g class="ch" tabindex="0" role="button" data-ch="${c.n}" aria-label="Chalé ${c.n}${c.ad?", adaptado para cadeirantes":""}${neutro?"":ok?", livre":", "+motivo(c)}" transform="translate(${c.x} ${c.y})"><rect class="halo" x="${-w-8}" y="-20" width="${w*2+12}" height="40" rx="6"/><path d="M${-w-5}-7h8v20h-8z" fill="#6d5844"/><path d="M${-w}-15h${w*2}v31h${-w*2}z" fill="#14302d" opacity=".35" transform="translate(2 3)"/><path d="M${-w}-15h${w*2}v15h${-w*2}z" fill="${cor[0]}"/><path d="M${-w} 0h${w*2}v15h${-w*2}z" fill="${cor[1]}"/><path d="M${-w}-15h${w*2}v30h${-w*2}z" fill="none" stroke="${ok&&!neutro?"#14302d":"#fff"}" stroke-width="1.500"/>${c.ad?`<path d="M28 4h18l-18 11z" fill="#e6eaea" stroke="#14302d" stroke-width="1" stroke-linejoin="round"/>`:""}<text y="6" text-anchor="middle" font-size="19" font-weight="600" fill="${cor[2]}">${c.n}</text></g>`}).join("")}</svg>`;
 const notaMapa=`<p class="small muted" style="margin-top:8px">Desenho feito a partir da vista aérea, sem escala exata. O Chalé 1 tem rampa e é adaptado para cadeirantes.</p>`;
 
+/*@@mapa3d.js@@*/
+
 /* ---------- site do cliente ---------- */
 const serve=c=>c.cap>=pessoas&&vende(c.n,de,ate);
 const motivo=c=>!vende(c.n,de,ate)?"ocupado nas datas selecionadas":`capacidade máxima de ${c.cap} pessoas`;
@@ -403,7 +410,7 @@ function vInicio(){return `<section class="hero"><img src="${F.estrada}" alt="Es
 <nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
 <div class="wrap" style="padding-top:0;padding-bottom:40px"><button class="btn sec full" data-ir="busca">Consultar minha reserva</button></div>
 <section class="wrap" style="padding-top:0"><h2>Horários de funcionamento</h2><div class="conta" style="margin-top:16px;max-width:720px">${[["Hospedagem",regras.vespera?`Sexta, a partir das ${hora(regras.entraV)}, até domingo. Feriados e vésperas.`:"Sábado, domingo e feriados"],["Restaurante","Sexta à noite: porções, caldos e lanches. Sábado, domingo e feriados: almoço self-service e, à noite, porções, caldos e lanches."],["Campo society",`Quarta a sexta, das ${campo.ini}h às ${campo.fim}h. Sábado, domingo e feriados, das ${campo.fds}h às ${campo.fim}h.`],["Visitas em grupo e eventos","Segunda a sexta, mediante agendamento"]].map(([a,b])=>`<div class="quando"><b>${a}</b><span class="muted">${b}</span></div>`).join("")}</div></section>
-<section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Selecione um chalé ou uma área para ver mais informações</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div>${mapa(true)}${notaMapa}</div></section>
+<section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Selecione um chalé ou uma área para ver mais informações</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div><div id="lugar3d">${mapa(true)}</div><p class="small muted" id="dica3d" style="margin-top:8px" hidden>Arraste para os lados para girar. No celular, use dois dedos para aproximar e mover.</p>${notaMapa}<button class="btn sec" id="troca3d" style="margin-top:12px" hidden>Ver em 3D</button></div></section>
 ${comoChegar()}
 <section class="wrap" style="padding-top:0"><h2>Conheça o complexo</h2><div class="fotos">
 <figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
@@ -885,6 +892,7 @@ function desenha(){
  const rol=$(".rolar")?.scrollLeft;
  $("#app").innerHTML=modo==="P"?vPainel():({inicio:vInicio,chales:vChales,escolha:vEscolha,dados:vDados,pix:vPix,pronto:vPronto,pedido:vPedido,busca:vBusca,minha:vMinha,ficha:vFicha,campo:vCampo,campopix:vCampoPix,campook:vCampoOk,sala:vEvento,grupo:vEvento,eventook:vEventoOk}[tela]||vInicio)();
  if(rol&&$(".rolar"))$(".rolar").scrollLeft=rol;
+ liga3d();
  if(modo==="C"&&(tela==="pix"||tela==="campopix")){const doCampo=tela==="campopix",item=doCampo?campoAtual:atual,lista=doCampo?C:R;const t=()=>{const f=Math.max(0,Math.ceil((item.fim-Date.now())/1000));if(!f||!lista.includes(item)){clearInterval(relogio);limpa();limpaC();if(doCampo){cp.h=null;cp.n=1}tela=doCampo?"campo":"escolha";desenha();return abre(`<div class="corpo"><h3>${doCampo?"O horário foi liberado":"A data foi liberada"}</h3><p>O pagamento não foi efetuado no prazo ou a reserva foi cancelada. É possível fazer uma nova seleção.</p><button class="btn" data-a="fecha">Nova seleção</button></div>`)}
   $("#tempo").textContent=`${String(Math.floor(f/60)).padStart(2,"0")}:${String(f%60).padStart(2,"0")}`};relogio=setInterval(t,1000);t()}
 }
