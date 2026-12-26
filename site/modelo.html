@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Complexo Turístico Pedra do Cruzeiro (demonstração)</title>
+<link rel="preload" as="image" href="@@estrada@@">
 <meta name="claude:search" content="Demonstração do site de reservas de um complexo turístico de montanha. A pessoa escolhe datas e reserva chalé, camping ou campo de futebol por hora, envia pedidos para escolas e eventos e preenche fichas de hóspedes. Tem também o painel do dono, com agenda, preços e normas. Todos os dados são inventados.">
 <style>
 :root{
@@ -51,7 +52,7 @@ button{cursor:pointer;border:0;background:none}
 .logo{font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
 .hero h1{font-size:clamp(34px,5vw,60px);max-width:11em;margin-top:12px;letter-spacing:-.01em}
 .hero p{margin-top:12px;max-width:26em}
-.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.fotos+h3{margin-top:32px}h2+h3{margin-top:20px}
 figure{margin:0}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .fotos .g,.fotos .p{grid-column:1/-1}.fotos .g img{aspect-ratio:3/2}
@@ -175,7 +176,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 0;bo
   .wrap{padding-top:40px}
   .hero{height:max(600px,42vw);align-items:center}.hero{background:#14302d}.hero img,.hero video{left:auto;right:0;width:58%;object-position:50% 38%}
   .hero::after{background:linear-gradient(to right,#14302d 42%,rgba(20,48,45,.55) 54%,rgba(20,48,45,0) 68%)}
-  .fotos{grid-template-columns:repeat(3,1fr);gap:20px}.fotos .g img{aspect-ratio:21/9;object-position:50% 70%}
+  .fotos{grid-template-columns:2fr 1fr 1fr;gap:20px}.fotos .g{grid-column:auto}.fotos figure img{aspect-ratio:auto;height:300px}
   .fatos{grid-template-columns:repeat(3,1fr)}
   .explora{grid-template-columns:1fr 460px;gap:64px;align-items:start}.so-pc{display:block!important;margin-top:24px}
   .escolha{grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
@@ -291,7 +292,7 @@ let ini=mais(HOJE,-1), relogio=null;
 function ir(t){tela=t;desenha();scrollTo(0,0)}
 
 /* ---------- desenhos ---------- */
-const F={estrada:"@@estrada@@",fila:"@@fila@@",serra:"@@serra@@",noite:"@@noite@@",capa:"@@capa@@",campo:"@@campo@@",palco:"@@palco@@",salao:"@@salao@@",quiosque:"@@quiosque@@",alameda:"@@alameda@@",tarde:"@@tarde@@",riacho:"@@riacho@@",sol:"@@sol@@"};
+const F={estrada:"@@estrada@@",fila:"@@fila@@",serra:"@@serra@@",capa:"@@capa@@",campo:"@@campo@@",palco:"@@palco@@",salao:"@@salao@@",quiosque:"@@quiosque@@",alameda:"@@alameda@@",tarde:"@@tarde@@",nuvens:"@@nuvens@@",cristo:"@@cristo@@",flor:"@@flor@@",poente:"@@poente@@",silhueta:"@@silhueta@@",quaresmeiras:"@@quaresmeiras@@"};
 const pinho=(x,y,s,c="#14352f")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-40 10-22H5L14-8H3V0h-6v-8h-11L-5-22h-5z" fill="${c}"/>`;
 /* Vídeos curtos: vazio = só a foto. Regras em documentos/ideia-videos.md */
 const VIDEOS={abertura:"",chales:{}};
@@ -410,16 +411,20 @@ function vInicio(){return `<section class="hero"><img src="${F.estrada}" alt="Es
 <nav class="poste" aria-label="Opções">${Object.entries(OPC).map(([k,[i,t,s]],n)=>`<button class="placa p${n+1}" data-ir="${k}">${ico(i)}<span><b>${t}</b>${s}</span></button>`).join("")}</nav></div>
 <div class="wrap" style="padding-top:0;padding-bottom:40px"><button class="btn sec full" data-ir="busca">Consultar minha reserva</button></div>
 <section class="wrap" style="padding-top:0"><h2>Horários de funcionamento</h2><div class="conta" style="margin-top:16px;max-width:720px">${[["Hospedagem",regras.vespera?`Sexta, a partir das ${hora(regras.entraV)}, até domingo. Feriados e vésperas.`:"Sábado, domingo e feriados"],["Restaurante","Sexta à noite: porções, caldos e lanches. Sábado, domingo e feriados: almoço self-service e, à noite, porções, caldos e lanches."],["Campo society",`Quarta a sexta, das ${campo.ini}h às ${campo.fim}h. Sábado, domingo e feriados, das ${campo.fds}h às ${campo.fim}h.`],["Visitas em grupo e eventos","Segunda a sexta, mediante agendamento"]].map(([a,b])=>`<div class="quando"><b>${a}</b><span class="muted">${b}</span></div>`).join("")}</div></section>
-<section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Selecione um chalé ou uma área para ver mais informações</p><img class="capa so-pc" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div><div id="lugar3d">${mapa(true)}</div><p class="small muted" id="dica3d" style="margin-top:8px" hidden>Arraste para os lados para girar. No celular, use dois dedos para aproximar e mover.</p>${notaMapa}<button class="btn sec" id="troca3d" style="margin-top:12px" hidden>Ver em 3D</button></div></section>
+<section class="wrap explora" style="padding-top:0"><div><h2>Explore o mapa</h2><p class="muted" style="margin-top:8px">Selecione um chalé ou uma área para ver mais informações</p><img class="capa so-pc" loading="lazy" src="${F.palco}" alt="Palco coberto com a pedra ao fundo"></div><div><div id="lugar3d">${mapa(true)}</div><p class="small muted" id="dica3d" style="margin-top:8px" hidden>Arraste para os lados para girar. No celular, use dois dedos para aproximar e mover.</p>${notaMapa}<button class="btn sec" id="troca3d" style="margin-top:12px" hidden>Ver em 3D</button></div></section>
 ${comoChegar()}
-<section class="wrap" style="padding-top:0"><h2>Conheça o complexo</h2><div class="fotos">
-<figure class="g"><img src="${F.serra}" alt="Vale com morros verdes e árvores floridas na frente"><figcaption>A vista do complexo para o vale</figcaption></figure>
-<figure><img src="${F.fila}" alt="Chalés de tijolo em fila"><figcaption>Os chalés, com varanda</figcaption></figure>
-<figure><img src="${F.capa}" alt="Chalés de tijolo com a pedra ao fundo"><figcaption>Chalés aos pés da pedra</figcaption></figure>
-<figure><img src="${F.campo}" alt="Campo gramado e jardim"><figcaption>Campo e jardim</figcaption></figure>
-<figure><img src="${F.riacho}" alt="Pedras empilhadas num riacho"><figcaption>Riacho</figcaption></figure>
-<figure><img src="${F.sol}" alt="Pôr do sol atrás do jardim"><figcaption>Fim de tarde no jardim</figcaption></figure>
-<figure><img src="${F.noite}" alt="Complexo ao anoitecer"><figcaption>Chalés iluminados ao anoitecer</figcaption></figure></div>
+<section class="wrap" style="padding-top:0"><h2>Conheça o complexo</h2><h3>Vista do alto da pedra</h3><div class="fotos">
+<figure class="g"><img loading="lazy" src="${F.nuvens}" alt="Mar de nuvens visto do alto, com a mata embaixo"><figcaption>Mar de nuvens sobre a serra</figcaption></figure>
+<figure><img loading="lazy" src="${F.cristo}" alt="Imagem do Cristo e deque de madeira, com o vale ao fundo"><figcaption>O Cristo e a vista do vale</figcaption></figure>
+<figure><img loading="lazy" src="${F.flor}" alt="Arbusto com flores rosadas acima das nuvens"><figcaption>Flores no alto da pedra</figcaption></figure></div>
+<h3>Pôr do sol</h3><div class="fotos">
+<figure class="g"><img loading="lazy" src="${F.poente}" alt="Sol se pondo atrás da serra, com o jardim na frente"><figcaption>O sol se põe atrás da serra</figcaption></figure>
+<figure><img loading="lazy" src="${F.silhueta}" alt="Árvores em silhueta sob o céu rosado"><figcaption>Céu rosado ao anoitecer</figcaption></figure>
+<figure><img loading="lazy" src="${F.tarde}" alt="Pedra do Cruzeiro alaranjada pela luz do fim da tarde"><figcaption>A pedra no fim da tarde</figcaption></figure></div>
+<h3>O complexo</h3><div class="fotos">
+<figure class="g"><img loading="lazy" src="${F.quaresmeiras}" alt="Quaresmeiras floridas em fila, com o vale ao fundo"><figcaption>Quaresmeiras em flor</figcaption></figure>
+<figure><img loading="lazy" src="${F.fila}" alt="Chalés de tijolo em fila"><figcaption>Os chalés, com varanda</figcaption></figure>
+<figure><img loading="lazy" src="${F.capa}" alt="Chalés de tijolo com a pedra ao fundo"><figcaption>Chalés aos pés da pedra</figcaption></figure></div>
 <div class="fatos"><p><b>1.144 m</b>altitude do complexo</p><p><b>1.671 m</b>altitude da pedra</p><p><b>Serra do Brigadeiro</b>região do parque estadual</p></div></section>${botaoZap}`}
 
 function calendario(){

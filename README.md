@@ -19,7 +19,7 @@ Site de reservas do complexo, em Dom Viçoso (Grama), Ervália, Minas Gerais.
 | `index.html` | O site pronto, que aparece no link. É gerado, não edite direto |
 | `site/modelo.html` | O site para editar |
 | `site/fotos/` | As fotos usadas |
-| `site/montar.py` | Junta o modelo e as fotos e gera o `index.html` |
+| `site/montar.py` | Gera o `index.html` a partir do modelo. As fotos continuam em `site/fotos/` |
 | `documentos/` | Normas da hotelaria, fluxo de trabalho e decisões |
 
 ## Como atualizar o site
